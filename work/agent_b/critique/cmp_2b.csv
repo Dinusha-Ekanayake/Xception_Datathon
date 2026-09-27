@@ -1,0 +1,5 @@
+plan,feasible,served,chilled_served,chilled_m3,served_m3,at_risk_deferred,vanonly_deferred,outlets_fully_skipped,trips,window_viol,deferred
+A final 77/8,True,77,19,130.96,318.53,0,0,1,27,none,S1-021 S1-056 S1-064 S1-067 S1-071 S1-073 S1-075 S1-078
+A maxcount 79/6,True,79,21,140.72,328.3,1,0,1,23,S1-036+14m;S1-039+38m;S1-019+6m;S1-022+29m,S1-056 S1-058 S1-064 S1-067 S1-078 S1-083
+B v1 76/9,True,76,18,130.99,318.56,0,0,1,27,none,S1-007 S1-016 S1-056 S1-064 S1-067 S1-071 S1-073 S1-075 S1-078
+B v2 77/8 (new),True,77,19,130.96,318.53,0,0,1,27,none,S1-021 S1-056 S1-064 S1-067 S1-071 S1-073 S1-075 S1-078

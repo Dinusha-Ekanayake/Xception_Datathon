@@ -1,0 +1,16 @@
+17:44:05 Task 2A: A-fest total + B GLM chilled share
+17:44:06 Task 2A written
+17:44:06 Task 2B: lexicographic CP-SAT (deterministic)
+17:44:32   2B chilled stages {'count': (19, 'OPTIMAL'), 'volume': (130960, 'OPTIMAL'), 'trips': (8, 'OPTIMAL'), 'vehicles': (4, 'OPTIMAL')} (forbidden slots: 0)
+17:47:06   2B ambient stages {'count': (58, 'OPTIMAL'), 'priority': (1052, 'OPTIMAL'), 'volume': (187575, 'OPTIMAL'), 'trips': (19, 'FEASIBLE'), 'vehicles': (10, 'FEASIBLE')} (forbidden slots: 0)
+17:47:06   timeline repair: S1-054 5 min late on VEH019 trip 2 -> slot forbidden
+17:49:38   2B ambient stages {'count': (58, 'OPTIMAL'), 'priority': (1052, 'OPTIMAL'), 'volume': (187575, 'OPTIMAL'), 'trips': (19, 'FEASIBLE'), 'vehicles': (10, 'FEASIBLE')} (forbidden slots: 1)
+17:49:38 Task 2B written: 77 served, 27 trips, 14 vehicles, checker OK
+17:49:39 Task 1 / B side (simulator + LightGBM hybrids)
+17:50:04 Task 1 / A side (stage-1 + simulator + LGBM/XGB/CatBoost)
+17:50:31   A: stage-1 done
+17:51:43   A: service models done
+17:52:56   A: late models done
+17:52:59 Task 1 fallback: B pipeline without road_conditions
+17:53:24 Task 1 written
+17:53:24 done in 9.3 min

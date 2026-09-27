@@ -1,0 +1,29 @@
+17:23:11 fold F_same_season_2025
+17:23:25   B done
+17:23:38   B no-RC done
+17:23:55   A: stage-1 done
+17:24:37   A: service models done
+17:25:22   A: late models done
+17:25:26 fold F_last6w_2026
+17:25:48   B done
+17:26:10   B no-RC done
+17:26:36   A: stage-1 done
+17:27:43   A: service models done
+17:28:54   A: late models done
+              fold                                       model    n  svc_MAE  svc_RMSE  late_logloss  late_brier  late_AUC
+F_same_season_2025     baseline: service allowance / base rate 4986   6.4705    9.6480        0.5229      0.1696    0.5000
+F_same_season_2025       baseline: outlet median / outlet rate 4986   4.5537    7.0143        0.3926      0.1259    0.8331
+F_same_season_2025                            B simulator only 4986   3.6224    5.3872        0.1530      0.0490    0.9780
+F_same_season_2025                                     B final 4986   3.5794    5.3689        0.1526      0.0488    0.9786
+F_same_season_2025             B fallback (no road_conditions) 4986   3.6138    5.4270        0.2385      0.0745    0.9425
+F_same_season_2025                            A simulator only 4986   3.6004    5.4756        0.1582      0.0506    0.9767
+F_same_season_2025                                     A final 4986   3.6004    5.4756        0.1536      0.0487    0.9784
+F_same_season_2025 FINAL blend (late 0.4A+0.6B, svc 0.3A+0.7B) 4986   3.5643    5.3636        0.1516      0.0484    0.9788
+     F_last6w_2026     baseline: service allowance / base rate 5461   7.0866   11.6651        0.4076      0.1198    0.5000
+     F_last6w_2026       baseline: outlet median / outlet rate 5461   5.2810    8.9783        0.3062      0.0941    0.8619
+     F_last6w_2026                            B simulator only 5461   3.8330    6.0804        0.1309      0.0408    0.9758
+     F_last6w_2026                                     B final 5461   3.7528    5.8750        0.1299      0.0407    0.9765
+     F_last6w_2026             B fallback (no road_conditions) 5461   3.7644    5.8953        0.1664      0.0511    0.9591
+     F_last6w_2026                            A simulator only 5461   3.7602    5.9302        0.1299      0.0412    0.9767
+     F_last6w_2026                                     A final 5461   3.7602    5.9302        0.1302      0.0406    0.9770
+     F_last6w_2026 FINAL blend (late 0.4A+0.6B, svc 0.3A+0.7B) 5461   3.7276    5.8360        0.1290      0.0403    0.9771
