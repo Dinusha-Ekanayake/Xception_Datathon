@@ -14,7 +14,7 @@ The agents wrote the Python code (data preparation, label construction, feature 
 - **No pre-trained models.** Every model is trained from scratch on the supplied data.
 - **No AutoML or low-code tools.** Models, features and hyperparameters were written explicitly in code.
 - **No proprietary APIs are used for modelling or preprocessing.** The AI assistant was used as a development tool. It is not part of the model or the inference pipeline.
-- **Data confidentiality.** The data stayed on the local development machine and was not uploaded to any external service by the pipeline. Note: using a cloud-hosted AI coding assistant means file contents the agents read (code, outputs and data samples) were processed by that assistant's service during development. The team should confirm this is acceptable under the competition's data terms.
+- **Data confidentiality.** The pipeline itself sends no data anywhere. However, development ran in a cloud-hosted Claude Code session: the data files were placed in that session's private container, and the file contents the agents read (code, outputs and data samples) were processed by the assistant's service. The data files, predictions and model files were never committed to the source repository. The team should confirm this is acceptable under the competition's data terms before submitting.
 
 ## Team contributions (TO BE COMPLETED BY THE TEAM)
 

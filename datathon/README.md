@@ -17,7 +17,10 @@ python validate.py --task 2a                           # 2A rolling-origin backt
 python validate.py --task 1                            # Task 1 time-fold validation, A/B/blend/fallback (~6 min)
 python -m src.check_allocation submissions/submission_task2b.csv   # independent 7-rule checker
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 TeamName_FinalNotebook.ipynb
+python make_zip.py "<Team>"                            # -> ../<Team>_Datathon.zip (renames the notebook)
 ```
+
+`models/` and `submissions/` are git-ignored (the repo is public and the data is confidential). `make_zip.py` packages them from disk, so always build the zip from the working tree.
 
 Optional environment variables: `MODELS_DIR`, `SUB_DIR`, `N_THREADS`.
 
