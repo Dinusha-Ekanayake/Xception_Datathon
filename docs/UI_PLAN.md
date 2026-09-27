@@ -86,6 +86,19 @@ Goal: one small app, **Waypoint Planning Intelligence**, that we use to present 
 5. 3:10–4:20 Task 2B allocation and policy (Screen 5)
 6. 4:20–5:00 Challenges and what the agent debate changed
 
+## Figma design (high fidelity)
+**File:** [Waypoint GO · Datathon Intelligence](https://www.figma.com/design/aScHe6zDJNCWhCQkQmUvZ7). The file is in the personal team, so move it into the Tech-Triathlon folder if needed. It holds one section with five 1440×900 desktop screens, in storyboard order:
+
+| # | Screen | Shows |
+|---|---|---|
+| 01 | Overview | Headline metrics, the three task pipelines, the two-agent decision log |
+| 02 | Label lab | A real stop timeline (planned, arrived, wait, service, left), the kept vs rejected label formulas, a late example, the evidence list, a service-time histogram |
+| 03 | Risk board | 16 Feb 2026 Peliyagoda Fresh routes ranked by risk, and a stop-by-stop timeline for VEH034 with the window, arrival, predicted service and P(late) |
+| 04 | Forecast | Peliyagoda weeks 10–23 history plus forecast, stacked chilled/ambient/Style/Tech bars, festival markers, the forecast's drivers, the back-test comparison |
+| 05 | Peak day | The reefer fleet board (8 trips, capacity and time gauges), the relaxation proof, the 8 deferrals with reasons |
+
+It reuses the Dispatcher design language (GO / Datathon brand, Google Sans Flex, mint #E7F3F2 canvas, white cards with 28 px corners, 22 px KPI cards, pill chips, #031B08 call-to-action button, red and amber only for risk). Every number on the screens comes from the final submissions and the validation outputs.
+
 ## Build notes
 - Every number the app shows comes from `datathon/models` and `datathon/submissions` (the saved outputs
   of `train.py`). The app never retrains.
