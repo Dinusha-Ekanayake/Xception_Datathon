@@ -12,3 +12,7 @@ work/**/*.pkl
 work/**/*.joblib
 work/**/*.txt
 work/**/*.json
+work/**/*.pkl
+work/**/*.log
+work/**/catboost_info/
+work/agent_b/critique/*.pkl

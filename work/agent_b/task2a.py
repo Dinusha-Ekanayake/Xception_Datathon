@@ -9,7 +9,7 @@ cal['after_closed']=(cal.is_operating.shift(1)==0).astype(int)
 cal['t']=(pd.to_datetime(cal.date)-pd.Timestamp('2024-01-01')).dt.days/365
 FESTS=sorted(cal.festival.dropna().unique())
 for f in FESTS: cal['fr_'+f]=cal.festival_ramp*(cal.fest_next==f)
-dd=pd.read_pickle('daily.pkl')[['order_date','depot','brand','v','c','n']].merge(cal,left_on='order_date',right_on='date')
+dd=pd.read_pickle('/home/user/Temp/work/agent_b/daily.pkl')[['order_date','depot','brand','v','c','n']].merge(cal,left_on='order_date',right_on='date')
 KEYS=[(dp,b) for dp in ['Kandy','Peliyagoda'] for b in ['Fresh','Style','Tech']]
 def future_frame(start,weeks=10):
     c=cal[(cal.date>=start)&(cal.is_operating==1)]
