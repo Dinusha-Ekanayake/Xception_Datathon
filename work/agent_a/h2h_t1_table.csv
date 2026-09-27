@@ -1,0 +1,27 @@
+fold,target,model,LL,Brier,AUC,MAE,RMSE
+F2,late,A sim raw,0.1588,0.0501,0.9765,,
+F2,late,B sim raw,0.1517,0.0489,0.9784,,
+F2,late,A GBM+sim ens,0.1543,0.0492,0.9784,,
+F2,late,B direct GBM,0.1599,0.0506,0.9769,,
+F2,late,B hybrid GBM,0.154,0.0494,0.978,,
+F2,late,A final,0.1535,0.0485,0.9784,,
+F2,late,B final,0.1517,0.0486,0.9787,,
+F2,late,A+B 50/50,0.1508,0.0481,0.979,,
+F2,svc,A sim E[svc],,,,3.608,5.552
+F2,svc,B sim E[svc],,,,3.621,5.38
+F2,svc,A final (3-GBM L2 ens),,,,3.623,5.513
+F2,svc,B final (hyb L1+L2),,,,3.58,5.37
+F2,svc,A+B 50/50,,,,3.572,5.39
+F1,late,A sim raw,0.1294,0.0405,0.977,,
+F1,late,B sim raw,0.1279,0.0398,0.9767,,
+F1,late,A GBM+sim ens,0.1303,0.0408,0.9759,,
+F1,late,B direct GBM,0.1336,0.0414,0.9746,,
+F1,late,B hybrid GBM,0.1292,0.04,0.9764,,
+F1,late,A final,0.1284,0.0398,0.9773,,
+F1,late,B final,0.1268,0.0395,0.9773,,
+F1,late,A+B 50/50,0.1262,0.0393,0.9779,,
+F1,svc,A sim E[svc],,,,3.718,5.947
+F1,svc,B sim E[svc],,,,3.764,6.038
+F1,svc,A final (3-GBM L2 ens),,,,3.711,5.856
+F1,svc,B final (hyb L1+L2),,,,3.688,5.839
+F1,svc,A+B 50/50,,,,3.664,5.778

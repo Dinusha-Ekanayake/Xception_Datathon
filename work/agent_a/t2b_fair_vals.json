@@ -1,0 +1,38 @@
+{
+ "chilled": {
+  "count": [
+   19,
+   "OPTIMAL"
+  ],
+  "priority": [
+   555,
+   "OPTIMAL"
+  ],
+  "volume": [
+   126254,
+   "OPTIMAL"
+  ],
+  "trips": [
+   8,
+   "OPTIMAL"
+  ]
+ },
+ "ambient": {
+  "count": [
+   58,
+   "OPTIMAL"
+  ],
+  "priority": [
+   1052,
+   "OPTIMAL"
+  ],
+  "volume": [
+   187575,
+   "OPTIMAL"
+  ],
+  "trips": [
+   15,
+   "FEASIBLE"
+  ]
+ }
+}

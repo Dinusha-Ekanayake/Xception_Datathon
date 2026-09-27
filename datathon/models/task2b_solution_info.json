@@ -1,0 +1,57 @@
+{
+ "stages": {
+  "chilled": {
+   "count": [
+    19,
+    "OPTIMAL"
+   ],
+   "volume": [
+    130960,
+    "OPTIMAL"
+   ],
+   "trips": [
+    8,
+    "OPTIMAL"
+   ],
+   "vehicles": [
+    4,
+    "OPTIMAL"
+   ]
+  },
+  "ambient": {
+   "count": [
+    58,
+    "OPTIMAL"
+   ],
+   "priority": [
+    1052,
+    "OPTIMAL"
+   ],
+   "volume": [
+    187575,
+    "OPTIMAL"
+   ],
+   "trips": [
+    19,
+    "FEASIBLE"
+   ],
+   "vehicles": [
+    10,
+    "FEASIBLE"
+   ]
+  }
+ },
+ "forbidden_slots": {
+  "chilled": [],
+  "ambient": [
+   [
+    "S1-054",
+    "VEH019",
+    "2"
+   ]
+  ]
+ },
+ "served": 77,
+ "trips": 27,
+ "vehicles": 14
+}

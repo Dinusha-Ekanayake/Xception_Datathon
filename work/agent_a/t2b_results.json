@@ -1,0 +1,32 @@
+{
+ "individually_unservable": [
+  "S1-078"
+ ],
+ "count": {
+  "status": "Optimal",
+  "obj": 77.78,
+  "served": 78,
+  "vol_served": 322.72,
+  "chilled_served": 20,
+  "deferred_yesterday_served": 9,
+  "errors": []
+ },
+ "volume": {
+  "status": "Optimal",
+  "obj": 327.82,
+  "served": 77,
+  "vol_served": 328.05,
+  "chilled_served": 19,
+  "deferred_yesterday_served": 9,
+  "errors": []
+ },
+ "priority": {
+  "status": "Optimal",
+  "obj": 9417.71,
+  "served": 76,
+  "vol_served": 318.95,
+  "chilled_served": 19,
+  "deferred_yesterday_served": 9,
+  "errors": []
+ }
+}

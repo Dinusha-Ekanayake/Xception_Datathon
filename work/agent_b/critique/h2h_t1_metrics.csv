@@ -1,0 +1,7 @@
+fold,model,n,svc_MAE,svc_RMSE,LL,Brier,AUC
+FA_seasonal,B final,4986,3.5794,5.3689,0.1526,0.0488,0.9786
+FA_seasonal,"B final, NO road_conditions",4986,3.6114,5.4262,0.2393,0.0746,0.942
+FA_seasonal,"B sim only, NO road_conditions",4986,3.6114,5.4262,0.2497,0.0758,0.94
+FB_recent,B final,5461,3.7528,5.875,0.1299,0.0407,0.9765
+FB_recent,"B final, NO road_conditions",5461,3.7636,5.8814,0.1663,0.051,0.9591
+FB_recent,"B sim only, NO road_conditions",5461,3.7636,5.8814,0.1711,0.0522,0.9582

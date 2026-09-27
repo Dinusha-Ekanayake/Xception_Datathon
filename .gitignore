@@ -1,29 +1,15 @@
-# Competition data is confidential (booklet T&C) - never commit it
+# Raw competition data is confidential (booklet T&C) - never commit it
 data/
 *.zip
+
+# Pickle caches are row-level copies of the raw data (up to 56 MB each)
+*.pkl
+
+# Duplicate model copies made during the package audit (identical to datathon/models)
+work/agent_a/pkg_copy/models/
+work/agent_a/pkg_copy/fresh_models/
+
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
 catboost_info/
-
-# Derived outputs (predictions/models) stay local until the final packaging step
-work/**/*.csv
-work/**/*.pkl
-work/**/*.joblib
-work/**/*.txt
-work/**/*.json
-work/**/*.pkl
-work/**/*.log
-work/**/catboost_info/
-work/agent_b/critique/*.pkl
-
-# Final package: model files and predictions are data derivatives - keep local, ship in the zip
-datathon/models/
-datathon/submissions/
-datathon/**/*.pkl
-datathon/**/catboost_info/
-datathon/**/validation_*rows*.csv
-datathon/**/*.csv
-datathon/*.ipynb
-work/**/pkg_copy/
-*.ipynb

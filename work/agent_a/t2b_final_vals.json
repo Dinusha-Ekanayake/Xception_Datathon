@@ -1,0 +1,65 @@
+{
+ "chilled": {
+  "count": [
+   21,
+   "OPTIMAL"
+  ],
+  "priority": [
+   505,
+   "OPTIMAL"
+  ],
+  "volume": [
+   140723,
+   "OPTIMAL"
+  ],
+  "trips": [
+   8,
+   "OPTIMAL"
+  ]
+ },
+ "ambient": {
+  "count": [
+   58,
+   "OPTIMAL"
+  ],
+  "priority": [
+   1052,
+   "OPTIMAL"
+  ],
+  "volume": [
+   187575,
+   "OPTIMAL"
+  ],
+  "trips": [
+   15,
+   "FEASIBLE"
+  ]
+ },
+ "forced": [
+  {
+   "order_ref": "S1-056",
+   "max_chilled_if_forced": 20,
+   "prio_if_forced": 500
+  },
+  {
+   "order_ref": "S1-058",
+   "max_chilled_if_forced": 20,
+   "prio_if_forced": 500
+  },
+  {
+   "order_ref": "S1-064",
+   "max_chilled_if_forced": 20,
+   "prio_if_forced": 490
+  },
+  {
+   "order_ref": "S1-067",
+   "max_chilled_if_forced": 20,
+   "prio_if_forced": 490
+  },
+  {
+   "order_ref": "S1-083",
+   "max_chilled_if_forced": 19,
+   "prio_if_forced": 555
+  }
+ ]
+}
