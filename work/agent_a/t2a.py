@@ -23,6 +23,9 @@ c['pay_lag1'] = c.is_payday.shift(1, fill_value=0)
 c['pay_lead1'] = c.is_payday.shift(-1, fill_value=0)
 c['ramp2'] = c.festival_ramp ** 2
 c['mar_evt'] = (c.iso_week == 10).astype(int)   # recurring early-March Style spike (seen 2024/25/26)
+c['fest_next'] = c.festival.bfill()
+FESTS = sorted(c.festival.dropna().unique())
+for _f in FESTS: c['fr_' + _f] = c.festival_ramp * (c.fest_next == _f)
 week_of = c[['date', 'iso_year', 'iso_week']]
 wk = c.groupby(['iso_year', 'iso_week']).agg(start=('date', 'min')).reset_index().sort_values('start').reset_index(drop=True)
 wk['widx'] = np.arange(len(wk))
@@ -54,14 +57,16 @@ def expected_n(hist, dates_df):
     return dates_df.merge(m, on=['depot', 'brand', 'dow'], how='left').fillna({'n_hat': 0})
 
 XD = ['festival_ramp', 'ramp2', 'is_payday', 'pay_lag1', 'post_hol', 'is_holiday', 'monsoon', 't', 'mar_evt']
+XD_FS = ['fr_' + f for f in FESTS] + ['is_payday', 'pay_lag1', 'post_hol', 'is_holiday', 'monsoon', 't', 'mar_evt']
 
-def daily_ols(hist, fut):
+def daily_ols(hist, fut, xd=None):
+    xd = xd or XD
     """per-brand multiplicative model on volume-per-order: log(vpo) ~ calendar + dow + depot + trend"""
     preds = []
     for b in ['Fresh', 'Style', 'Tech']:
         h = hist[(hist.brand == b) & (hist.n > 0)].copy(); f = fut[fut.brand == b].copy()
         def X(d):
-            x = d[XD].astype(float).copy()
+            x = d[xd].astype(float).copy()
             x['kandy'] = (d.depot == 'Kandy').astype(float)
             for k in range(1, 6): x[f'dow{k}'] = (d.dow == k).astype(float)
             if b != 'Style': x = x.drop(columns=['mar_evt'])
@@ -147,6 +152,8 @@ def forecast(origin_widx, method, H=10):
     hist = daily[daily.widx < origin_widx]
     fut = daily[(daily.widx >= origin_widx) & (daily.widx < origin_widx + H)].drop(columns=['n', 'v', 'ch'])
     fut = expected_n(hist, fut)
+    if method == 'daily_ols_fest':
+        return fw.merge(agg_week(daily_ols(hist, fut, XD_FS)), how='left').fillna({'pred': 0})
     if method == 'daily_ols':
         return fw.merge(agg_week(daily_ols(hist, fut)), how='left').fillna({'pred': 0})
     if method == 'daily_lgb':
@@ -161,7 +168,7 @@ def chilled_share(origin_widx):
     h = W[(W.widx < origin_widx) & (W.widx >= origin_widx - 26) & (W.brand == 'Fresh')]
     return (h.groupby('depot').ch.sum() / h.groupby('depot').v.sum()).to_dict()
 
-METHODS = ['seasonal_naive', 'recent_mean8', 'recent_mean8_opadj', 'weekly_ols', 'weekly_lgb', 'daily_ols', 'daily_lgb', 'daily_blend']
+METHODS = ['daily_ols_fest', 'seasonal_naive', 'recent_mean8', 'recent_mean8_opadj', 'weekly_ols', 'weekly_lgb', 'daily_ols', 'daily_lgb', 'daily_blend']
 
 def backtest():
     last_w = W.widx.max()

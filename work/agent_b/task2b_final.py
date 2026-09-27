@@ -1,7 +1,7 @@
 import pandas as pd,numpy as np,pulp
 from task2b_v2 import *
 VO=lambda E:pulp.lpSum(E['serve'][o] for o in E['serve'] if O.loc[o].parking_constraint=='van_only')
-st=[('at_risk',AR,'max'),('van_only_access',VO,'max'),('chilled_vol',VOL,'max'),('count',CNT,'max'),('minutes',TM,'min')]
+st=[('at_risk',AR,'max'),('van_only_access',VO,'max'),('count',CNT,'max'),('chilled_vol',VOL,'max'),('minutes',TM,'min')]
 vals,sol=lex(chil,reef,st,time=240); served=set(k[0] for k in sol); d=[o for o in chil if o not in served]
 print('FINAL',vals); print(' deferred chilled',d,'vol %.2f'%O.loc[d].order_volume_m3.sum(),'units',int(O.loc[d].order_units.sum()),'outlets',sorted(O.loc[d].outlet_id))
 import task2b_v2 as M; M.MAXF=5
