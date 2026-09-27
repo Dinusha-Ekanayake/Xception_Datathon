@@ -43,23 +43,35 @@ Goal: one small app, **Waypoint Planning Intelligence**, that we use to present 
   of "which stop will be late before the truck leaves".
 - Stop detail drawer: predicted service time, late probability, and the top feature contributions
   (LightGBM `pred_contrib`, which is built in rather than a pre-trained tool).
+- **Simulator view** (our signature visual): for a selected route, show the Monte-Carlo fan of simulated
+  arrival times at each stop against the window-close line. The shaded area past the line *is* the
+  simulator's late probability. Show it next to the blended final probability (0.4·A + 0.6·B).
+- **road_conditions toggle**: switch between the main model and the no-road-conditions fallback, so the
+  judge sees the disclosed dependency and its cost (log-loss 0.151 → ~0.24).
 - Model card tab: validation metrics vs baselines, calibration (reliability) curve, residuals by
   brand/dock type, and feature importance.
 
 ### 4. Task 2A: Capacity Forecast
 - Per depot × brand, the weekly history plus the 10-week forecast with backtest-based intervals. The
   chilled portion is stacked for Fresh. Festival, payday and monsoon weeks are marked on the axis.
+- **Decomposition panel**: forecast = scheduled order count × volume per order (with the festival ramp).
+  This makes the model's structure visible and shows why New Year, Vesak and Poson weeks move.
+- **Model comparison**: backtest WAPE for A v1, B GLM and the final recipe (4.94 / 4.64 / 4.15% total).
+  This is the debate outcome in one chart.
 - Optional translation to **refrigerated-truck-equivalents** (chilled m³ ÷ reefer capacity) to show
   why the forecast matters. This is labelled as illustrative because the task does not ask for it.
 - Backtest panel: rolling-origin errors per horizon week and per series.
 
 ### 5. Task 2B: Peak-Day Board (S1, Peliyagoda)
 - **Demand vs capacity** bars for each resource: reefer volume, van-only access, Fresh 270-min budget,
-  and weight vs volume. The binding constraint is highlighted.
+  and weight vs volume. The binding constraint is highlighted: the 4-reefer fleet, where per-trip
+  capacity and the 270-min window bind together.
+- **Relaxation table** (why the bottleneck is what it is): max chilled orders with all rules / capacity
+  relaxed / time relaxed = 21 / 22 / 23 of 26, plus the upper-bound proof (79 max; we serve 77).
 - **Vehicle × trip board**: one card per vehicle with trip 1 and trip 2, gauges for weight, volume and
   time budget, and the orders listed with district/brand chips.
-- **Deferred list** with the reason code for each order (unavoidable: access/reefer/capacity; chosen:
-  lower priority) and the priority score.
+- **Deferred list** with the reason code for each order and the priority score: 1 oversize (unavoidable),
+  5 reefer shortfall (unavoidable), and 2 chosen to serve S1-083 (Puttalam, 5 days unserved).
 - **Live feasibility checker**: all 7 rules shown as a green-tick checklist, computed by the same
   checker used for the submission.
 - What-if: sliders for the priority weights (deferred_yesterday, days_since_last_served, chilled
@@ -74,4 +86,9 @@ Goal: one small app, **Waypoint Planning Intelligence**, that we use to present 
 5. 3:10–4:20 Task 2B allocation and policy (Screen 5)
 6. 4:20–5:00 Challenges and what the agent debate changed
 
-_Model-specific details are finalised after the two-agent review (see `docs/DECISIONS.md`)._
+## Build notes
+- Every number the app shows comes from `datathon/models` and `datathon/submissions` (the saved outputs
+  of `train.py`). The app never retrains.
+- Five pages map one-to-one to the storyboard. Build order by value per hour: 5 (2B board), 3 (risk
+  board), 2 (label lab), 4 (forecast), 1 (landing).
+- The final model choices are in `docs/DECISIONS.md`.
