@@ -19,6 +19,7 @@ for o in origins:
     pa = A.forecast(ow, 'daily_ols'); sh = A.chilled_share(ow)
     pf = A.forecast(ow, 'daily_ols_fest').rename(columns={'pred': 'af_v'}); pa = pa.merge(pf, on=['widx', 'depot', 'brand'])
     pa['af_c'] = np.where(pa.brand == 'Fresh', pa.af_v * pa.depot.map(sh), 0)
+    pa = pa.merge(A.chilled_dow(ow), on=['widx', 'depot', 'brand'], how='left').fillna({'pch_dow': 0})
     pa['pch'] = np.where(pa.brand == 'Fresh', pa.pred * pa.depot.map(sh), 0)
     ds = o.strftime('%Y-%m-%d')
     hist = TB.dd[TB.dd.date < ds]; fut = TB.future_frame(ds)
@@ -34,7 +35,7 @@ r['hol_week'] = r.widx.map((cw.op < 6) | (cw.ramp > 0)).astype(bool)
 r['blend_v'] = (r.af_v + r.b_v) / 2; r['blend_c'] = (r.af_c + r.b_c) / 2
 def wape(g, p, a): return (g[p] - g[a]).abs().sum() / g[a].sum()
 def tab(g):
-    return pd.Series({'A_tot': wape(g, 'pred', 'v'), 'Af_tot': wape(g, 'af_v', 'v'), 'Af_chl': wape(g[g.brand == 'Fresh'], 'af_c', 'ch'), 'B_tot': wape(g, 'b_v', 'v'), 'blend_tot': wape(g, 'blend_v', 'v'),
+    return pd.Series({'A_tot': wape(g, 'pred', 'v'), 'Af_tot': wape(g, 'af_v', 'v'), 'Af_chl': wape(g[g.brand == 'Fresh'], 'af_c', 'ch'), 'Afdow_chl': wape(g[g.brand == 'Fresh'], 'pch_dow', 'ch'), 'mixdow_chl': wape(g[g.brand == 'Fresh'].assign(q=lambda z: (z.pch_dow + z.b_c) / 2), 'q', 'ch'), 'B_tot': wape(g, 'b_v', 'v'), 'blend_tot': wape(g, 'blend_v', 'v'),
                       'A_chl': wape(g[g.brand == 'Fresh'], 'pch', 'ch'), 'B_chl': wape(g[g.brand == 'Fresh'], 'b_c', 'ch'),
                       'blend_chl': wape(g[g.brand == 'Fresh'], 'blend_c', 'ch'), 'n': len(g)})
 pd.set_option('display.width', 200)
