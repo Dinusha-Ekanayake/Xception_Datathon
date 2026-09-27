@@ -163,37 +163,33 @@ Final model: one Tweedie(1.5) log-link GLM per brand (and one for Fresh chilled)
 | Ambient Fresh + Style/Tech | 207 m³ | 22 ambient trucks + 2 vans | slack |
 | S1-078 (Style, 40.66 m³) | | largest vehicle in the *entire* fleet is 38.0 m³ | **unavoidable**; orders can't be split |
 
-**Policy.** A lexicographic MILP, solved exactly with CBC. A stage is accepted only if it is proven optimal and integral; otherwise the previous stage's solution is kept.
+**Policy (revised after critique round).** A lexicographic MILP, solved exactly with CBC. A stage is accepted only if it is proven optimal and integral.
+1. **Fairness first.** Serve every at-risk order (`deferred_yesterday = 1` or `days_since_last_served >= 3`; 10 orders). All 10 are served.
+2. **Access-exclusive.** Serve the van-only chilled outlets, because only one vehicle can reach them. All 3 are served using 2 van trips.
+3. Maximise the number of orders served.
+4. Maximise chilled volume served.
+5. Minimise trip minutes.
 
-1. **Fairness first.** Serve every at-risk order (`deferred_yesterday = 1` or `days_since_last_served ≥ 3`; 10 orders). All 10 are served.
-2. **Access-exclusive.** Serve van-only chilled outlets, because only one vehicle in the fleet can ever reach them. All 3 are served using 2 short van trips.
-3. **Maximise chilled volume served** (perishable value and spoilage risk). Result: 130.99 m³.
-4. Maximise the number of orders served.
-5. Minimise total trip minutes.
+The ambient subproblem is solved separately (58/58 servable), with ambient Fresh trips capped at 5 stops so that an indicative 03:30-start timeline meets every window. Without the cap, 3 stops were 6-38 min late.
 
-The ambient subproblem is solved separately: serve as many orders as possible (58 of 58 servable), then minimise minutes. Ambient Fresh trips are capped at 5 stops so that an indicative 03:30-start timeline meets every stop's window close. Without the cap, 3 stops were 6–38 min late even though the plan was rule-feasible.
+**Result: 77 served / 8 deferred**; 19 of 26 chilled orders (130.96 m3); 318.5 of 409.9 m3 delivered; 27 trips; checker-verified. Deferred:
+- S1-078: unavoidable, oversize.
+- 7 chilled Fresh orders: S1-021 (Colombo), S1-056 (Galle), S1-064/067 (Matara), S1-071/073/075 (Kurunegala). None is at-risk. Every affected outlet except OUT070 still receives its ambient order.
 
-**Result: 76 served, 9 deferred; 318.6 of 409.9 m³ delivered.**
-- The plan uses 27 trips.
-- The feasibility checker, written independently of the solver, confirms all 7 rules.
-- Deferred:
-  - S1-078: unavoidable.
-  - 8 chilled Fresh orders (50.6 m³, 1,380 units): S1-007, 016 (Colombo), 056 (Galle), 064, 067 (Matara), 071, 073, 075 (Kurunegala). Every one has `deferred_yesterday = 0` and was served 1–2 days ago.
-  - Every affected outlet still receives its ambient order today.
+**Binding resource.** Relaxing only the Fresh time budget raises the maximum from 21 chilled orders / 143.8 m3 to 22 / 152.7. Relaxing only reefer capacity raises it to 23 / 167.5. Relaxing both lets all 26 / 181.6 m3 through. Reefer capacity binds harder than reefer time, but the two bind jointly.
 
 **Cost of choices vs the unavoidable minimum**
 
-| Plan | Chilled m³ served | Chilled orders served | At-risk deferred |
-|---|---|---|---|
-| Volume-max (no fairness) | 143.77 | 19 | 1 (S1-083, Puttalam, 5 days unserved) |
-| Fairness then volume | 132.84 | 17 | 0 (all 3 van-only chilled outlets cut) |
-| **Chosen: fairness, then van access, then volume** | **130.99** | **18** | **0** |
+| Plan | Chilled orders | Chilled m3 | At-risk deferred | Van-only deferred |
+|---|---|---|---|---|
+| Max-count (79) | 21 | 140.7 | 1 (S1-083) | 0 |
+| **Chosen** | **19** | **130.96** | **0** | **0** |
+| Agent A final | 19 | 126.25 | 0 | 1 |
+| My earlier v1 (volume before count) | 18 | 130.99 | 0 | 0 |
 
-- The fairness rule costs about 10.9 m³ of chilled.
-- The van-access rule costs only 1.85 m³ more and serves one extra order.
-- Tomorrow, the 8 deferred chilled orders become `deferred_yesterday = 1` and move to the top priority tier.
-
-**Recommendation.** Releasing a single workshop reefer, e.g. VEH004 at 33.4 m³, would remove essentially all of the chilled shortfall. That is worth expediting before the festival.
+- Serving S1-083 (Puttalam, 5 days unserved) ties up a reefer for 188 min, which costs 2 other chilled orders.
+- Tomorrow the 7 deferred chilled orders become `deferred_yesterday = 1` and move to the top tier.
+- Releasing one workshop reefer, e.g. VEH004 at 33.4 m3, would remove nearly all of the shortfall.
 
 **Process lesson.** My first all-in-one MILP hit its time limit in the last stage. CBC then returned an **infeasible** incumbent: 38.65 m³ on a 33.4 m³ truck, and a 305-minute Fresh budget. The independent checker caught it. So: always run the checker; never trust a timed-out solve.
 
