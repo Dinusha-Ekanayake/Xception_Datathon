@@ -22,3 +22,6 @@ datathon/models/
 datathon/submissions/
 datathon/**/*.pkl
 datathon/**/catboost_info/
+datathon/**/validation_*rows*.csv
+datathon/**/*.csv
+datathon/*.ipynb

@@ -36,8 +36,8 @@ Blend weights were chosen on one fold and checked on the other.
 
 | Validation (time folds) | Baseline | A | B | **Final** |
 |---|---|---|---|---|
-| Lateness log-loss, same season 2025 / last 6 weeks | 0.52 / 0.41 (base rate) | 0.1535 / 0.1309 | 0.1526 / 0.1299 | **0.1513 / 0.1290** (AUC ≈ 0.978) |
-| Service MAE (min) | 7.05 / 6.47 (allowance) | 3.60 / 3.76 | 3.58 / 3.75 | **3.57 / 3.73** |
+| Lateness log-loss, same season 2025 / last 6 weeks | 0.52 / 0.41 (base rate) | 0.1535 / 0.1309 | 0.1526 / 0.1299 | **0.1516 / 0.1290** (AUC ≈ 0.978; packaged re-run) |
+| Service MAE (min) | 7.05 / 6.47 (allowance) | 3.60 / 3.76 | 3.58 / 3.75 | **3.56 / 3.73** |
 
 What the debate changed:
 - B's simulator won. It has a day-of-week factor, a route-level random effect and festival-specific ramps, and scores 0.1517 against A's 0.1588.
@@ -81,7 +81,7 @@ The final recipe is also better in festival weeks (5.17% / 4.52%); 7 of the 10 t
   5. use fewer trips and vehicles.
 
   Ambient Fresh trips are capped at 5 stops so that they meet their delivery windows.
-- **Result:** 77 served / 8 deferred, 130.96 m³ of chilled served, 27 trips, 18 vehicles. The plan passes two independent 7-rule checkers, and none of the 03:30 indicative timelines miss a window.
+- **Result:** 77 served / 8 deferred, 130.96 m³ of chilled served, 27 trips, 14 vehicles (single-worker CP-SAT with a fixed seed and a final "fewest vehicles" stage, so the plan is reproducible). The plan passes two independent 7-rule checkers, and none of the 03:30 indicative timelines miss a window.
 - **Deferrals:**
 
   | Deferral | Why | Orders |

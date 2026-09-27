@@ -49,13 +49,15 @@ def urgency(o):
     return int(w)
 
 
-def build(orders, veh, DT, force_in=(), max_fresh_stops=None):
+def build(orders, veh, DT, force_in=(), max_fresh_stops=None, forbid=()):
     groups = sorted(set(orders.grp)); T = [1, 2]
     m = cp_model.CpModel(); x = {}
     for i, o in orders.iterrows():
         for k, v in veh.iterrows():
             if compatible(o, v, DT):
                 for t in T:
+                    if (o.order_ref, v.vehicle_id, str(t)) in forbid:      # timeline-repair cut
+                        continue
                     x[i, k, t] = m.NewBoolVar(f'x{i}_{k}_{t}')
     y = {(k, t, g): m.NewBoolVar(f'y{k}_{t}_{gi}') for k in range(len(veh)) for t in T for gi, g in enumerate(groups)}
     served = {}
@@ -103,12 +105,12 @@ def build(orders, veh, DT, force_in=(), max_fresh_stops=None):
     return m, x, E
 
 
-def lex(orders, veh, DT, stages, force_refs=(), max_fresh_stops=None, time_limit=60, workers=1, seed=0):
+def lex(orders, veh, DT, stages, force_refs=(), max_fresh_stops=None, time_limit=60, workers=1, seed=0, forbid=()):
     orders = orders.reset_index(drop=True); veh = veh.reset_index(drop=True)
     fin = [i for i in range(len(orders)) if orders.loc[i, 'order_ref'] in set(force_refs)]
     fixed = []; vals = {}
     for name in stages:
-        m, x, E = build(orders, veh, DT, force_in=fin, max_fresh_stops=max_fresh_stops)
+        m, x, E = build(orders, veh, DT, force_in=fin, max_fresh_stops=max_fresh_stops, forbid=set(forbid))
         for nm, v in fixed:
             m.Add(E[nm] <= v) if nm in MINIMISE else m.Add(E[nm] >= v)
         m.Minimize(E[name]) if name in MINIMISE else m.Maximize(E[name])
@@ -125,14 +127,34 @@ def lex(orders, veh, DT, stages, force_refs=(), max_fresh_stops=None, time_limit
     return sol, vals
 
 
-def solve(inp, time_limit=60, workers=1, log=print):
+def solve(inp, C, time_limit=60, workers=1, log=print, max_repairs=5):
+    """Chilled/reefer and ambient subproblems, each lexicographic. Then an indicative-timeline repair loop: any stop that
+    would arrive after its window close (03:30 Fresh start) gets its (order, vehicle, trip) slot forbidden and the
+    affected subproblem is re-solved, until no stop is late."""
     S, AV, DT = inp['S'], inp['AV'], inp['DT']
     chil = S.temp_requirement == 'chilled'
     must = S[(S.deferred_yesterday == 1) | (chil & (S.parking_constraint == 'van_only'))].order_ref.tolist()
-    solc, vc = lex(S[chil], AV[AV.temp == 'reefer'], DT, ['count', 'volume', 'trips', 'vehicles'], must, 5, time_limit, workers)
-    sola, va = lex(S[~chil], AV[AV.temp == 'ambient'], DT, ['count', 'priority', 'volume', 'trips', 'vehicles'], must, 5, time_limit, workers)
-    log(f'  2B chilled/reefer stages {vc}; ambient stages {va}')
-    return pd.concat([solc, sola]), dict(chilled=vc, ambient=va)
+    probs = {'chilled': (S[chil], AV[AV.temp == 'reefer'], ['count', 'volume', 'trips', 'vehicles']),
+             'ambient': (S[~chil], AV[AV.temp == 'ambient'], ['count', 'priority', 'volume', 'trips', 'vehicles'])}
+    forbid = {k: set() for k in probs}; sols = {}; vals = {}
+    todo = list(probs)
+    for it in range(max_repairs + 1):
+        for k in todo:
+            o, v, st = probs[k]
+            sols[k], vals[k] = lex(o, v, DT, st, must, 5, time_limit, workers, forbid=forbid[k])
+            log(f'  2B {k} stages {vals[k]} (forbidden slots: {len(forbid[k])})')
+        sub = to_template(pd.concat(sols.values()), C)
+        late = indicative_timeline(sub.astype(str).replace('nan', ''), inp)
+        if not late:
+            break
+        todo = []
+        for ref, mins in late:
+            r = sub[sub.order_ref == ref].iloc[0]
+            k = 'chilled' if S.set_index('order_ref').loc[ref, 'temp_requirement'] == 'chilled' else 'ambient'
+            forbid[k].add((ref, r.vehicle_id, str(r.trip_id))); todo.append(k)
+            log(f'  timeline repair: {ref} {mins} min late on {r.vehicle_id} trip {r.trip_id} -> slot forbidden')
+        todo = sorted(set(todo))
+    return pd.concat(sols.values()), dict(vals=vals, forbidden={k: sorted(v) for k, v in forbid.items()}, timeline_misses=late)
 
 
 def to_template(sol, C):
@@ -145,7 +167,7 @@ def max_served_bound(inp, time_limit=90):
     S, AV, DT = inp['S'], inp['AV'], inp['DT']; chil = S.temp_requirement == 'chilled'
     _, a = lex(S[chil], AV[AV.temp == 'reefer'], DT, ['count'], time_limit=time_limit)
     _, b = lex(S[~chil], AV[AV.temp == 'ambient'], DT, ['count'], time_limit=time_limit)
-    return a['count'], b['count']
+    return a['count'][0], b['count'][0]
 
 
 def indicative_timeline(sub, inp):
