@@ -2,6 +2,10 @@
 
 ## Pipeline and models
 
+![Architecture diagram 1](architecture_1.png)
+
+<details><summary>Mermaid source</summary>
+
 ```mermaid
 flowchart LR
   subgraph RAW["Raw data (DATA_DIR, never copied)"]
@@ -12,10 +16,10 @@ flowchart LR
   end
 
   subgraph PREP["Preprocessing - src/data.py, src/features_*.py"]
-    J[Join order to leg 1:1<br/>(route_id, seq)]
+    J["Join order to leg 1:1<br/>(route_id, seq)"]
     L["Labels<br/>service = leave - max(arrival, open)<br/>late = arrival > close"]
-    FA[A features: route structure,<br/>slack, load, traffic]
-    FB[B features: mechanism terms,<br/>cumulative waits/excess travel,<br/>festival-specific ramps]
+    FA["A features: route structure,<br/>slack, load, traffic"]
+    FB["B features: mechanism terms,<br/>cumulative waits/excess travel,<br/>festival-specific ramps"]
   end
 
   subgraph T1["Task 1 - service time and P(late)"]
@@ -56,6 +60,8 @@ flowchart LR
   S2 --> CP --> RP --> CK --> O3[submission_task2b.csv]
 ```
 
+</details>
+
 **Saved artifacts** (`models/`)
 - `task1_A.joblib`, `task1_B.joblib`: all fitted Task 1 models.
 - `task1_B_no_road_conditions.joblib`: the fallback.
@@ -65,6 +71,10 @@ flowchart LR
 - `validation_*.csv`: validation outputs.
 
 ## Proposed deployment
+
+![Architecture diagram 2](architecture_2.png)
+
+<details><summary>Mermaid source</summary>
 
 ```mermaid
 flowchart TB
@@ -84,6 +94,8 @@ flowchart TB
   end
   MON["Monitoring: weekly log-loss, MAE and WAPE vs actuals;<br/>retrain monthly or on drift"] -.-> T1M & T2
 ```
+
+</details>
 
 **Runtime and deployment notes**
 - Models are served as a Python batch job; containerise with `requirements.txt`.

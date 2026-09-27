@@ -32,19 +32,19 @@ remaining differences are the blend weights below.
 | Lateness | Monte-Carlo **route simulator** (delay propagation) + direct GBM + GBM with simulator features. Final = **0.4·A + 0.6·B** |
 | Service | A: LightGBM/XGBoost/CatBoost ensemble; B: LightGBM hybrid with a parametric outlet model. Final = **0.3·A + 0.7·B** |
 
-Blend weights were chosen on one fold and checked on the other.
+Blend weights were chosen on one fold and checked on the other. The same two folds also report the final score, so the small gain over B alone (about 0.001 log loss, 0.015 min MAE) is mildly optimistic.
 
 | Validation (time folds) | Baseline | A | B | **Final** |
 |---|---|---|---|---|
-| Lateness log-loss, same season 2025 / last 6 weeks | 0.52 / 0.41 (base rate) | 0.1535 / 0.1309 | 0.1526 / 0.1299 | **0.1516 / 0.1290** (AUC ≈ 0.978; packaged re-run) |
-| Service MAE (min) | 7.05 / 6.47 (allowance) | 3.60 / 3.76 | 3.58 / 3.75 | **3.56 / 3.73** |
+| Lateness log-loss, same season 2025 / last 6 weeks | 0.52 / 0.41 (base rate) | 0.1536 / 0.1302 | 0.1526 / 0.1299 | **0.1516 / 0.1290** (AUC ≈ 0.978; packaged re-run) |
+| Service MAE (min) | 6.47 / 7.09 (allowance) | 3.60 / 3.76 | 3.58 / 3.75 | **3.56 / 3.73** |
 
 What the debate changed:
 - B's simulator won. It has a day-of-week factor, a route-level random effect and festival-specific ramps, and scores 0.1517 against A's 0.1588.
 - A's extra GBMs still add a little through the blend.
 - A time-trend feature hurts the tree models, so no tree model uses one.
 
-**road_conditions:** both agents measured it as very valuable. Without it, log loss rises from 0.153 to 0.239 on the same-season fold. It is supplied General Data and is date-specific, but it cannot be forecast from its own past, so it acts as the day's realised disruption. **Decision: use it and disclose it. Also ship a no-road-conditions fallback model and report its cost** (log loss 0.166 / 0.239).
+**road_conditions:** both agents measured it as very valuable. Without it, log loss rises from 0.153 to 0.239 on the same-season fold. It is supplied General Data and is date-specific, but it cannot be forecast from its own past, so it acts as the day's realised disruption. **Decision: use it and disclose it. Also ship a no-road-conditions fallback model and report its cost** (log loss 0.239 / 0.166, same season / last 6 weeks).
 
 ## Task 2A: weekly depot × brand demand
 
@@ -65,7 +65,7 @@ What the debate changed:
 | B Tweedie GLM | 4.64% | 4.54% |
 | **Final** | **4.15%** | **4.39%** |
 
-The final recipe is also better in festival weeks (5.17% / 4.52%); 7 of the 10 test weeks are festival or holiday weeks. Tech WAPE stays at about 29%, but Tech is only about 1% of the volume.
+On the mirror origin 2025-03-31, B's plain chilled GLM is slightly better (5.24% vs 5.52%), but the final recipe wins overall. The final recipe is also better in festival weeks (5.17% / 4.52%); 7 of the 10 test weeks are festival or holiday weeks. Tech WAPE stays at about 29%, but Tech is only about 1% of the volume.
 
 ## Task 2B: peak-day allocation (S1)
 
@@ -78,7 +78,7 @@ The final recipe is also better in festival weeks (5.17% / 4.52%); 7 of the 10 t
   2. protect van-only outlets (only one vehicle can serve them);
   3. maximise orders served;
   4. maximise chilled m³;
-  5. use fewer trips and vehicles.
+  5. use fewer trips and vehicles, found within the solver budget. Stages 1–4 are proven optimal.
 
   Ambient Fresh trips are capped at 5 stops so that they meet their delivery windows.
 - **Result:** 77 served / 8 deferred, 130.96 m³ of chilled served, 27 trips, 14 vehicles (single-worker CP-SAT with a fixed seed and a final "fewest vehicles" stage, so the plan is reproducible). The plan passes two independent 7-rule checkers, and none of the 03:30 indicative timelines miss a window.

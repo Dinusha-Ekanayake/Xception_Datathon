@@ -25,3 +25,5 @@ datathon/**/catboost_info/
 datathon/**/validation_*rows*.csv
 datathon/**/*.csv
 datathon/*.ipynb
+work/**/pkg_copy/
+*.ipynb
