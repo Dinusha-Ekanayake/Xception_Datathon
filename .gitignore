@@ -12,4 +12,3 @@ work/**/*.pkl
 work/**/*.joblib
 work/**/*.txt
 work/**/*.json
-work/agent_a/
