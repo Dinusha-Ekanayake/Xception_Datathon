@@ -90,7 +90,7 @@ Optional environment variables: `MODELS_DIR`, `SUB_DIR`, `N_THREADS`.
 |---|---|
 | `train.py` | 9.4 min measured (Task 1 about 4 min, 2B about 5.5 min, 2A seconds) |
 | `validate.py --task 1` | 5.9 min measured |
-| Notebook | 6.4 min measured, including a live 2B solve and a live Task 1 fold refit |
+| Notebook | 10.9 min measured, with full live training (Task 1 A + B refit, 2A, 2B solve); submissions reproduce byte-identical |
 
 ## Reproducibility
 
