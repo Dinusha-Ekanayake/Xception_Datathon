@@ -1,0 +1,47 @@
+import pandas as pd,numpy as np
+from common import *
+def build():
+    g=load(); o=g['outlets']; sa=g['service_allowance']; cal=g['calendar']; ts=g['traffic_speed']; rc=g['road_conditions']; dt=g['district_travel']
+    out=[]
+    for part,d,l in [('train',g['dtr'],g['ltr']),('test',g['dte'],g['lte'])]:
+        d=d[d.route_id.notna()]
+        x=l.merge(d[['route_id','seq_in_route','delivery_id','order_date','dispatch_status','temp_requirement','order_units','order_weight_kg','order_volume_m3']],left_on=['route_id','seq'],right_on=['route_id','seq_in_route'],how='left')
+        assert x.delivery_id.notna().all()
+        x['part']=part; out.append(x)
+    x=pd.concat(out,ignore_index=True)
+    x=x.merge(o[['outlet_id','dock_type','parking_constraint','mall_window','window_open_time','window_close_time']],left_on='to_outlet',right_on='outlet_id',how='left')
+    x=x.merge(sa,on=['brand','dock_type'],how='left')
+    x=x.merge(cal[['date','is_payday','festival_ramp','is_holiday','is_weekend','iso_week']],on='date',how='left')
+    x=x.merge(rc,on=['district','date'],how='left')
+    x=x.merge(dt[['district','free_flow_kmh','road_class','inter_stop_freeflow_min','depot_to_district_freeflow_min']],on='district',how='left')
+    for c in ['planned_depart_time','planned_arrival_time','window_open_time','window_close_time']:
+        x[c[:-5]+'_m']=hm(x[c])
+    for c in ['actual_depart_time','arrival_time','leave_outlet_time']:
+        if c in x: x[c+'_m']=hm(x[c])
+    x=x.sort_values(['route_id','seq']).reset_index(drop=True)
+    x['wo']=x.window_open_m; x['wc']=x.window_close_m; x['parr']=x.planned_arrival_m; x['pdep']=x.planned_depart_m
+    x['pdep_hr']=(x.pdep//60).astype(int)
+    T=ts.set_index(['district','hour','monsoon']).speed_index
+    x['spd_pl']=T.reindex(pd.MultiIndex.from_arrays([x.district,x.pdep_hr,x.monsoon])).values
+    x['exp_travel']=x.planned_travel_duration_min*100/x.spd_pl*100/x.disruption_index
+    x['n_stops']=x.groupby('route_id').seq.transform('size')
+    x['slack_close']=x.wc-x.parr
+    x['slack_open']=x.wo-x.parr
+    x['cum_allow']=x.groupby('route_id').service_allowance_min.cumsum()-x.service_allowance_min
+    x['cum_travel_excess']=x.groupby('route_id').exp_travel.cumsum()-x.groupby('route_id').planned_travel_duration_min.cumsum()
+    # plan-based waits ignored by planner: cumulative early-arrival waits before this stop
+    x['pwait']=np.maximum(0,x.wo-x.parr)
+    x['cum_pwait']=x.groupby('route_id').pwait.cumsum()-x.pwait
+    x['start_pdep']=x.groupby('route_id').pdep.transform('first')
+    x['days_deferred']=(pd.to_datetime(x.date)-pd.to_datetime(x.order_date)).dt.days
+    x['lu']=np.log(x.order_units); x['lv']=np.log(x.order_volume_m3); x['lw']=np.log(x.order_weight_kg)
+    x['chilled']=(x.temp_requirement=='chilled').astype(int)
+    x['van']=(x.vehicle_type=='van').astype(int)
+    if 'leave_outlet_time_m' in x:
+        x['svc']=x.leave_outlet_time_m-np.maximum(x.arrival_time_m,x.wo)
+        x['late']=(x.arrival_time_m>x.wc).astype(float)
+        x.loc[x.part=='test',['svc','late']]=np.nan
+    return x
+if __name__=='__main__':
+    x=build(); x.to_pickle('X.pkl'); print(x.shape); print(x[x.part=='test'].isna().sum()[lambda s:s>0])
+    print(x.groupby('part')[['slack_close','n_stops','lu','exp_travel','disruption_index','monsoon','days_deferred']].mean())
