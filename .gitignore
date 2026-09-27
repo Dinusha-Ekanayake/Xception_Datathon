@@ -16,3 +16,9 @@ work/**/*.pkl
 work/**/*.log
 work/**/catboost_info/
 work/agent_b/critique/*.pkl
+
+# Final package: model files and predictions are data derivatives - keep local, ship in the zip
+datathon/models/
+datathon/submissions/
+datathon/**/*.pkl
+datathon/**/catboost_info/
