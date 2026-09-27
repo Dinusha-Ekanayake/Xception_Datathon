@@ -5,3 +5,11 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 catboost_info/
+
+# Derived outputs (predictions/models) stay local until the final packaging step
+work/**/*.csv
+work/**/*.pkl
+work/**/*.joblib
+work/**/*.txt
+work/**/*.json
+work/agent_a/
