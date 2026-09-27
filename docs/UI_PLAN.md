@@ -87,17 +87,23 @@ Goal: one small app, **Waypoint Planning Intelligence**, that we use to present 
 6. 4:20–5:00 Challenges and what the agent debate changed
 
 ## Figma design (high fidelity)
-**File:** [Waypoint GO · Datathon Intelligence](https://www.figma.com/design/aScHe6zDJNCWhCQkQmUvZ7). The file is in the personal team, so move it into the Tech-Triathlon folder if needed. It holds one section with five 1440×900 desktop screens, in storyboard order:
+**File:** [Waypoint GO · Datathon Intelligence](https://www.figma.com/design/aScHe6zDJNCWhCQkQmUvZ7) (personal team, so move it into the Tech-Triathlon folder if needed). The file has two sections.
 
-| # | Screen | Shows |
-|---|---|---|
-| 01 | Overview | Headline metrics, the three task pipelines, the two-agent decision log |
-| 02 | Label lab | A real stop timeline (planned, arrived, wait, service, left), the kept vs rejected label formulas, a late example, the evidence list, a service-time histogram |
-| 03 | Risk board | 16 Feb 2026 Peliyagoda Fresh routes ranked by risk, and a stop-by-stop timeline for VEH034 with the window, arrival, predicted service and P(late) |
-| 04 | Forecast | Peliyagoda weeks 10–23 history plus forecast, stacked chilled/ambient/Style/Tech bars, festival markers, the forecast's drivers, the back-test comparison |
-| 05 | Peak day | The reefer fleet board (8 trips, capacity and time gauges), the relaxation proof, the 8 deferrals with reasons |
+### 1. Dispatcher · prediction features (top section, the product UI)
+These are the Datathon predictions as a dispatcher (Priya, Peliyagoda) would use them, inside the existing Dispatcher app shell. It uses the same sidebar, and the new *Late risk* and *Unloading* items sit alongside the existing Orders, Plan, Live trips, Issues and Forecast. The screens use no model jargon: each one says what will happen and what to do.
 
-It reuses the Dispatcher design language (GO / Datathon brand, Google Sans Flex, mint #E7F3F2 canvas, white cards with 28 px corners, 22 px KPI cards, pill chips, #031B08 call-to-action button, red and amber only for risk). Every number on the screens comes from the final submissions and the validation outputs.
+| # | Screen | Prediction used | What the dispatcher does with it |
+|---|---|---|---|
+| 11 | Overview · tomorrow | Task 1 + 2A | Sees the 7 routes with likely-late stops and 3 suggested actions after the 4 PM cutoff |
+| 12 | Late risk | Task 1 late probability | Opens a route, sees each stop's window, planned arrival, expected unloading and chance of being late, then notifies the store, moves the stop or leaves earlier |
+| 13 | Unloading times | Task 1 service time | Finds outlets whose unloading regularly beats the allowance, and re-times them in planning |
+| 14 | Capacity forecast | Task 2A | Sees the 10-week volume and the 4 weeks that need action (New Year run-up, holiday closure, Vesak, Poson), and books reefers and shifts |
+| 15 | Plan · festival peak day | Task 2B | Reviews 77 served / 8 deferred, the reefer fleet limit and what would help, then publishes and notifies stores |
+
+### 2. v1 · Model presentation (lower section, for the judges' demo video)
+The earlier screens explain the models: pipeline, label construction, evidence, back-tests and the relaxation proof. Use them in the Datathon video. They are not the product UI.
+
+Both sections reuse the Dispatcher design language (Google Sans Flex, mint #E7F3F2 canvas, white cards with 28 px corners, 22 px KPI cards, pill chips, #031B08 call-to-action button, red and amber only for risk). Every number comes from the final submissions and the validation outputs.
 
 ## Build notes
 - Every number the app shows comes from `datathon/models` and `datathon/submissions` (the saved outputs
