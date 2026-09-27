@@ -164,6 +164,18 @@ def forecast(origin_widx, method, H=10):
         return fw.merge(a, how='left').fillna({'pred': 0})
     raise ValueError(method)
 
+def chilled_dow(origin_widx, H=10, weeks=26):
+    """daily chilled = daily A-fest total x (depot, dow) chilled share over last `weeks` weeks (share varies 0.32 Fri..0.39 Tue)."""
+    hist = daily[daily.widx < origin_widx]
+    fut = daily[(daily.widx >= origin_widx) & (daily.widx < origin_widx + H)].drop(columns=['n', 'v', 'ch'])
+    fut = expected_n(hist, fut)
+    f = daily_ols(hist, fut, XD_FS)
+    h = hist[(hist.brand == 'Fresh') & (hist.widx >= origin_widx - weeks)]
+    sh = (h.groupby(['depot', 'dow']).ch.sum() / h.groupby(['depot', 'dow']).v.sum()).rename('sh').reset_index()
+    f = f.merge(sh, on=['depot', 'dow'], how='left')
+    f['c_hat'] = np.where(f.brand == 'Fresh', f.v_hat * f.sh, 0)
+    return f.groupby(['widx', 'depot', 'brand']).c_hat.sum().rename('pch_dow').reset_index()
+
 def chilled_share(origin_widx):
     h = W[(W.widx < origin_widx) & (W.widx >= origin_widx - 26) & (W.brand == 'Fresh')]
     return (h.groupby('depot').ch.sum() / h.groupby('depot').v.sum()).to_dict()

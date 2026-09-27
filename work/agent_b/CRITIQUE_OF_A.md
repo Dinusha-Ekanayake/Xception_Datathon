@@ -120,6 +120,62 @@ A's critique made me re-rank count above volume. **B v2 does at least as well as
 | 2A | B's festival-specific daily GLM with a modelled chilled series. Optionally add A's schedule counts to the Fresh/Style volume. |
 | 2B | B v2 (77/8, 130.96 m³ chilled, all at-risk and van-only outlets served, no window misses). Take A's optimality proof into the write-up. |
 
-## Addendum: rerun of A's Task 1 pipeline and A+B blend
+## Addendum: A's Task 1 rerun and the A+B blend
+My full rerun of A's pipeline was too slow on the shared CPUs, so I stopped it. A has since saved per-row predictions (`ev_*.pkl`) on exactly my FA and FB boundaries. I joined those with mine on delivery_id (`critique/blend_verify.py`): 4,986 and 5,461 rows, labels identical row by row. The weights were chosen on one fold and scored on the other.
 
-(pending: filled in when `h2h_A.pkl` completes)
+| Fold | Model | svc MAE | svc RMSE | LL | Brier | AUC |
+|---|---|---|---|---|---|---|
+| FA | A final | 3.623 | 5.513 | 0.1535 | 0.0485 | 0.9784 |
+| FA | B final | 3.579 | 5.369 | 0.1526 | 0.0488 | 0.9786 |
+| FA | **blend: late 0.4A+0.6B, svc 0.3A+0.7B** | **3.569** | **5.368** | **0.1513** | **0.0483** | **0.9789** |
+| FB | A final | 3.776 | 5.948 | 0.1309 | 0.0408 | 0.9768 |
+| FB | B final | 3.753 | 5.875 | 0.1299 | 0.0407 | 0.9765 |
+| FB | **same blend** | **3.729** | **5.837** | **0.1290** | **0.0404** | **0.9771** |
+
+The blend beats B final on **both** folds for both targets. The gains are small (about 0.001 LL and 0.01–0.02 min MAE) but consistent, and the cross-fold weight choice is stable (late w_A 0.4–0.5, svc w_A 0.3–0.5).
+
+## Round 3: final position
+
+**Task 1.** Adopted the blend in `agent_b/submission_task1.csv`: late = 0.4·A + 0.6·B, service = 0.3·A + 0.7·B.
+- Uses A's `submission_task1_Aonly.csv` and my `critique/my_t1_Bonly.csv`. The two correlate at 0.994 (service) and 0.994 (late).
+- The late column matches A's current submission exactly.
+
+| Recipe | FA LL / Brier / AUC | FB LL / Brier / AUC | FA svc MAE / RMSE | FB svc MAE / RMSE |
+|---|---|---|---|---|
+| late 0.4A+0.6B; svc 0.3A+0.7B | 0.1513 / 0.0483 / 0.979 | 0.1290 / 0.0404 / 0.977 | 3.569 / 5.368 | 3.729 / 5.837 |
+
+- road_conditions is used and disclosed. The no-RC fallback costs +0.04 to +0.09 LL (B pipeline: 0.166 / 0.239).
+
+**Task 2A.** I verified A-fest independently in my harness (`critique/r3_t2a.py`, same 17 origins). A's numbers reproduce exactly.
+
+| WAPE | A-fest total | B GLM total | 50/50 total | Chilled: const share × A-fest | Chilled: B GLM | **Chilled: B weekday-aware share × A-fest total** | Chilled: A dow-share |
+|---|---|---|---|---|---|---|---|
+| all 17 origins | **4.15%** | 4.64% | 4.33% | 4.75% | 4.54% | **4.39%** | 4.79% |
+| festival/holiday weeks | **5.17%** | 5.52% | 5.24% | 5.40% | 4.66% | **4.52%** | 5.45% |
+| normal weeks | **3.55%** | 4.12% | 3.78% | 4.36% | 4.47% | **4.31%** | 4.39% |
+| mirror 2025-03-31 | 4.33% | 4.48% | **4.28%** | 6.64% | **5.24%** | 5.52% | 6.73% |
+
+**Final 2A recipe** (`task2a_final_v2.py` → `agent_b/submission_task2a.csv`):
+- **Total** = A-fest (volume per order × exact weekday order schedule, festival-specific ramps).
+- **Chilled** (Fresh only) = A-fest total × (B chilled GLM / B total GLM) per depot-week. This carries the weekday mix and trend of the chilled share, and chilled ≤ total by construction.
+- Style/Tech chilled = 0.
+- Backtest: **total 4.15%, chilled 4.39%**; festival weeks 5.17% / 4.52%; mirror 4.33% / 5.52%.
+- Test-period chilled share 0.361–0.388. The totals differ from my v1 GLM by 1.4% on average.
+
+**Task 2B.** A's `submission_task2b_combined.csv` and my B v2 make **identical decisions**: the same 77 served and the same 8 deferred (S1-021, 056, 064, 067, 071, 073, 075, 078). Both have 27 trips, 4,179 trip-minutes, at most 5 stops per trip, no indicative window misses, all 10 at-risk orders served and all 3 van-only chilled orders served. 60 orders sit on different vehicle/trip slots.
+
+| Plan | Vehicles used | Trips | Trip-min | Min Fresh slack | Window misses |
+|---|---|---|---|---|---|
+| **A combined (adopted)** | **18** | 27 | 4,179 | 2 min | 0 |
+| B v2 | 21 | 27 | 4,179 | 4 min | 0 |
+
+**Submit A combined**, now copied to `agent_b/submission_task2b.csv` and re-checked FEASIBLE.
+- Tie-break: 3 fewer vehicles and drivers deployed for the same service leaves 3 trucks free as a same-day reserve on a peak day. Judges can read that as better resource use.
+- The 2-minute vs 4-minute Fresh slack is immaterial.
+- For the write-up: A's decomposition proof (79 max), my relaxation table (capacity binds harder than time; the 4-reefer fleet is the true bottleneck), and the cost ledger (1 unavoidable oversize deferral; 5 forced by reefers; 2 chosen to serve S1-083 on its second day).
+
+| Task | Final recipe | Key validation |
+|---|---|---|
+| 1 | late 0.4A+0.6B; service 0.3A+0.7B | LL 0.1513 / 0.1290; MAE 3.57 / 3.73 |
+| 2A | A-fest total + B weekday-aware chilled share | WAPE total 4.15%, chilled 4.39% (17 origins) |
+| 2B | A combined plan: 77 / 8, 130.96 m³ chilled, 18 vehicles | Feasible (both checkers); 0 window misses; all at-risk and van-only orders served |
