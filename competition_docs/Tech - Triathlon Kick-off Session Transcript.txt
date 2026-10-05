@@ -1,0 +1,315 @@
+Tech - Triathlon Kick-off Session
+Thu, Sep 24, 2026
+
+0:03 - Channuka Jayatilaka
+sign on for a couple of minutes before we get started.
+
+2:02 - Channuka Jayatilaka
+then we will get started. So once again, guys, welcome to the kickoff session for Tech Trap in 2026. Thank you all for taking time to be here today. So let me give an introduction about the session in itself first. So this session is organized today to officially kick off the proceedings for Tech Traps in 2026. And this is where we will give you the full picture of what the next few weeks looks like, will look like, And we will walk you through the theme, the phases, the timeline, the rules, and more important information that you would want to know about the competition before you get started.
+
+ And also the three challenge leads of the three phases of the competition will take you through each of the phases in detail and also. There will be a QA session at the end where you all can direct any questions you all have, or rather, judges will answer any questions that you all have. So, I want to remind you all also: mention that you all can drop any questions that you all have in the chat now itself as you all go.
+
+ And then, towards the end of the session, we will answer how much questions that we can through what you all submit. So, yeah, without further ado, let's get started. And just to introduce myself, I'm Shanuku Jai Dilna, and I'm Associate Brand AI Marketing at RootCode, and be your host for today's session. And I'm sure, as you all know, Tech Tratner is a competition organized by RootCode. So, and as I'm sure all of you all, most of you all know, RootCode is an AI transformation company.
+
+ So, we help. And we work with global enterprises and governments to help them reach their transformation objectives with AI. And this year we've molded Tech Trackthon and we've changed up the way we do things a bit to make sure that Tech Track 12 comes directly out of that work. And with this being our fourth consecutive year running it, every year we try to make the challenge look a little bit more like what we actually do here at Group.
+
+
+
+4:16 - Channuka Jayatilaka
+And a bit more about the competition. So TechSharpland, the main reason TechSharpen exists is because real products are never built by one discipline alone. And maybe a lot of competition may ask you to pick one lane, but you can but we combine all the lanes that are engineering, UX design and artificial intelligence into one single competition because that's how products actually come together with all three phases working in harmony.
+
+
+
+4:47 - Channuka Jayatilaka
+And the theme of Tech Chattano 2026. The theme of TechCathon 2026 is the intelligent enterprise. So a bit more context about the theme is if I go into detail, let's say every business collects information, every business adds information, but the challenge is putting this information to actual practice and getting a useful output of it. So an intelligent enterprise would connect its people, processes, systems, so it can make better decisions.
+
+ And cut out on the server, respond faster when things change. So, this answers questions like: how does a business capture the right information? How does it work? How does work move between teams? How quickly can it spot a problem and respond to it? So, becoming an intelligent enterprise is improving all of these things that happen every day. And it's not one big transformation, but one solution at a time.
+
+ So, it's part of the journey. Towards a business diversity. And in this year, your Team as part of Tech Tracker will take on part of this journey that I mentioned. And as you all know, the field of competition is very tough pretty much every year. And this is no different as well, where we have 170 plus teams and 1100 plus participants. You all are competing amongst the best of the best in among the universities in Sri Lakmana.
+
+ Yeah, so the phases of the competition. And the phases of the competition.
+
+6:32 - Channuka Jayatilaka
+One second. Yeah, so this is the main part that has changed this year. So this is the biggest change that we have made this year. So if you all know, in previous years the three challenges ran connected but separately. They ran in three individual phases where receive the booklets on the first day and once the designer is done you would next receive the hackathon booklet and then once that's done the Deathon booklet and the challenges would be separate in itself.
+
+ But this year there is one business challenge and it would run continuously across all three phases. You'll get the brief and the data sets and everything you need for the entire challenge on day one. And you have five days for each phase. Each submission will happen at the end of five days consecutively. So, day five, the designathon submission, day ten, hackathon submission, and day fifteen, the data con submission finally.
+
+ So, the main reason that we decided to make this change is because this is how AI transformation projects actually get tackled. As I mentioned, we want to give you all the experience that about most similar to what we do actually do here at Roof Code. So, in this instance, you would start with product thinking, design the solution, then ultimately, engine solution, and you have the AI components that transform it.
+
+ So, it's one continuous piece of work and not separate phases and challenges. Yeah, so like, I mentioned, we can get into the timeline. The timeline describes a lot of what I mentioned as well. We are at the kickoff session right now. So next would be the challenges beginning. And as I mentioned, you already received the challenge booklet at 12 midnight today. And you can get started on your work.
+
+ At the end of the first five days, you already have to submit your design consolation. At the end of 10 days, hack consolation. And fifteen days data consolution. And after that, we will have a semi-final stage for the semi-finalists. And once the seven finalists go through seven final stage, ultimately there will be a final finals than finally for the finalists to crown the winners of Tetra Twenty Six.
+
+ A few rules to go through. So I think I mentioned the first one multiple times. This is one business challenge that runs across three phases. And importantly, every submission must be original work that has published or exhibited before. Every deadline is final. And please note that if you miss a deadline, it will result in, you may continue to the next phase, but it will result in zero marks for that particular phase.
+
+ And this is important because the design of the hackathon and the etiquette all three contribute equally to your final scope. So if you miss a phase, you will receive zero for that particular phase. Rather, if you submit late, you will.
+
+9:29 - Channuka Jayatilaka
+Sorry, if you miss a phase, you will receive zero not for that particular phase. And you may use any programming language, frameworks, IDs, and AI tools of your choice, but they must be disclosed. And we have mentioned this in the booklet as well that you already received. So you can go through this more in detail within the booklet. And all dates and times must follow they follow Sri Lakmana Standard Time.
+
+ So any times that you see mentioned in the booklet or in the communications, they do represent Sri Lakmana Standard Time as we are as this participant is only open to residents of Sri Lakmana.
+
+10:09 - Channuka Jayatilaka
+Yeah, so this is what you all are competing for. And I'm sure you all all know there are some lucrative cash prices available for the teams. There's five hundred thousand Lakmana rupees for the winning Team, two hundred thousand for the runners up and a hundred thousand for the second runners up. And that is not all. We have many more many for many more benefits that may be even more even more lucrative to some of you here that such as fast track pathways to internship opportunities, spotlighting winners.
+
+ So the winners will be winners' work will be spotlighted on our RookCo website, just like the past year's winners are currently right now. And then you'll also receive a valuable certificate on your achievement at Tech Track. And you will also receive career guidance support and benefits such as that from our RookCo Team internally.
+
+10:59 - Channuka Jayatilaka
+Yeah, so.
+
+11:00 - Dhanushka Liyanage
+then I would like to hand over to uh darushka who will continue with the uh with the uh brief regarding the design kickoff uh regarding the design thank you yeah thank you janaka um all right uh so we have more than 130 parts one that's really nice so all right come everyone so this is the kickoff for the part two designathon so um let me introduce myself so my name is kanishka denake I'm an associate lead us designer at roadcore so today I will I just want to walk you through how this phase works uh what you will need to hand in and what are the deliverables and what are the rules and things in the design ethanol phase so once the problems out uh you got a five days to submission will do in five for designeth Let me move into my next slide.
+
+ So, what we are basically asking is one simple thing. We need one operation, one system, which basically means that you are supposed to work on one system, which might have several faces, several personas, you might come up with several actors, but at the end of the day, you have to make sure that is that tied together to one system. So, you might have a for other person, you might have a app just mobile app and other person have a desktop application.
+
+ So, but at the end of the day, those should work together as one system. So that's the basically basic idea of one operation and one system. So in the design phase, interaction design should work like that. We'll move into my next slide and the rest train and the judging criteria. Quick note on that: before you dive into this core, you don't need to decide every screen you can came up with. Please don't do so.
+
+ Just focus on the screen. Each person actually needs to do their jobs. You might came up with several personas. Those personnel might serve several jobs. So just make your design around those jobs only so uh honestly a small well-reasoned solution is going to be something huge and unfocused so we are grading restraint on purpose so make sure your solutions are focusable moving into my next slide so design for the date break so this is something very important I wanted to keep a small stress on here So digression design.
+
+ Those designs are basically, we are always keeping happy path for our designs. But in the prior line, we are hoping you will at least one screen. At least one screen, you should came up with the second path. So it's basically like this. You might have several personas. We don't need every single person to be have a sad path, but if you can came up with at least one side path for one screen, that how the failure work, that could be really fine.
+
+ So just pick a one failure and just tell us why you pick it and why it actually matter to whatever you are designing for. That's basically we asking. Moving into the next slide.
+
+14:32 - Dhanushka Liyanage
+So this is something that we are grading you for. User personnel. We need a user personas for each actor you're selecting and the user screen floors and as well as as Mali mentioned the regression screens and the demo video where you should explain how your design interaction works and the hyperlink prototypes. We are here we are expecting you to submit prototype, or else you can came up with a chimp prototype, which is you can use AI, of course, and also you can use frame or anything, just hyper-to-prototypes with the actually the way of your system is working.
+
+ We need to see how its impression designs are working. And the core aid of exponential, which is optional, and style guide, which is also optional. If you are using a design system or something, that's up to you to decide. But if you are having something from the scratch, just mention the study guide, so it will be easiest to go through. And the AI tool disclosure, which is very important. We need to know that what type of AI tools you are using.
+
+ We are not going to ask you to don't use AI. Use AI as much as possible. We are not worried about it. But let us know what tools you've been using and how. Being assisted in your process. So we can basically see how the things being work. Yeah, that's the developers we are asking in the design phase. But submit and bin. So you guys, we are hoping that you guys submit a design file to us, which is a Sigma file, which should have separate pages for the personnel, for the designs.
+
+ And also for the user screen flows. So those everything should be under one design file in a separate pages. And the prototype link you can give us a separate prototype link, which could be HTML framework, which is up to you guys to decide. And this pen video, you are supposed to have a three to five minutes video, which should be uploading to the YouTube and send us a URL. So, within day five, you should submit those stuff.
+
+
+
+16:55 - Dhanushka Liyanage
+Then, how this phase score? This is the most important part. As you see over here, problem framing is waiting 25%. So, that's the main part over here because we need to see how your thought process is going on. So, since you guys can use AI and all the things. So we need to know that whether you really understood the problem. So that's why the problem framing part is having 25%. And the user context fidelity having a 20%, where we want to see that whether your system is really aligned with the real-life systems.
+
+ So you have to mimic the reality, actually. So domain context is very important here. And the visual and the interaction design here we have weighted 50% which is also super important that how you think and how the design system works how the interaction works and those things are super important so it will also weight at 50% and the restraint and prioritization this is something really important you are not supposed to design every screen possible You have to prioritize some of the stuff.
+
+ Don't afraid to cut things off. So prioritize what you really need and restrain some of the stuff. So it's up to you guys to decide. So it also getting a 50% marks. And the degradation screen quality. This is also something really important, as I said earlier. Just let us know what the degradation screen you selected, what's the side path. Just the one screen is really enough and just want to see that how the thought process goes there.
+
+ And the domain accuracy. Of course, this is a 10% mark because you have to have some sort of research to understand the domain accuracy. So go through the problem and just do a little bit of research on how the things work. And the domain accuracy is also super important to solve the real problem. So it was getting a 10% weight at you. Yeah, this is how the face is scored. I'm gonna move on to the next slide.
+
+ Yeah, this is small rules are there. Your designs is just exactly submission on the day for you. So please submit on time. So it will be really help us to start marking on your designs. And also, you may keep developing a solution on the hackathon. So it's up to you guys to but let us please let us know what deviation you make in the hackathon phase and also AI tool is closer. So AI tools are completely allowed and please let us know what was assisted and what was not.
+
+ So it will be help us to understand the whole process.
+
+19:49 - Dhanushka Liyanage
+Yes, this is basically everything in a nutshell. And one operation, one system, you will have five days to dock the things and the submission in the file. And go build that something actually hold together to the end and don't be afraid to cut things out. And good luck. Over to you, Krishan.
+
+20:16 - Krishan Samarawickrama
+Yeah, thank you, Damshana. So like I saw already, but welcome to the hackathon phase.
+
+20:26 - Krishan Samarawickrama
+Let me introduce myself first. So Swan Krishan, I'm seeing the creator group. I'll be responsible for the hackathon phase of the button. And when it comes to the hackathon problem, so basically in the design attending the question was what what are they going to build and how it looks like, So in Hakatar, so does it work?
+
+20:54 - Krishan Samarawickrama
+Whatever you design in the design attendance, it should work in Hakatar first.
+
+21:02 - Krishan Samarawickrama
+Make sure all the workflows or all the user personas that you have designed in the design term. Work in the hackathon phase. So basically, what we need is like end-to-end working products. So a judge will be able to start from the login screen and at the end should see the results. And each here are some ground rules. So, rule number one: so, when you're building the design, there might be some changes here and there, but after you submit the design design, make sure that you do minimal changes to the design as much as possible.
+
+ And if there are some, changes, let us know in the repository itself, there should be another section. In that section, explain why didn't work in the this flow didn't work that you have designed in the design again. And in your example, why you have changed it. So maybe a small explanation would help. And It should be the second one here. It be, as I said earlier, operable end-to-end. Judge Matt be able to run the complete cycle through your system, and every user role and every screen should work.
+
+ So you may have really good screens for a couple of user roles, but for one user role, the flow is doesn't work entirely, then you will be prioritized for that. So the solution should free into any problem. And the third one is what we are expecting when you use What we are expecting from you is a responsive readback. So it's met there will be some screens, so should be appropriately optimized for a mobile screen as well.
+
+ We are not asking for you to create a separate mobile app for those. Just one mobile responsive feedback could be enough. And when it comes to deliverables, we expect that expect from you is a public URL where you have deployed this application. So you need to provide seeded account user information and everything with the deployed system URL. And the second one, if you it's a GitHub monitor for you have to share the repository link.
+
+ And in that repository, you need to have a proper readme and proper structure. And the third one, in that repository, you should have a Docker Benpos file. So this is mainly for a just to run that application. From just single docker up command so uh it's your responsibility to make sure that uh uh when you're when charge runs that docker command the user counts and necessary data should be seeded uh to uh the databases and everything so this local compose file should uh run all the any other services that you need and database plus the seeded data.
+
+ Then the number four in your repository, create a folder called document. And under that document folder, you should have architecture diagrams, data models, or ER diagrams, and the data structure. So any architecture-related diagrams should be in there. And as the fifth. Submission, we are expected to share a demo video from five to eight minutes. So in this demo video, you should walk us through all the user flows and system architecture, a brief architecture about the system.
+
+ And that should be an industry video. That you will be sharing with us. And the sixth deliverable in the repository itself, create another MD5 in that you should be you should disclose what are the AI tools that you have used and what kind of approach that you have used with that particular AI tool. For example, if you are using load code. What kind of approach that you have used to develop using cloth tool?
+
+ So you have any preferred workflows. So, how can you use that AI tool to improve your delivery? So, those are the deliverables that we need from you.
+
+27:04 - Krishan Samarawickrama
+So when it comes to submission, it's number four at that. So don't wait until the last thing. So make sure to connect everything before the deadline. Because after anything, any commit message after the deadline, we will not be considering for the reading. So make sure you connect everything before the deadline itself. And as I said earlier, you need to share the repository link and the deployed application you are in and see the credentials for that deployed application and the remote D.
+
+ So yeah. Those are the things when it comes to the hackathon. So I will hand over the Gajithira for the data book.
+
+28:07 - Gajithira Puvanendran
+Thank you, Krishan. So the final phase in the tech triathlon is the data done. And in today's session, I'll be briefing you mainly on the deliverables that we expect in this phase, the ground rules and some judging criteria. First, I'd like to introduce myself. So, I'm Gajithira Povanendra, and I have been working with RootCode as a senior data scientist, and I'll be judge for the DataThan phase.
+
+28:36 - Gajithira Puvanendran
+So, when it comes to DataThan, the focus is on building the intelligence layer that can help the different user personas in the enterprise. So, you have gone through the and hackathon phase, and during this process, also, you would have understood what it means to have an enterprise and the domain related to that enterprise. And here, what we try to do is we are focusing on testing the teams on how they approach solving a business use case.
+
+ By using raw data and then turning that into actionable insights, and also as a layer that provides that intelligence for the enterprise. So, what does this mean is that when we talk about turning data into intelligence, it goes beyond creating models for the business. So, as such, during this phase, we expect the teams to demonstrate their capabilities across handling, analyzing, and transforming the data, developing the model training pipelines, evaluation pipelines, and knowing how to evaluate models, the end-to-end solution thinking that was put into developing an intelligence layer, and also the architecting of that solution.
+
+ And more importantly, the strategic thinking, which includes aligning these AI approaches with what the business wants. So, as such, the deliverables for the data plan are following. First, we would like to see architecture diagrams. Showing the model sketches, the pre-processing components and the techniques that you all use, the data analysis approaches that you all did, the results of that, the pre-processing methods that were done, and also why you chose those pre-processing methods specifically, any data preparation work that you all did, and why.
+
+ So, these two will be highlighted in your architecture diagrams as well as in your data pre-processing documents. Now, when it comes to the model, we expect you all to submit the model that you all trained. This will be the best fit model that you are going to use to generate the inference on the test data set. And the model should be submitted as a.h file or a.pkf format. And then there are notebooks.
+
+ So, when y'all are developing this solution, y'all would have done some experiments as well as. Tried out different pre-processing methods to different model fitting methods. We expect the Team to submit all such relevant notebooks and there would be a particular notebook which we are calling the final notebook. So in this final notebook what we expect to see is the workings of the best fig model that you are using for inference and you will mark this notebook as with your Team name.
+
+ And underscore, and then the final notebook. So, as you can see, the format we expect is in Jupyter notebook here. So, when you submit the notebook, make sure that for the cells that you have in the notebook, that the outputs are also printed when you upload the file. Then, we also are expecting a demo video in GitHub as well. So, as you are aware, when it comes to like working in technical solutions and with businesses and enterprises, communication is key.
+
+ And in the demo video, what we expect is a small three to five minute YouTube video where you showcase the approach that you all took to solve the problem. What were some of the business decisions you had to make? What were some of the challenges you all faced? And how you addressed it. It. And finally, we expect full disclosure on the AI tools that was used for the purpose of the data type. So, this, what we expect here is to let us know the tools that you all used for what purpose.
+
+ And if there are any parts of the solution that you all developed that was not developed using an AI tool, you can mention that as well.
+
+32:54 - Gajithira Puvanendran
+Submission. So in Makeup's DataThan, you will be submitting on the 15th day of the challenge. So that is on October 9th. And once you are submitted, we expect all deliverables to be uploaded into one folder. You will compress it into a zip file. And when you are naming the zip file, provide your Team name, underscore, and mention as data. And then upload it into the submission form.
+
+33:26 - Gajithira Puvanendran
+Rules and regulations. In here, the main ground rules are that the submission form will close after the deadline, and after that, y'all won't be able to submit anything to us. Then, when it comes to the model restrictions, we are restricting the use of any pre-trained models except for any data generation or pre-processing methods. So, if you have to use any pre-trained models for any of this, please do mention why you decided to do so and what was the reason behind choosing that specific model.
+
+ Proprietary API-based services for data pre-processing and modeling are also prohibited, and that will affect your scoring. One of the main things with DataThom is to build the intelligence that can help. Derive insights. So we really expect the participants to build and train their own models, write the logic around it, write the whole system that will enable that. So this means that we are restricting the usage of low code or no code AI tools that you can use or you can harness to build your solutions.
+
+ So, when you build it from the ground up, we can understand your thinking and we will be assessing on that.
+
+34:46 - Gajithira Puvanendran
+When it comes to the doubting criteria, you will be charged with different weight tags on each of these aspects. When it comes to data wrangling, what we are looking at is the data preparation, the analysis steps that you all did. So, how deep have you explored the data and how you have used the data to really solve the business problem? Then the model and architecture implementation is evaluated by looking at the models that you have experimented with, the final model, the architecture behind it, its applicability, and the reasoning behind the model choice.
+
+ Here we'll also look later on in the third, we say performance scores, where we are going to evaluate the goodness of the final model. We are also looking at out-of-the-box thinking. So, this is where we assess the creativity of the solution. And finally, the demo video, as I mentioned, where you explain the solution and the challenges you faced. So, this is all we can reveal at the moment about the data panelist.
+
+ So, with that, I wish you all the best for the competition. I would now like to hand it back to Chanuka.
+
+35:54 - Channuka Jayatilaka
+Yeah, thank Gajithira. So, now we will move on to the QA section of the the session. So, what you all can do is, whatever questions you all have, you all can drop it down into the chat and then I will direct it, I will either answer it or direct it towards one of our relevant face sets so they can answer them. Yes, so we will be sharing, you all will be receiving the recording of this meeting along with the meeting notes as well as the presentation.
+
+ So, we will be sharing this cross with you all as well.
+
+36:32 - Channuka Jayatilaka
+Uh Krishan, I think uh this might be directed towards you. Uh question from Aditha.
+
+36:44 - Krishan Samarawickrama
+Uh no, we expect one monore from you.
+
+37:01 - Channuka Jayatilaka
+No, there aren't necessarily assigned mentors for the competition, but any doubts, clarifications or anything you all need to configure about the competition, you can always send us an email at techtratman dot tech dash chatman.co.iu and then we will get back to you, one of our challenge leads or one of the organizing committee will get back to you with whatever technical support that you need, but there is no assignment per se for the competition.
+
+
+
+37:31 - Channuka Jayatilaka
+Gadget, there's a question from Heshan. Directed about e-data, if they're expecting agent-take care systems or NI models.
+
+37:39 - Gajithira Puvanendran
+So, what we expect is based on the solution, you will decide what is the kind of solution. Sorry, based on the challenge, you will be deciding what is the kind of solution you all will need to build. That will be clearly outlined in the challenge, and you can use that to create. And build the necessary models.
+
+38:04 - Channuka Jayatilaka
+Sarushi, I think there's a question regarding the design about the degradation screens.
+
+38:12 - Dhanushka Liyanage
+If you could answer that, please. Yes. Yes, Sarushi, degradation screen basically means that the sad part. So we always design the happy paths. For example, let's think so. Application. So rider is requesting a driver from OOB application and driver is there. Rider is not really appearing in the location, as suppose. Then what driver should do? So what the screen should appear, like what path driver should take.
+
+ So that's the set path. If the rider is appearing on type, that's the happy path. He take the rider and he basically take drop off the rider from the place. But if the rider is not right there, then what should they do? That's the sad path they should take. So then the application should have something to do with that thing. So that what we are basically referring as a digression screen. So not only the happy path, we need to see the failures, how failures work.
+
+ So that's what basically means. Hope you understand what I basically mean.
+
+39:25 - Channuka Jayatilaka
+Thank you, Anushka. So I'll answer Nirakaran's question. I think has asked if the three cases are independent or if they're working on one system in all the phases. So if they are based on one business problem, so there will be one specific basis of problem that you will be presented in the the science booklet, and all three phases will be working towards solving the same problem. So they are not independent, they will be connected to one another.
+
+ But yeah, so it will be in a nutshell. You solving one business problem across all three of these cases.
+
+40:03 - Channuka Jayatilaka
+There's a question from Chaturanga: if Hakatan Devatan Rebo need to be in the same one repo, I think Krishan, would you answer that, please?
+
+40:12 - Krishan Samarawickrama
+No, no. It should be the repo. Head button, you are sharing the repo. For Data, you are sharing the notebooks as a situation.
+
+40:25 - Channuka Jayatilaka
+And Dhanushka has asked if for design, should we design both mobile and desktop screens?
+
+40:32 - Dhanushka Liyanage
+I think I'm sure you can. Yeah, it's good to be responsive, Vishwa. So basically, when it's come to designing something for desktop, being responsive is something we consider as a design discipline. So it's good. But when it's come to the if you are working on the mobile application or something, then it's a different scenario. So if it is something for desktop, and being responsive is something really good.
+
+
+
+40:57 - Unidentified Speaker
+Yeah.
+
+40:59 - Channuka Jayatilaka
+And I think the second part of the question is I think Christiana is asking if the hackathon demo video should be recorded in mobile view. Or is there no such restriction?
+
+41:11 - Krishan Samarawickrama
+No, there's no such restriction.
+
+41:15 - Channuka Jayatilaka
+And sorry.
+
+41:23 - Krishan Samarawickrama
+Ask that it's okay to commit all at once in GitHub. No, you should have a Git history. You should not have in the midnight, you can't commit all the whole application with one commit.
+
+41:42 - Channuka Jayatilaka
+To answer a couple more questions, I think Ashfak has asked if we are giving a problem. So, the problem will you receiving everything that you need about this particular business problem that I mentioned and the specifics of the challenge today midnight. So, you will receive it to your emails that you registered to take track. So, that will detail the the specific problem that we are speaking about.
+
+ And Vipusanan is asking if to be build and choose one module. I think this also relates to the business problem. So what you build and what you design, everything depends on the business problem that we present. So it is not, you are not coming up with the problem, more coming up with.
+
+42:31 - Channuka Jayatilaka
+like a scope like or like you're not coming up with the problem basically you will have to build your solutions towards the problem that will be presented in the challenge booklet so it will depend based on the challenge itself and Gajithira I think there's a question from Emal regarding the data and phase if I'm not mistaken.
+
+42:57 - Gajithira Puvanendran
+Yes, so I think this can go for both hackathon as well.
+
+43:02 - Krishan Samarawickrama
+Krishan, in hackathon for database, no, no, there are any restrictions that we are imposing on you. You can use anything freely, but when we are running the Docker, it's better you can run everything at one go. So even if we are using a cloud. Database for your deployment, but even the Docker Compose file, you can have a process equal to run locally.
+
+43:36 - Gajithira Puvanendran
+And in terms of the data, we will be providing you a separate data set to work through for the challenge. And if applicable, you can even use that for your solution building in hackathon as well. But that's up to you.
+
+43:54 - Channuka Jayatilaka
+Thank you, Vani. And I think asked: will you be providing repositories for us to build on, or should we create our own? Krishan, if I'm not mistaken, they should create their own, right?
+
+44:07 - Channuka Jayatilaka
+The question by Dilepa: Will you provide repositories for us to build on or should we create our own?
+
+44:13 - Krishan Samarawickrama
+No, you should create the repository yourself.
+
+44:19 - Channuka Jayatilaka
+Thank you. And Suresh's question to enter the same final button. What you expected from the participant teams in your perspective. So, as I mentioned, the phases, you all will be marked for each of these three phases. So, the judges presented the judging criteria that they will be looking at when marking your solutions. And you all will receive equal weightage for the you have received for all three phases.
+
+ At the end of the three phases, the Team with the higher average, higher total marks for across the three phases, the top teams will move on to the semi-final stage. So that is how it would work. You all can refer about these hazarding criteria more in the booklet that you have received as well. And you get a better understanding of what is expected from your competition. Yeah, I will explain about the semi-finals as well.
+
+ In these semi-finals, it will basically be a you all will have a session where the semi-finalist teams would would come to would be invited into roadboard and you all will go through a series of questions and a series of sessions where you all will more or less explain the work that you all did so that the judges can understand better and the judges can ask any questions. From your work during this semi-final stage.
+
+ So, that is what would happen there. And Aditha has a question.
+
+45:45 - Gajithira Puvanendran
+Aditya, Gaza, could you please refer that? Yes, I can take this up. So, Aditha, in terms of integrating the training model into the application, as you might have seen during the data then presentation, we are not expecting that. 100% for you all to integrate the system that you all are building with the training model. But if you all are doing so, you all can maintain that same repo, but make sure that it can be something that does not disrupt the hackathons' output as they are going through your system.
+
+ And on the other hand, what we will be actually looking at when evaluating is what you are going to submit in the zip folder to us. So, even if your repository is running some other models or in some other way, we are not going to explicitly check for that. We are only going to evaluate on what you submit. So, in this case, if you all wish to integrate, then you all can maintain in a separate folder.
+
+ That won't be counted towards your hackathon scoring. And as for data, and scoring, we will be looking at what you all have submitted as the zip file into the submission form.
+
+47:05 - Gajithira Puvanendran
+But please be mindful that you all have to keep your hackathon system deployed and running for judges to evaluate your system. So you all can consider these factors when you want to do such an integration.
+
+47:21 - Channuka Jayatilaka
+Thank you, Gajithira. I think that may be all the questions if there are we have Suresh, I can uh answer this question. Um you all don't uh need to work, uh so how we all manage our time is completely up to you. So, you all can, we will receive, we will release all of the information related to all three phases, and you always have everything you need to work on all three phases tonight, itself. So, as when the challenge booklets itself, the way you all manage your time is completely up to your specific Team.
+
+ The only thing that matters is the deadlines will be staged out in five consecutive days. So, in days of five periods, the five period days. So for example, at the end of day five, you already have the designathon, at the end of day ten, the hackathon, and day fifteen, the data thumb. So even though these submissions are spaced out in five days, you all can work however you all wish on the particular stages, how you all measure time is completely after.
+
+ If you want, you all can fix the design buttons stage early and you all can spend more time on the hackathon and spend more time on the data. Then that is completely up to you all and up to your discretion as long. The only thing that we expect is you all will have to submit the solution for your respective for the respective phase before that respective deadline. So, yeah, that is what we expect.
+
+
+
+49:03 - Channuka Jayatilaka
+Yeah, and I think if there are any more questions, please.
+
+49:09 - Channuka Jayatilaka
+please direct them to techtractract.rookco.io. You can email us and we will get back to you all these quick questions as soon as possible with whatever information that you all are requesting for. So any more questions, please do email us. And yeah, I think that's about, I think we have one more.
+
+49:35 - Dhanushka Liyanage
+it's regarding the design yes for the file submission yes uh for the screens and designs and uh user flows and everything we are expecting you to uh submit a design file uh sigma file with pages. And for the prototype, we are expecting you to have a prototype link, which could be either HTML or a Figma or a framework prototype link. And other thing is a YouTube video, the demo video.
+
+50:10 - Channuka Jayatilaka
+Thank you, Varshkar. Yeah, with that, I think we will answer Adishak's question as well. We will share the data sets as well along with the booklet, which are in the Chanul with the Chaldean's booklet. You already see the required data sets as well. Yeah. So with that, we will wrap up the Q ⁇ A session. And like I mentioned, if you all have any further questions, please do send us an email and we will get back to you all as soon as possible.
+
+ So, yeah, thank you very much for joining today, guys. So, we have one more question. Yeah, we can answer that too.
+
+50:58 - Channuka Jayatilaka
+I think this may be related to the designathon and hackathon design, obviously.
+
+51:07 - Channuka Jayatilaka
+I think Christian mentioned that, right?
+
+51:11 - Channuka Jayatilaka
+Yeah, if I'm not mistaken, like you're so Krishan can get it.
+
+51:17 - Krishan Samarawickrama
+So you need to document those. And in the report, there should be a separate file where you explain why you change the original flow that you have designed in DesignerThe when you are developing it. In the technical context, so we expect that reasoning from you, and uh, if it's a reasonable reason, then we will accept that.
+
+51:46 - Channuka Jayatilaka
+Thank you, Krishan. Um, and I think with that, we can uh wrap up the proceedings for today. So, uh, thank you very much for all the Team leaders and everyone who joined. And uh, we want to wish you all the very best and the best of luck for the competition head. Yeah, thank you very much.

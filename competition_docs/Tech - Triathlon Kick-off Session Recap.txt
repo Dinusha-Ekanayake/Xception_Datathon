@@ -1,0 +1,103 @@
+Tech - Triathlon Kick-off Session
+Thu, Sep 24, 2026
+
+Summary:
+
+The meeting introduced the 2026 Tech Triathlon and explained its unified AI transformation challenge.
+• Theme: “The Intelligent Enterprise”
+• Three connected five-day competition phases
+• Deadlines: days five, ten, and fifteen
+• Equal weighting across design, hackathon, and DataThan
+• Winning prize: 500,000 Sri Lankan rupees
+• DataThan submission due October 9
+• AI usage and implementation changes require disclosure
+
+
+Action Items:
+
+* Meeting participant will disclose all AI tools used in the design process.
+* Meeting participant will include separate pages for personas, designs, and user screen flows in one design file.
+* Meeting participant will provide a prototype link with the design submission.
+* Meeting participant will upload a three-to-five-minute demonstration video to YouTube and submit its URL.
+* Meeting participant will submit the design-phase deliverables by the end of day five.
+* Meeting participant will research the relevant domain to ensure domain accuracy in the design solution.
+* Teams will submit their designs by the specified deadline.
+* Teams will document any deviations made from the submitted designs during the hackathon phase.
+* Teams will disclose which AI tools assisted their work and how those tools were used.
+* Teams will implement end-to-end workflows for every designed user role and screen.
+* Teams will document the reasons for any design changes in the repository.
+* Teams will deploy their application at a public URL and provide seeded user credentials.
+* Teams will share a structured GitHub repository with a README and Docker configuration.
+* Teams will add architecture diagrams, data models, ER diagrams, and related technical documentation to the repository.
+* Teams will create and submit a five-to-eight-minute hackathon demo video.
+* Teams will disclose their AI tools and usage approaches in the repository.
+* Teams will finalize all commits and deliverables before the hackathon deadline.
+* Teams will submit architecture and preprocessing documentation for the DataThan solution.
+* Teams will submit the trained model in the required file format.
+* Teams will submit relevant experiment notebooks and identify the best-fit model in a final notebook with outputs included.
+* Teams will create a three-to-five-minute DataThan demo video covering the approach, business decisions, and challenges.
+* Teams will disclose the AI tools used for the DataThan solution and identify work completed without AI assistance.
+* Teams will package all DataThan deliverables into one named ZIP file and upload it through the submission form by October 9.
+* Teams will maintain meaningful Git history instead of submitting the complete application in a single commit.
+* Teams will ensure their systems can run through Docker, including a local process when using a cloud database.
+* Teams will create their own repositories for their competition work.
+* Teams will keep their deployed hackathon systems running for judging.
+* Meeting participant will send further questions to the organizers by email when clarification is needed.
+* Teams will submit the required design file, prototype link, and YouTube demo video.
+* Teams will document and technically justify any changes made to the original design flow.
+
+
+Key Discussion Points:
+
+Competition Purpose and Intelligent Enterprise Theme
+Channuka Jayatilaka introduced the 2026 competition, its agenda, and RootCode’s role as organizer. The session established the “Intelligent Enterprise” theme and explained the competition’s focus on combining engineering, UX design, and AI to solve practical business problems.
+
+Competition Structure and Timeline
+The organizers described the scale of the competition and introduced the major structural change for 2026: one business challenge continuing across three phases. Participants received the full brief and datasets at the start and must complete submissions at the ends of days five, ten, and fifteen, followed by semifinal and final stages.
+
+Rules, Deadlines, and Participant Benefits
+The rules require original work, adherence to final deadlines, disclosure of all development and AI tools, and use of Sri Lanka Standard Time. The organizers also reviewed prize amounts and additional benefits, including internship opportunities, winner exposure, certificates, and career support.
+
+Design-Phase Scope and Product Focus
+Kanishka Denake introduced the design phase and explained that teams must create one integrated system, even if it includes multiple personas, actors, or interfaces. Teams were encouraged to focus on the essential screens and workflows, demonstrate restraint, and include at least one failure or alternative path.
+
+Design Deliverables and Evaluation Criteria
+The required design outputs include personas, screen flows, a prototype, a demonstration video, and disclosure of AI tools used; style guides are optional. Submissions are due by day five, and evaluation will consider problem framing, user-context fidelity, visual and interaction design, prioritization, degradation-screen quality, and domain accuracy.
+
+Hackathon Submission and Product Requirements
+Dhanushka reviewed design submission timing, hackathon deviations, and AI-use disclosure. Krishan explained that teams must convert their designs into complete, end-to-end products with minimal undocumented changes and functional workflows for every user role.
+
+Hackathon Deliverables and Deadline Controls
+Krishan detailed the required public deployment, seeded accounts, GitHub repository, README, Docker configuration, architecture documentation, demo video, and AI disclosure. He emphasized that all commits and deliverables must be completed before the deadline.
+
+DataThan Objectives and Technical Deliverables
+Gajithira introduced the DataThan phase and described its focus on transforming raw data into actionable enterprise intelligence. Teams must submit architecture and preprocessing documentation, a trained model, relevant notebooks, a final notebook with outputs, a demo video, and AI-use disclosures.
+
+DataThan Submission Rules and Evaluation
+DataThan submissions are due on October 9 and must be packaged as a single named ZIP file. The rules restrict pretrained models, proprietary APIs, and low-code or no-code AI tools, while evaluation covers data wrangling, architecture, model performance, creativity, and communication.
+
+Q&A on Support and Solution Scope
+Channuka opened the Q&A and explained that meeting materials would be shared after the session. He clarified that there are no assigned mentors, although organizers can provide technical support, and Gajithira explained that the challenge determines the type of AI or agent-based solution teams should build.
+
+Failure-Path Design
+Dhanushka explained that degradation screens represent failure scenarios that occur when the expected happy path breaks. Teams should show how the application responds to exceptions, such as a rider failing to appear at a pickup location.
+
+Competition Structure and Submission Requirements
+The organizers clarified that all three phases address one connected business problem. They also explained repository ownership, Git-history expectations, responsive design considerations, demo-video flexibility, and the delivery of the challenge problem.
+
+Technical Environment and Evaluation
+Participants may choose their database technology, provided the system can run through Docker, and a separate dataset will be supplied. The organizers explained equal weighting across phases, progression to semifinals, and the format of the semifinal judging session.
+
+Model Integration and Deployment Expectations
+Training-model integration is optional and will not directly affect scoring if kept separate from the submitted hackathon output. Judges will evaluate the submitted ZIP file while requiring the deployed hackathon system to remain operational.
+
+Timeline and Participant Support
+Teams may manage their work across the competition timeline as they prefer, but must meet deadlines at days five, ten, and fifteen. Participants were directed to email the organizers with additional questions.
+
+Design Deliverables and Final Clarifications
+Designathon submissions must include a design file, prototype link, and YouTube demo video, with datasets distributed alongside the booklet. Teams must document and justify any technical changes to the original design flow before the meeting concluded.
+
+
+Notepad:
+
+* No notes
