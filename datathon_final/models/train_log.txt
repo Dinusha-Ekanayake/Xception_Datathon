@@ -1,0 +1,16 @@
+23:54:50 Task 2A: bottom-up demand model (order schedule x expected volume per order)
+23:54:52   history: 97,345 orders 2024-01-01 to 2026-03-28, of which 24 never-run test-period orders recovered from delivery_id gaps
+23:54:56 Task 2A written: 60 rows, total 18675.5 m3, chilled 6005.9 m3
+23:54:56 Task 2B: lexicographic CP-SAT (deterministic)
+23:56:13   2B chilled stages {'count': (19, 'OPTIMAL'), 'volume': (130960, 'OPTIMAL'), 'trips': (8, 'OPTIMAL'), 'vehicles': (4, 'OPTIMAL')} (forbidden order-vehicle pairs: 0)
+00:02:42   2B ambient stages {'count': (58, 'OPTIMAL'), 'priority': (1052, 'OPTIMAL'), 'volume': (187575, 'OPTIMAL'), 'trips': (19, 'FEASIBLE'), 'vehicles': (13, 'FEASIBLE')} (forbidden order-vehicle pairs: 0)
+00:02:42   timeline: 4 of 77 served stops after window close (repairable ones left: 0; reefer second-trip stops: 4)
+00:02:42 Task 2B written: 77 served, 27 trips, 17 vehicles, checker OK; 4 stops after window close on the indicative timeline (all on reefer second trips: True)
+00:02:43 Task 1 / B side (simulator + LightGBM hybrids)
+00:03:33 Task 1 / A side (stage-1 + simulator + LGBM/XGB/CatBoost)
+00:04:28   A: stage-1 done
+00:31:00   A: service models done
+00:36:31   A: late models done
+00:36:37 Task 1 fallback: B pipeline without road_conditions
+00:37:26 Task 1 written
+00:37:26 done in 42.6 min

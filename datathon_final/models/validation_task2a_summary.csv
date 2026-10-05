@@ -1,0 +1,15 @@
+metric,FINAL bottom-up demand model,"benchmark (earlier schedule x volume-per-order regression, GLM chilled share)",naive: recent 8 weeks x operating days,naive: same week last year
+"pooled over 25 origins | total, all rows",0.030607813131121157,0.03755415246640576,0.07617208414024682,0.09187525622928136
+pooled over 25 origins | Fresh chilled,0.021741946543925854,0.042315268395257066,,
+"pooled over 25 origins | total, Fresh only",0.01900425164292544,0.025390554955246083,,
+"pooled over 25 origins | total, Style only",0.05019468557801739,0.06088131039982083,,
+"pooled over 25 origins | total, Tech only",0.2803157909602608,0.2872535248921969,,
+"mean over 25 origins | total, all rows",0.030600631962651594,0.0375512153724362,,
+mean over 25 origins | Fresh chilled,0.02176315705872102,0.04230383345408726,,
+"mirror origin 2025-03-31 | total, all rows",0.0315813839262577,0.043282987474200854,0.11363157318100325,
+mirror origin 2025-03-31 | Fresh chilled,0.019516020105953016,0.055238393142582755,,
+"mirror origin 2025-03-31 | total, Fresh only",0.019128638958091044,0.032580375287349445,,
+"mirror origin 2025-03-31 | total, Style only",0.05254872866114489,0.05473671937046112,,
+"mirror origin 2025-03-31 | total, Tech only",0.32078199613638214,0.32105296043439197,,
+"origins won, of 25 | total, all rows",25.0,0.0,,
+"origins won, of 25 | Fresh chilled",25.0,0.0,,

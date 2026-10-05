@@ -1,0 +1,14 @@
+# Exact versions used to produce the shipped models and submissions (Python 3.12.2, Windows 11, 64-bit)
+pandas==3.0.6
+numpy==2.4.6
+scikit-learn==1.9.1
+lightgbm==4.7.0
+xgboost==3.2.0
+catboost==1.2.10
+statsmodels==0.15.0
+ortools==9.15.6755
+joblib==1.6.0
+matplotlib==3.11.2
+nbconvert==7.17.1
+nbformat==5.11.1
+ipykernel==7.3.0
