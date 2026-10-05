@@ -1,0 +1,37 @@
+1. Retraining noise across machines.
+Comparison of a retrain on the build machine (Windows, Python 3.12.2) with the Task 1 predictions of the same pipeline
+trained earlier on a different (Linux) machine. Both WITHOUT the pay12 feature, so the difference is retraining noise only.
+Measured on the 5,014 test orders before pay12 was added; the shipped submission includes pay12 and is not this file.
+[PASS] correlation with the first trained version: service 0.999983, late 0.999980
+[PASS] max abs diff vs the first trained version of the Task 1 models (other machine): service max 1.120 min (mean 0.0363), late max 0.0189 (mean 0.00093); identical rows 410/5014
+
+2. Run sequence behind the shipped files (seconds per step).
+Pass A (Task 1 validation files validation_task1*.csv and validate_task1_log.txt come from this pass):
+=== RUN START 2026-10-05 20:51:11
+=== train start 20:51:11
+=== train rc=0 seconds=1275
+=== validate_task1 start 21:12:26
+=== validate_task1 rc=0 seconds=2341
+=== validate_task2a start 21:51:27
+=== validate_task2a rc=0 seconds=229
+Pass B (final regeneration after wording and hardening changes; no Task 1, feature or simulator code changed;
+every other shipped model, submission, validation file and notebook output comes from this pass):
+=== RUN START 2026-10-05 23:52:45
+=== validate_task2a start 23:52:45
+=== validate_task2a rc=0 seconds=120
+=== train start 23:54:45
+=== train rc=0 seconds=2562
+=== notebook start 00:37:27
+=== notebook rc=0 seconds=1460
+=== task2b_analysis start 01:01:47
+=== task2b_analysis rc=0 seconds=327
+=== experiments start 01:07:14
+=== experiments rc=0 seconds=54
+=== ALL DONE 01:08:08
+
+3. Submission files, sha256 before pass B / after train.py in pass B / after the notebook in pass B: identical.
+17a029ab249dd61b5fa6092ebb6f522f500929a5d0c6af5b877df8cc89a257df *submissions/fallback_task1_no_road_conditions.csv
+111adee1de4b00619997766d793389a872f5e2c37e63349376bc6726070a28cc *submissions/submission_task1.csv
+6b718437a3db1978c3c9b0d017c63488d760263a59f5ed4f6fb11dd9ba2c5b52 *submissions/submission_task2a.csv
+498fd0d623a43bcc449104897a10cdec1c269ba1d416e2972ddefb0bdee8745b *submissions/submission_task2b.csv
+142a2d4c3dd960cafbe65cb439ae2e52f9beedeb24acc9cb3a4b1181e4acfd83 *submissions/task1_components.csv
