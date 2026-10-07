@@ -10,7 +10,7 @@
 | Ambient fleet | 59 orders, 228.2 m³ | 24 vehicles | Slack: 11 idle |
 | S1-078 (Style) | 40.66 m³, cannot be split | Largest vehicle 38.0 m³ | **Cannot be served** |
 
-Trip time = outbound + inter-stop × (n − 1) + handling. Reefer VEH003: Gampaha, 2 orders = 37 + 9 + 16 + 15 = **77 min**; Puttalam, 1 order = 173 + 15 = **188 min**; together 265 of 270. Fresh minutes used by the four reefers: VEH003 265, VEH006 233, VEH007 252, VEH036 128 (of 270 each).
+Trip time = outbound + inter-stop × (n − 1) + handling. Reefer VEH003: Gampaha, 2 orders = 37 + 9 + 15 + 15 = **76 min**; Puttalam, 1 order = 173 + 15 = **188 min**; together 264 of 270. Fresh minutes used by the four reefers: VEH003 264, VEH006 235, VEH007 252, VEH036 127 (of 270 each).
 
 ## 2. Priority rules, in order
 
@@ -35,6 +35,6 @@ Applied strictly in this order (`src/task2b.py`). The number of orders served is
 
 ## 4. Delivery windows
 
-The booklet's time budgets leave out the drive back to the depot. On a clock that counts it, 73 of 77 stops arrive inside their window, including every first-trip and every ambient-vehicle stop. 4 stops, all on a reefer's second trip, would arrive at least 14, 17, 38 and 87 minutes after close (S1-033, S1-083, S1-035, S1-058). That is the price of running the four reefers twice; the alternative is deferring those orders, and the booklet says a late arrival is still delivered. Warn those outlets.
+The booklet's time budgets leave out the drive back to the depot. On a clock that counts it, 74 of 77 stops arrive inside their window, including every first-trip and every ambient-vehicle stop. Among all 20 reefer plans that serve the same orders with the same trips, the plan was chosen for the fewest late stops on this clock (`timeline_best` in `src/task2b.py`; the earlier plan had 4). 3 stops, all on a reefer's second trip, would arrive at least 16, 24 and 87 minutes after close (S1-083, S1-035, S1-058). No reefer plan with these orders does better. That is the price of running the four reefers twice; the alternative is deferring those orders, and the booklet says a late arrival is still delivered. Warn those outlets.
 
 **Recommendation.** Release reefer trucks VEH004 and VEH005 from the workshop: the same rules then serve all 26 chilled orders.

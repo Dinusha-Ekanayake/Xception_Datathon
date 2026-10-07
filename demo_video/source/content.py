@@ -132,7 +132,7 @@ SLIDES = [
         say=("Our main challenges. First, comparing candidate models fairly: two approaches reported very different "
              "errors because they used different formulas, so we re-scored both on identical data. "
              "Second, road disruption is only known on the day, so we measured what it costs to go without it. "
-             "Third, the booklet's time budgets ignore the drive back, so we report the four stops that would still arrive late. "
+             "Third, the booklet's time budgets ignore the drive back, so we picked, among equally good plans, the one with the fewest late arrivals once the drive back is counted, and report the three that remain. "
              "Finally, we checked every reported number against the raw data."),
     ),
     dict(

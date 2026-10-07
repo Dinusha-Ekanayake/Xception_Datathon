@@ -2,7 +2,7 @@
 
 ## TO BE COMPLETED BY THE TEAM BEFORE SUBMISSION
 
-> **This section is unfinished on purpose.** Only the team can state what each member did. Fill it in honestly, then delete this notice. Do not submit the package with the placeholders below.
+> **This section is unfinished on purpose.** Only the team can state what each member did. Fill it in honestly, delete any line below that is not true, then delete this notice. Do not submit the package with placeholders.
 
 **Team contributions**
 
@@ -12,13 +12,21 @@
 | _name_ | _to be completed by the team_ | _to be completed_ |
 | _name_ | _to be completed by the team_ | _to be completed_ |
 
-**What the team verified independently** (for example: re-running `train.py` and the notebook, reading the label logic, running the organisers' `check_allocation.py` on the 2B plan (not done yet: the script was not in our copy of the data), reviewing the policy text): _to be completed by the team_
+**Decisions taken by the team.** The AI assistant proposed alternatives with validation evidence; the team chose between them. Keep only the lines that are true, and name who decided:
+- the Task 1 service label `leave_outlet_time − max(arrival_time, window_open_time)`, rather than `leave − arrival` (`docs/data_preprocessing.md`): _decided by_
+- using `road_conditions` as the day's realised disruption, disclosing it, and shipping the no-road-conditions fallback (`docs/road_conditions_note.md`): _decided by_
+- the Task 2B priority order, in particular that no order deferred yesterday is deferred again, at a cost of 2 chilled orders (`docs/task2b_policy.md`): _decided by_
+- the recommendation to release reefers VEH004 and VEH005 from the workshop: _decided by_
+- which of the competing pipelines to keep for Task 1, Task 2A and Task 2B, and the Task 1 blend weights: _decided by_
+- the scope of the deliverables and the demo video: _decided by_
+
+**What the team verified independently** (for example: re-running `train.py` and the notebook, reading the label logic, reviewing the policy text): _to be completed by the team_. Already done: the organisers' `check_allocation.py` was run on `submissions/submission_task2b.csv` and reports `FEASIBILITY: PASSED - every rule satisfied.`
 
 **Work done without AI assistance** (for example: problem framing, the demo video, decisions between alternatives): _to be completed by the team_
 
 **Prompts and instructions given to the AI tool (summary):** _to be completed by the team_
 
-**Data terms.** Read the "Data confidentiality" paragraph below and confirm with the organisers that this use of an AI coding assistant is acceptable under the competition's data terms: _confirmed by / date, to be completed by the team_
+**Data terms.** Read the "Data confidentiality" paragraph below and confirm with the organisers (tech-triathlon@rootcode.io) that this use of an AI coding assistant is acceptable under the competition's data terms: _confirmed by / date, to be completed by the team_
 
 ---
 
@@ -43,5 +51,6 @@ Every modelling choice in the package is backed by validation results produced b
 
 - **No pre-trained models.** Every model is trained from scratch on the supplied data.
 - **No AutoML or low-code tools.** Models, features and hyperparameters are written explicitly in code.
+- **Not a fully automated end-to-end modelling tool.** The AI assistant is a general coding assistant. It wrote code that the team directed and reviewed; every model, feature and allocation rule is explicit code in this package, and the choices between alternatives are listed under "Decisions taken by the team" above.
 - **No proprietary APIs are used for modelling or preprocessing.** The AI assistant was a development tool. It is not part of any model or of the inference pipeline, and the package makes no network call.
 - **Data confidentiality.** The pipeline itself sends no data anywhere. However, development ran in Claude Code sessions, one of them cloud-hosted: the data files were placed in the sessions' working folders, and the file contents the agents read (code, outputs and data samples) were processed by the assistant's service. The raw data files are not included in this package. They are tracked in the team's private source repository, which is hosted on GitHub. The team should confirm this is acceptable under the competition's data terms before submitting.

@@ -74,7 +74,7 @@ python make_zip.py Xception                       # writes ../Xception_Datathon.
 
 The final notebook retrains Task 1 and Task 2A itself, so running it after `train.py` trains a second time; that is intended as a demonstration and writes the same files.
 
-`train.py --tasks 2a 2b` runs a subset. `MODELS_DIR` and `SUB_DIR` can redirect the output folders. `src/task2b_checker.py` is the team's own checker. The 2B plan was verified with it and with independently re-implemented checks of the seven rules; the organisers' `check_allocation.py` was not available in our copy of the data.
+`train.py --tasks 2a 2b` runs a subset. `MODELS_DIR` and `SUB_DIR` can redirect the output folders. `src/task2b_checker.py` is the team's own checker. The 2B plan was verified with it, with independently re-implemented checks of the seven rules, and with the organisers' `check_allocation.py`, which reports `FEASIBILITY: PASSED - every rule satisfied.` The organisers' script finds its data in a `data` folder next to itself, so run it from the organisers' dataset folder: `python check_allocation.py <path to this package>/submissions/submission_task2b.csv`.
 
 ## Outputs
 
@@ -141,9 +141,9 @@ The final model is better at all 25 origins on both measures. Naive references o
 
 **Task 2B** (`submission_task2b.csv`, `models/task2b_*`)
 
-- 77 of 85 orders served, 8 deferred; 130.96 of 181.6 m³ chilled served; 27 trips on 17 vehicles; all 7 rules pass.
+- 77 of 85 orders served, 8 deferred; 130.96 of 181.6 m³ chilled served; 27 trips on 17 vehicles; all 7 rules pass in our checker and in the organisers' `check_allocation.py`.
 - No plan can serve more than 79 orders; 2 chilled orders are given up so that no order deferred yesterday is deferred again.
-- On a clock that counts the drive back to the depot, 73 of 77 stops arrive inside their window; the 4 others are on reefers' second trips (`docs/task2b_policy.md`, section 4).
+- On a clock that counts the drive back to the depot, 74 of 77 stops arrive inside their window; the 3 others are on reefers' second trips, the fewest of any reefer plan that serves the same orders (`docs/task2b_policy.md`, section 4).
 
 ## Reproducibility
 

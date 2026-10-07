@@ -53,15 +53,14 @@ This clock is not a booklet rule. Assumptions:
 | Ambient vehicles, first trip (Fresh) | 49 | 0 |
 | Ambient vehicles, second trip (Style/Tech) | 9 | 0 |
 | Reefers, first trip | 11 | 0 |
-| Reefers, second trip | 8 | 4 |
+| Reefers, second trip | 8 | 3 |
 
-The four late stops:
+The three late stops (the fewest of all 20 reefer plans that serve the same orders with the same trips; the earlier plan had 4):
 
 | Vehicle | Second trip | Order | Leaves depot | Arrives | Window closes | Minutes late |
 |---|---|---|---|---|---|---|
-| VEH003 | Puttalam | S1-083 | 05:24 | 08:17 | 08:00 | 17 |
-| VEH006 | Gampaha | S1-033 | 06:49 | 08:14 | 08:00 | 14 |
-| VEH006 | Gampaha | S1-035 | 06:49 | 08:38 | 08:00 | 38 |
+| VEH003 | Puttalam | S1-083 | 05:23 | 08:16 | 08:00 | 16 |
+| VEH006 | Gampaha | S1-035 | 06:34 | 08:24 | 08:00 | 24 |
 | VEH007 | Galle | S1-058 | 07:14 | 08:57 | 07:30 | 87 |
 
 For each reefer the two trips are numbered in the order that gives the fewest late stops, then the fewest late minutes. `models/task2b_timeline.csv` lists every stop with its arrival and the time unloading can start.

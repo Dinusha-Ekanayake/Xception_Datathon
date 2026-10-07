@@ -1,8 +1,8 @@
 vehicle_id,trip_id,brand,district,n_orders,minutes,vol,vol_cap,wt,wt_cap,temp,type
-VEH003,1,Fresh,Gampaha,2,77,21.293,26.4,4046.7,5510,reefer,truck
+VEH003,1,Fresh,Gampaha,2,76,20.778,26.4,4026.9,5510,reefer,truck
 VEH003,2,Fresh,Puttalam,1,188,8.659,26.4,1588.8,5510,reefer,truck
-VEH006,1,Fresh,Colombo,4,109,32.759,33.4,5642.8,6840,reefer,truck
-VEH006,2,Fresh,Gampaha,4,124,26.764,33.4,4687.7,6840,reefer,truck
+VEH006,1,Fresh,Colombo,4,110,31.681,33.4,5496.6,6840,reefer,truck
+VEH006,2,Fresh,Gampaha,4,125,27.279,33.4,4707.5,6840,reefer,truck
 VEH007,1,Fresh,Kalutara,3,134,16.032,19.4,2930.2,3610,reefer,truck
 VEH007,2,Fresh,Galle,1,118,16.515,19.4,2741.8,3610,reefer,truck
 VEH008,1,Fresh,Galle,5,217,11.506,22.0,2154.1,3800,ambient,truck
@@ -22,7 +22,7 @@ VEH024,1,Fresh,Kurunegala,4,244,9.461,34.0,1869.4,6500,ambient,truck
 VEH028,1,Fresh,Kalutara,3,135,6.977,24.0,1263.1,4200,ambient,truck
 VEH030,1,Fresh,Matara,4,227,11.343,34.0,2165.0,6500,ambient,truck
 VEH032,1,Fresh,Colombo,5,132,14.941,24.0,2659.4,4200,ambient,truck
-VEH036,1,Fresh,Colombo,2,64,4.65,7.0,885.8,1040,reefer,van
+VEH036,1,Fresh,Colombo,2,63,5.728,7.0,1032.0,1040,reefer,van
 VEH036,2,Fresh,Colombo,2,64,4.288,7.0,777.6,1040,reefer,van
 VEH038,1,Fresh,Colombo,4,112,3.722,9.0,694.9,1200,ambient,van
 VEH038,2,Style,Matara,1,183,7.494,9.0,469.2,1200,ambient,van
