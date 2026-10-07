@@ -1,0 +1,21 @@
+1. Cross-machine retraining difference (Task 1).
+A retrain on the build machine (Windows, Python 3.12.2) is compared with the predictions of the same pipeline trained on a different (Linux) machine, both without the after-payday feature (pay12), on the 5,014 test orders. The submitted file includes pay12 and is not this file.
+Correlation: service 0.999983, late 0.999980
+Difference: service max 1.120 min (mean 0.0363), late max 0.0189 (mean 0.00093); identical rows 410/5014
+
+2. Run times of the scripts on the build machine, in seconds (two runs on 2026-10-05).
+train: 1275
+validate_task1: 2341
+validate_task2a: 229
+validate_task2a: 120
+train: 2562
+notebook: 1460
+task2b_analysis: 327
+experiments: 54
+
+3. Submission files. sha256 unchanged across train.py, the notebook run of 2026-10-05 and the notebook run of 2026-10-07, which rewrote the Task 1 and Task 2A model files with identical predictions.
+17a029ab249dd61b5fa6092ebb6f522f500929a5d0c6af5b877df8cc89a257df *submissions/fallback_task1_no_road_conditions.csv
+111adee1de4b00619997766d793389a872f5e2c37e63349376bc6726070a28cc *submissions/submission_task1.csv
+6b718437a3db1978c3c9b0d017c63488d760263a59f5ed4f6fb11dd9ba2c5b52 *submissions/submission_task2a.csv
+498fd0d623a43bcc449104897a10cdec1c269ba1d416e2972ddefb0bdee8745b *submissions/submission_task2b.csv
+142a2d4c3dd960cafbe65cb439ae2e52f9beedeb24acc9cb3a4b1181e4acfd83 *submissions/task1_components.csv

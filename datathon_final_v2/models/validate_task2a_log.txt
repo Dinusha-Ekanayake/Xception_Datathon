@@ -1,0 +1,43 @@
+Output of python validate.py --task 2a, re-rendered from models/validation_task2a_summary.csv and validation_task2a_by_origin.csv with the labels of the notebooks. WAPE as a fraction.
+                                                                                Final model  Benchmark model  Mean of the last 8 weeks  Same week of the previous year
+pooled over 25 origins | total volume                                                0.0306           0.0376                    0.0762                          0.0919
+pooled over 25 origins | Fresh chilled volume                                        0.0217           0.0423                         -                               -
+pooled over 25 origins | total volume, Fresh                                         0.0190           0.0254                         -                               -
+pooled over 25 origins | total volume, Style                                         0.0502           0.0609                         -                               -
+pooled over 25 origins | total volume, Tech                                          0.2803           0.2873                         -                               -
+mean over 25 origins | total volume                                                  0.0306           0.0376                         -                               -
+mean over 25 origins | Fresh chilled volume                                          0.0218           0.0423                         -                               -
+origin 2025-03-31 (test-horizon weeks one year earlier) | total volume               0.0316           0.0433                    0.1136                               -
+origin 2025-03-31 (test-horizon weeks one year earlier) | Fresh chilled volume       0.0195           0.0552                         -                               -
+origin 2025-03-31 (test-horizon weeks one year earlier) | total volume, Fresh        0.0191           0.0326                         -                               -
+origin 2025-03-31 (test-horizon weeks one year earlier) | total volume, Style        0.0525           0.0547                         -                               -
+origin 2025-03-31 (test-horizon weeks one year earlier) | total volume, Tech         0.3208           0.3211                         -                               -
+origins with lower WAPE, of 25 | total volume                                       25.0000           0.0000                         -                               -
+origins with lower WAPE, of 25 | Fresh chilled volume                               25.0000           0.0000                         -                               -
+
+    Origin  Final model, total  Benchmark model, total  Final model, chilled  Benchmark model, chilled  Mean of the last 8 weeks, total Test-horizon origin
+2025-01-06              0.0304                  0.0328                0.0240                    0.0303                           0.0643                  no
+2025-01-20              0.0328                  0.0355                0.0276                    0.0415                           0.0802                  no
+2025-02-03              0.0287                  0.0352                0.0205                    0.0454                           0.1118                  no
+2025-02-17              0.0295                  0.0375                0.0201                    0.0517                           0.0980                  no
+2025-03-03              0.0309                  0.0394                0.0231                    0.0547                           0.1015                  no
+2025-03-17              0.0340                  0.0436                0.0253                    0.0600                           0.1050                  no
+2025-03-31              0.0316                  0.0433                0.0195                    0.0552                           0.1136                 yes
+2025-04-14              0.0289                  0.0353                0.0174                    0.0464                           0.0621                  no
+2025-04-28              0.0301                  0.0393                0.0196                    0.0491                           0.0585                  no
+2025-05-12              0.0296                  0.0384                0.0185                    0.0522                           0.0637                  no
+2025-05-26              0.0271                  0.0388                0.0177                    0.0529                           0.0599                  no
+2025-06-09              0.0281                  0.0395                0.0195                    0.0430                           0.0615                  no
+2025-06-23              0.0306                  0.0433                0.0214                    0.0424                           0.0658                  no
+2025-07-07              0.0314                  0.0426                0.0245                    0.0333                           0.0664                  no
+2025-07-21              0.0336                  0.0437                0.0264                    0.0287                           0.0619                  no
+2025-08-04              0.0322                  0.0408                0.0263                    0.0312                           0.0595                  no
+2025-08-18              0.0314                  0.0352                0.0255                    0.0335                           0.0636                  no
+2025-09-01              0.0304                  0.0322                0.0252                    0.0365                           0.0585                  no
+2025-09-15              0.0284                  0.0338                0.0212                    0.0494                           0.0709                  no
+2025-09-29              0.0263                  0.0322                0.0196                    0.0526                           0.0716                  no
+2025-10-13              0.0301                  0.0337                0.0236                    0.0451                           0.0801                  no
+2025-10-27              0.0329                  0.0367                0.0214                    0.0408                           0.0864                  no
+2025-11-10              0.0327                  0.0380                0.0192                    0.0355                           0.0876                  no
+2025-11-24              0.0320                  0.0335                0.0190                    0.0245                           0.0788                  no
+2025-12-08              0.0314                  0.0345                0.0178                    0.0216                           0.0743                  no

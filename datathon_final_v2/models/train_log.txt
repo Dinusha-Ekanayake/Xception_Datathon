@@ -1,0 +1,11 @@
+Training output of Xception_FinalNotebook.ipynb, run on 2026-10-07 (Task 1 pipelines, fallback model and Task 2A demand model; the Task 2B solve of the same run is summarised in section 7.5 of the notebook).
+18:07:34 Task 1: simulator-LightGBM pipeline (B)
+18:08:24 Task 1: boosted-ensemble pipeline (A)
+18:09:22   boosted-ensemble pipeline (A): stage-1 model fitted
+18:14:48   boosted-ensemble pipeline (A): service-time models fitted
+18:25:42   boosted-ensemble pipeline (A): lateness models fitted
+18:26:07 Task 1 fallback: simulator-LightGBM pipeline without road_conditions
+18:27:37 Task 1 models and submission written
+18:27:40 Task 2A: demand model (order schedule × expected volume per order)
+18:27:41   history: 97,345 orders 2024-01-01 to 2026-03-28, of which 24 never-run test-period orders inferred from delivery_id gaps
+18:27:45 Task 2A written: 60 rows, total 18675.5 m³, chilled 6005.9 m³
