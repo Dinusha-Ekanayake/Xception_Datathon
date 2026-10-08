@@ -4,26 +4,30 @@ This file is not part of the submission. The submission package is `datathon_fin
 
 Deadline: **Friday 9 October 2026, 23:59 Sri Lanka time.**
 
-## 1. Complete the AI tool disclosure (highest priority)
+## 1. Confirm the AI tool disclosure (highest priority)
 
-File: `datathon_final_v3/docs/ai_tool_disclosure.md`, section 1.
+File: `datathon_final_v3/docs/ai_tool_disclosure.md` (rewritten on 2026-10-08 around the booklet's three questions; no placeholders remain).
 
-- Fill in, truthfully: what the team decided and directed, each member's contribution, what each member verified by hand, what was done without AI assistance, a summary of the prompts given, and any other AI tools used.
-- Delete the "incomplete" notice.
-- Three independent reviews flagged this as the largest risk in the package: as it stands the document attributes the work to the AI assistant and records no human decision, which can be read against the rule on fully automated modelling tools.
-- Every member should be able to explain the label construction, the route simulator and the Task 2B trade-off; the semi-final is a live question session.
+Each member must read it and confirm that every statement about them is true. Check in particular:
+
+- Section 3: the spelling of the three names and each member's contribution.
+- Section 1: it says the demo video narration is recorded by the team. This is true only if a member records it; do not submit the computer-voiced draft.
+- Section 4: it says ChatGPT was used once, for a review of the notebook, and that no other AI tool was used. Correct it if any member used another tool.
+- Section 5: the data-handling statement (cloud-hosted assistant; private GitHub repository).
+
+If anything is changed, regenerate the PDF copy or delete `ai_tool_disclosure.pdf`. Every member should be able to explain the label construction, the route simulator and the Task 2B trade-off; the semi-final is a live question session.
 
 ## 2. Email the organisers (tech-triathlon@rootcode.io)
 
-- Ask whether the AI assistance described in the disclosure, and the data handling it states (data read by a cloud-hosted assistant; data stored in a private GitHub repository), are acceptable under the data terms. Record the answer in the disclosure.
+- Ask whether the AI assistance described in the disclosure, and the data handling it states, are acceptable under the data terms.
 
 ## 3. Organisers' checker: done
 
-`check_allocation.py` (organisers' dataset folder; a copy is at the repository root) was run on `datathon_final_v3/submissions/submission_task2b.csv` on the Windows build machine on 2026-10-08 (final plan), and on the earlier Linux build of the same plan: `FEASIBILITY: PASSED - every rule satisfied.` To repeat: `python check_allocation.py datathon_final_v3/submissions/submission_task2b.csv` from the repository root. Record in section 1 of the disclosure which team member ran it.
+`check_allocation.py` (organisers' dataset folder; a copy is at the repository root) was run on `datathon_final_v3/submissions/submission_task2b.csv` on the Windows build machine on 2026-10-08 (final plan), and on the earlier Linux build of the same plan: `FEASIBILITY: PASSED - every rule satisfied.` To repeat: `python check_allocation.py datathon_final_v3/submissions/submission_task2b.csv` from the repository root.
 
 ## 4. Record the demo video
 
-Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`; its figures predate the final package, so check them against `datathon_final_v3/README.md` before recording.
+Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`, with the figures of `datathon_final_v3`. The draft uses a computer voice; record the narration in a member's voice.
 
 ## 5. Rebuild the zip after any edit
 

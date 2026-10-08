@@ -1,6 +1,6 @@
 """Re-run of the model changes that were examined and not adopted.
 
-    python -m src.final_checks            # writes models/validation_final_checks.csv (about 30 to 60 minutes)
+    python -m src.final_checks            # writes models/validation_final_checks.csv (22 minutes on the build laptop)
 
 Acceptance rule, fixed before the runs: a Task 1 change is adopted only if it lowers the lateness log-loss and the
 service MAE in both validation folds; a Task 2A change only if it lowers the pooled total WAPE and is better at 18 or

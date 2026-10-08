@@ -75,7 +75,7 @@ SLIDES = [
         table=[["", "Baseline", "Our model"],
                ["Lateness log-loss", "0.523 / 0.408", "0.151 / 0.128"],
                ["Lateness AUC", "0.50", "0.979 / 0.978"],
-               ["Service MAE (min)", "6.47 / 7.09", "3.56 / 3.72"]],
+               ["Service MAE (min)", "6.47 / 7.09", "3.55 / 3.72"]],
         note="Baseline: dispatcher's service allowance and the training late rate.",
         say=("On two held out periods, lateness log loss falls from about point five to point one five, "
              "with an area under the curve near point nine eight. "
