@@ -9,7 +9,7 @@ The raw data is confidential and is not included.
 | Deliverable (Challenge Booklet) | File |
 |---|---|
 | Final notebook | `Xception_FinalNotebook.ipynb` (last cell loads the saved models and runs inference for Task 1 and Task 2A) |
-| Supporting notebooks | `notebooks/Xception_EDA.ipynb` (exploratory analysis: table previews, integrity checks, feature dictionary, error breakdowns), `notebooks/Xception_Experiments.ipynb` (model experiments: label definitions, blend and fallback, inference of never-run orders, comparison models) |
+| Supporting notebooks | `notebooks/Xception_EDA.ipynb` (exploratory analysis: table previews, integrity checks, feature dictionary, error breakdowns), `notebooks/Xception_Experiments.ipynb` (model experiments: label definitions, blend and fallback, inference of never-run orders, comparison models, hypothesis tests) |
 | Prediction files | `submissions/submission_task1.csv`, `submissions/submission_task2a.csv` |
 | Peak-day allocation and policy | `submissions/submission_task2b.csv`, `docs/task2b_policy.md` (one page), `docs/task2b_trip_sheet.md`, `docs/task2b_appendix.md` |
 | Model files | `models/` (five model files; contents described in `models/README.md`) |
