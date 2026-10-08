@@ -1,12 +1,12 @@
 # Team actions before submitting the Datathon package
 
-This file is not part of the submission. The submission package is `datathon_final_v2/`; the built zip is `Xception_Datathon_v2.zip`.
+This file is not part of the submission. The submission package is `datathon_final_v3/`; the built zip is `Xception_Datathon_v3.zip`.
 
 Deadline: **Friday 9 October 2026, 23:59 Sri Lanka time.**
 
 ## 1. Complete the AI tool disclosure (highest priority)
 
-File: `datathon_final_v2/docs/ai_tool_disclosure.md`, section 1.
+File: `datathon_final_v3/docs/ai_tool_disclosure.md`, section 1.
 
 - Fill in, truthfully: what the team decided and directed, each member's contribution, what each member verified by hand, what was done without AI assistance, a summary of the prompts given, and any other AI tools used.
 - Delete the "incomplete" notice.
@@ -16,20 +16,19 @@ File: `datathon_final_v2/docs/ai_tool_disclosure.md`, section 1.
 ## 2. Email the organisers (tech-triathlon@rootcode.io)
 
 - Ask whether the AI assistance described in the disclosure, and the data handling it states (data read by a cloud-hosted assistant; data stored in a private GitHub repository), are acceptable under the data terms. Record the answer in the disclosure.
-- Ask for `check_allocation.py`, which the Challenge Booklet mentions and which was not in the supplied data.
 
-## 3. If the organisers' checker is obtained
+## 3. Repeat the organisers' checker run
 
-Run it on `datathon_final_v2/submissions/submission_task2b.csv`, then update the sentences that say it was not included in the supplied data (`README.md`, `docs/architecture.md`, `docs/ai_tool_disclosure.md`).
+`check_allocation.py` is in the organisers' dataset folder (`Tech-Triathlon 2026/Tech-Triathlon 2026 - Datasets/`). It was run during the final improvement pass and reported `FEASIBILITY: PASSED`. A team member should run it once more on `datathon_final_v3/submissions/submission_task2b.csv` and record the result in section 1 of the disclosure.
 
 ## 4. Record the demo video
 
-Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`; its figures predate the final package, so check them against `datathon_final_v2/README.md` before recording.
+Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`; its figures predate the final package, so check them against `datathon_final_v3/README.md` before recording.
 
 ## 5. Rebuild the zip after any edit
 
 ```bash
-cd datathon_final_v2
+cd datathon_final_v3
 python make_zip.py Xception
 ```
 
@@ -39,9 +38,9 @@ After rebuilding, confirm the three submission files are unchanged:
 
 | File | sha256 |
 |---|---|
-| `submission_task1.csv` | `111adee1de4b00619997766d793389a872f5e2c37e63349376bc6726070a28cc` |
-| `submission_task2a.csv` | `6b718437a3db1978c3c9b0d017c63488d760263a59f5ed4f6fb11dd9ba2c5b52` |
-| `submission_task2b.csv` | `498fd0d623a43bcc449104897a10cdec1c269ba1d416e2972ddefb0bdee8745b` |
+| `submission_task1.csv` | `845dd0f32929fcf27997d14e131a911001e58898fe16a2e41647313811b02bd6` |
+| `submission_task2a.csv` | `76c3f46edf1c8d44b86346d181b4280384bb3aa07730f9f713f307fb7dafe7e0` |
+| `submission_task2b.csv` | `a454225f16432d77b72fa44a2e565e53f560c2b35dc6f9bd367504a26741ab8e` |
 
 ## 6. Upload
 

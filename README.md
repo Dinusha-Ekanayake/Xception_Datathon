@@ -2,7 +2,7 @@
 
 Team Xception's work for the Datathon phase of Tech-Triathlon 2026 (RootCode). The client in the brief is Waypoint Group, a fictional Sri Lankan retailer with three brands (Fresh, Style, Tech), 120 outlets, 60 vehicles and two depots (Peliyagoda and Kandy).
 
-This README describes the repository. The README inside the submission package (`datathon_final_v2/README.md`) is the one written for the judges.
+This README describes the repository. The README inside the submission package (`datathon_final_v3/README.md`) is the one written for the judges.
 
 ## The three tasks
 
@@ -14,16 +14,16 @@ This README describes the repository. The README inside the submission package (
 
 ## Results
 
-Validation figures from the final package (`datathon_final_v2/models/validation_*.csv`). The organisers score the submissions against labels the team does not have, with a metric that is not disclosed.
+Validation figures from the final package (`datathon_final_v3/models/validation_*.csv`). The organisers score the submissions against labels the team does not have, with a metric that is not disclosed.
 
 | Task | Measure | Result | Reference |
 |---|---|---|---|
 | 1, lateness | Log-loss, same-season fold / last six weeks | 0.151 / 0.128 | Base rate 0.523 / 0.408 |
 | 1, lateness | AUC | 0.979 / 0.978 | LightGBM without the simulator: log-loss 0.161 / 0.137 |
-| 1, service time | MAE, minutes | 3.55 / 3.72 | Planning allowance 6.47 / 7.09 |
-| 2A, total volume | Pooled WAPE, 25 forecast origins | 3.06% | Other methods 6.99% to 8.56% |
-| 2A, chilled volume | Pooled WAPE | 2.17% | Benchmark model 4.23% |
-| 2B | Orders served | 77 of 85 | 79 is the maximum under the rules alone |
+| 1, service time | MAE, minutes | 3.56 / 3.72 | Planning allowance 6.47 / 7.09 |
+| 2A, total volume | Pooled WAPE, 25 forecast origins | 3.05% | Other methods 6.99% to 8.56% |
+| 2A, chilled volume | Pooled WAPE | 2.12% | Benchmark model 4.23% |
+| 2B | Orders served | 77 of 85 | 79 is the maximum under the rules alone; all 7 rules pass in the organisers' `check_allocation.py` |
 
 Main finding across the tasks: 1,911 of the 1,956 orders not dispatched on their order date are chilled orders at Peliyagoda, and the same resource, refrigerated vehicles at Peliyagoda, limits the peak day. Releasing the two reefer trucks held in the workshop serves every chilled order in the scenario.
 
@@ -31,8 +31,8 @@ Main finding across the tasks: 1,911 of the 1,956 orders not dispatched on their
 
 | Path | Contents |
 |---|---|
-| `datathon_final_v2/` | **The submission package.** Final notebook, two supporting notebooks, source code, saved models, the three submission files, documents and diagrams |
-| `datathon_final/` | Previous version of the package, kept unchanged for reference |
+| `datathon_final_v3/` | **The submission package.** Final notebook, two supporting notebooks, source code, saved models, the three submission files, documents and diagrams |
+| `datathon_final_v2/`, `datathon_final/` | Earlier versions of the package, kept unchanged for reference |
 | `datathon_Tharusha/`, `datathon-Dinusha/` | The two original team solutions the final package was assembled from |
 | `demo_video/` | Draft demo video, slides, narration script and the scripts that render them |
 | `data/` | Competition data: general tables, training data, test inputs, submission templates |
@@ -53,10 +53,12 @@ Both original solutions were evaluated on identical validation data, and each ta
 
 `datathon_final_v2` then added: data-quality checks, exploratory analysis, a leakage audit, a full set of validation metrics, error analysis, comparison models, an outlier analysis, a restructured policy with a trip sheet, and three architecture diagrams. The three submission files are identical in `datathon_final` and `datathon_final_v2`.
 
+`datathon_final_v3` is a complete rebuild on one machine with two validated changes: a final Task 2B stage that selects, among the 20 reefer plans tied on every allocation goal, the one with the fewest late arrivals on the indicative timeline (3 instead of 4; served and deferred orders unchanged), and recency weighting of the Fresh chilled volume regression in Task 2A (chilled WAPE 2.17% to 2.12%). Its submission files therefore differ from those of the earlier versions; the Task 1 predictions differ only by retraining variation (mean 0.04 minutes).
+
 ## Running the package
 
 ```bash
-cd datathon_final_v2
+cd datathon_final_v3
 python -m venv .venv
 .venv\Scripts\activate            # Windows; on Linux or macOS: source .venv/bin/activate
 pip install -r requirements.txt   # Python 3.12
@@ -66,11 +68,11 @@ python validate.py --task 2a      # Task 2A rolling-origin backtest
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 Xception_FinalNotebook.ipynb
 ```
 
-The code looks for the data in `data/` inside or next to the package, or in the folder named by the `DATA_DIR` environment variable. On the development laptop `train.py` takes 20 to 45 minutes and the final notebook about 40 minutes. Further details are in `datathon_final_v2/README.md`.
+The code looks for the data in `data/` inside or next to the package, or in the folder named by the `DATA_DIR` environment variable. Run times depend on the machine: `train.py` takes about 9 minutes on an 8-thread Linux laptop and 20 to 45 minutes on the Windows development laptop. Further details are in `datathon_final_v3/README.md`.
 
 ## Submission
 
-The Datathon is submitted as one zip named `Xception_Datathon.zip`, built from `datathon_final_v2`, plus an unlisted YouTube link for the demo video. Deadline: Friday 9 October 2026, 11:59 PM Sri Lanka time.
+The Datathon is submitted as one zip named `Xception_Datathon.zip`, built from `datathon_final_v3`, plus an unlisted YouTube link for the demo video. Deadline: Friday 9 October 2026, 11:59 PM Sri Lanka time.
 
 The remaining actions are listed in `TEAM_TODO_before_submission.md`.
 

@@ -1,0 +1,42 @@
+                                              FINAL bottom-up demand model  benchmark (earlier schedule x volume-per-order regression, GLM chilled share)  naive: recent 8 weeks x operating days  naive: same week last year
+metric                                                                                                                                                                                                                       
+pooled over 25 origins | total, all rows                            0.0305                                                                         0.0376                                  0.0762                      0.0919
+pooled over 25 origins | Fresh chilled                              0.0212                                                                         0.0423                                     NaN                         NaN
+pooled over 25 origins | total, Fresh only                          0.0189                                                                         0.0254                                     NaN                         NaN
+pooled over 25 origins | total, Style only                          0.0502                                                                         0.0609                                     NaN                         NaN
+pooled over 25 origins | total, Tech only                           0.2803                                                                         0.2873                                     NaN                         NaN
+mean over 25 origins | total, all rows                              0.0305                                                                         0.0376                                     NaN                         NaN
+mean over 25 origins | Fresh chilled                                0.0213                                                                         0.0423                                     NaN                         NaN
+mirror origin 2025-03-31 | total, all rows                          0.0313                                                                         0.0433                                  0.1136                         NaN
+mirror origin 2025-03-31 | Fresh chilled                            0.0181                                                                         0.0552                                     NaN                         NaN
+mirror origin 2025-03-31 | total, Fresh only                        0.0188                                                                         0.0326                                     NaN                         NaN
+mirror origin 2025-03-31 | total, Style only                        0.0525                                                                         0.0547                                     NaN                         NaN
+mirror origin 2025-03-31 | total, Tech only                         0.3208                                                                         0.3211                                     NaN                         NaN
+origins won, of 25 | total, all rows                               25.0000                                                                         0.0000                                     NaN                         NaN
+origins won, of 25 | Fresh chilled                                 25.0000                                                                         0.0000                                     NaN                         NaN
+    origin  final_total  bench_total  final_chilled  bench_chilled  recent8_total  mirror
+2025-01-06       0.0301       0.0328         0.0228         0.0303         0.0643   False
+2025-01-20       0.0325       0.0355         0.0264         0.0415         0.0802   False
+2025-02-03       0.0285       0.0352         0.0198         0.0454         0.1118   False
+2025-02-17       0.0292       0.0375         0.0188         0.0517         0.0980   False
+2025-03-03       0.0308       0.0394         0.0223         0.0547         0.1015   False
+2025-03-17       0.0339       0.0436         0.0250         0.0600         0.1050   False
+2025-03-31       0.0313       0.0433         0.0181         0.0552         0.1136    True
+2025-04-14       0.0288       0.0353         0.0168         0.0464         0.0621   False
+2025-04-28       0.0301       0.0393         0.0198         0.0491         0.0585   False
+2025-05-12       0.0295       0.0384         0.0179         0.0522         0.0637   False
+2025-05-26       0.0270       0.0388         0.0172         0.0529         0.0599   False
+2025-06-09       0.0281       0.0395         0.0192         0.0430         0.0615   False
+2025-06-23       0.0306       0.0433         0.0213         0.0424         0.0658   False
+2025-07-07       0.0314       0.0426         0.0242         0.0333         0.0664   False
+2025-07-21       0.0335       0.0437         0.0261         0.0287         0.0619   False
+2025-08-04       0.0321       0.0408         0.0262         0.0312         0.0595   False
+2025-08-18       0.0313       0.0352         0.0250         0.0335         0.0636   False
+2025-09-01       0.0304       0.0322         0.0248         0.0365         0.0585   False
+2025-09-15       0.0284       0.0338         0.0204         0.0494         0.0709   False
+2025-09-29       0.0262       0.0322         0.0190         0.0526         0.0716   False
+2025-10-13       0.0301       0.0337         0.0234         0.0451         0.0801   False
+2025-10-27       0.0328       0.0367         0.0212         0.0408         0.0864   False
+2025-11-10       0.0327       0.0380         0.0192         0.0355         0.0876   False
+2025-11-24       0.0319       0.0335         0.0187         0.0245         0.0788   False
+2025-12-08       0.0313       0.0345         0.0176         0.0216         0.0743   False
