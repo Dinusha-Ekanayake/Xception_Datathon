@@ -26,7 +26,7 @@ Ambient orders on the ambient fleet, seven rules alone, no cap: 58 of 59 (S1-078
 | Sub-problem | Orders | Priority score | m³ | Trips | Vehicles |
 |---|---|---|---|---|---|
 | Chilled on reefers | 19 (optimal) | not used | 130.96 (optimal) | 8 (optimal) | 4 (optimal) |
-| Ambient on the ambient fleet | 58 (optimal) | 1052 (optimal) | 187.58 (optimal) | 19 (best found) | 13 (best found) |
+| Ambient on the ambient fleet | 58 (optimal) | 1052 (optimal) | 187.575 (optimal) | 19 (best found) | 13 (best found) |
 
 A final reefer stage (`timeline_best` in `src/task2b.py`) keeps every value above fixed and enumerates all reefer plans that reach them: 20 plans (enumeration complete, status OPTIMAL). It keeps the plan with the fewest stops after window close on the indicative timeline of section D, then the fewest late minutes, then a sorted key, so the choice does not depend on the machine. The chosen plan has 3 late stops (127 minutes); the plan before this stage had 4 (156 minutes).
 

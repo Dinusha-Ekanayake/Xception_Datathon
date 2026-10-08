@@ -1,6 +1,6 @@
 # Model files
 
-The five model files below produce the submitted predictions. The `.joblib` files are Python pickle files: load them with `joblib.load` from the package folder, so that the `src` package is importable, and only from a trusted source. `src/inference.py` (`load_models`, `predict_task1`, `predict_task2a`) loads them and returns predictions; the last cell of `Xception_FinalNotebook.ipynb` demonstrates this.
+This folder holds five model files: four produce the submitted predictions and one is the fallback model. The `.joblib` files are Python pickle files: load them with `joblib.load` from the package folder, so that the `src` package is importable, and only from a trusted source. `src/inference.py` (`load_models`, `predict_task1`, `predict_task2a`) loads them and returns predictions; the last cell of `Xception_FinalNotebook.ipynb` demonstrates this.
 
 | File | Content | Input → output | Trained on | Size |
 |---|---|---|---|---|
