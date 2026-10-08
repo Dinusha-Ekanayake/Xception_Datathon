@@ -80,7 +80,7 @@ python -m src.final_checks               # changes examined and not adopted -> m
 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 Xception_FinalNotebook.ipynb
 ```
 
-Measured on the build machine (Windows 11 laptop, 4 threads, with other programs running): `train.py` 39 minutes, `validate.py --task 1` 96, `validate.py --task 2a` 2.5, `src.task2b_analysis` 6.5, `src.final_checks` 22. The final notebook retrains the Task 1 and Task 2A models and solves Task 2B again; it ran in 112 minutes. The experiments notebook runs in about 5 minutes and the EDA notebook in under one. On an 8-thread Linux laptop the same steps took 9, 8, 1.5 and 1 minutes and the final notebook 9 minutes; run time depends strongly on the hardware.
+Measured on the build machine (Windows 11 laptop, 4 threads, with other programs running): `train.py` 39 minutes, `validate.py --task 1` 96, `validate.py --task 2a` 2.5, `src.task2b_analysis` 6.5, `src.final_checks` 22. The final notebook retrains the Task 1 and Task 2A models and solves Task 2B again; it ran in 112 minutes. The experiments notebook runs in about 5 minutes and the EDA notebook in under one. On an 8-thread Linux laptop, `train.py`, the two validation runs and `src.task2b_analysis` took 9, 8, 1.5 and 1 minutes and the final notebook 9 minutes; run time depends strongly on the hardware.
 
 ## Notes
 
