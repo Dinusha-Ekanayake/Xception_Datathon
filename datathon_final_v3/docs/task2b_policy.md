@@ -1,4 +1,4 @@
-# Task 2B: peak-day allocation policy (Scenario S1, Peliyagoda)
+# Task 2B: peak day allocation policy (Scenario S1, Peliyagoda)
 
 **Result.** 77 of 85 orders served, 8 deferred; 130.96 of 181.63 m³ chilled delivered; 27 trips on 17 vehicles; all 7 feasibility rules pass in the organisers' `check_allocation.py` and in the team's rule checker. Detail: `task2b_appendix.md`.
 

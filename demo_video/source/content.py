@@ -9,7 +9,7 @@ SLIDES = [
         bullets=["Team Xception",
                  "Task 1: service time and lateness per delivery",
                  "Task 2A: ten-week depot demand forecast",
-                 "Task 2B: peak-day fleet allocation"],
+                 "Task 2B: peak day fleet allocation"],
         say=("Hello, we are team Xception. This is our Datathon solution for Waypoint Group. "
              "We built three things a dispatcher can use before the trucks leave: "
              "a prediction of service time and lateness for every delivery, "
@@ -48,7 +48,7 @@ SLIDES = [
         bullets=["Planned travel = distance ÷ free-flow speed, exactly",
                  "Actual travel scales with hourly traffic and the day's road disruption",
                  "Delays carry forward from stop to stop along a route",
-                 "Service time stays about 6% higher 1–2 days after payday",
+                 "Service time stays about 6% higher 1 to 2 days after payday",
                  "24 never-run orders recovered from gaps in the order IDs"],
         say=("Exploring the data showed how the plan and reality differ. "
              "Planned travel is distance over free flow speed. Actual travel scales with traffic for the hour "
@@ -59,7 +59,7 @@ SLIDES = [
     dict(
         kicker="Task 1 · model",
         title="A route simulator combined with gradient boosting",
-        bullets=["Monte-Carlo simulator replays each planned route 1,000 times",
+        bullets=["Monte Carlo simulator replays each planned route 1,000 times",
                  "Simulated delays feed LightGBM, XGBoost and CatBoost models",
                  "Two pipelines blended: lateness 0.4 / 0.6, service 0.3 / 0.7",
                  "Validated on two time folds, never random splits"],
@@ -73,7 +73,7 @@ SLIDES = [
         kicker="Task 1 · results",
         title="Validation on two held-out periods",
         table=[["", "Baseline", "Our model"],
-               ["Lateness log-loss", "0.523 / 0.408", "0.151 / 0.128"],
+               ["Lateness log loss", "0.523 / 0.408", "0.151 / 0.128"],
                ["Lateness AUC", "0.50", "0.979 / 0.978"],
                ["Service MAE (min)", "6.47 / 7.09", "3.55 / 3.72"]],
         note="Baseline: dispatcher's service allowance and the training late rate.",

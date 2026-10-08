@@ -77,7 +77,7 @@ def main():
                         "-af", "apad=pad_dur=0.8", "-t", f"{hold:.2f}", "-c:v", "libx264", "-tune", "stillimage",
                         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", seg], check=True)
         segs.append(seg)
-        script.append(f"## {i + 1}. {s['title']}  ({total:4.0f}s – {total + hold:4.0f}s)\n\n{s['say']}\n")
+        script.append(f"## {i + 1}. {s['title']}  ({total:4.0f}s - {total + hold:4.0f}s)\n\n{s['say']}\n")
         total += hold
         print(f"slide {i + 1}: {hold:.1f}s")
     lst = os.path.join(AU, "list.txt")

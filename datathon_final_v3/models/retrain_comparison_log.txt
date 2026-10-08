@@ -34,3 +34,7 @@ ALL DONE 16:28:57
 76c3f46edf1c8d44b86346d181b4280384bb3aa07730f9f713f307fb7dafe7e0 *submissions/submission_task2a.csv
 d11a73da5e4e42dc7180a3150489071c3630e80a752dcfb00ed8ab4d7f0982de *submissions/submission_task2b.csv
 142a2d4c3dd960cafbe65cb439ae2e52f9beedeb24acc9cb3a4b1181e4acfd83 *submissions/task1_components.csv
+
+3. Re-execution of the notebooks on 2026-10-08 (same machine) after a change of wording in labels and chart titles; no model code changed.
+Xception_Experiments.ipynb and Xception_EDA.ipynb re-executed; Xception_FinalNotebook.ipynb re-executed in full (35.3 minutes), retraining every model.
+All five files in submissions/ were byte-identical before and after (sha256 values as listed above).

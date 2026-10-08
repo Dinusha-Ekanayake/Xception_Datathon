@@ -12,9 +12,9 @@ Three diagrams: (1) the models and the preprocessing pipeline, (2) the proposed 
 |---|---|---|
 | Join | Each dispatched order is matched to one route leg on `(route_id, seq)`. | `src/data.py` |
 | Labels | Service = leave time minus the later of arrival and window open. Late = arrival after window close. | `src/data.py` |
-| Features | Two feature tables built from planned times only: one with travel-mechanism terms (B), one with route structure, slack, load and traffic (A). Both carry the payday terms. | `src/features_b.py`, `src/features_a.py` |
-| Simulator-LightGBM pipeline (B) | Monte-Carlo route simulator, then LightGBM. Service = mean of two LightGBM models with simulator features. Late = mean of the simulator probability and two LightGBM classifiers. | `src/simulator.py`, `src/task1_b.py` |
-| Boosted-ensemble pipeline (A) | First-stage LightGBM service model, a route simulator, then LightGBM, XGBoost and CatBoost models for service time and lateness. | `src/task1_a.py` |
+| Features | Two feature tables built from planned times only: one with travel mechanism terms (B), one with route structure, slack, load and traffic (A). Both carry the payday terms. | `src/features_b.py`, `src/features_a.py` |
+| Simulator-LightGBM pipeline (B) | Monte Carlo route simulator, then LightGBM. Service = mean of two LightGBM models with simulator features. Late = mean of the simulator probability and two LightGBM classifiers. | `src/simulator.py`, `src/task1_b.py` |
+| Boosted-ensemble pipeline (A) | First stage LightGBM service model, a route simulator, then LightGBM, XGBoost and CatBoost models for service time and lateness. | `src/task1_a.py` |
 | Final blend | Late = 0.4 × A + 0.6 × B; service = 0.3 × A + 0.7 × B. | `src/config.py`, `train.py` |
 | Fallback | Simulator-LightGBM pipeline (B) trained without `road_conditions.csv`, for days on which the disruption index is unknown. Saved for deployment; not used for the submitted predictions. | `train.py` |
 
@@ -31,7 +31,7 @@ Three diagrams: (1) the models and the preprocessing pipeline, (2) the proposed 
 | Forecast | Sum over scheduled orders of expected count × expected volume; chilled volume is the Fresh chilled segment. | `src/task2a_demand.py` |
 | Benchmark model | A simpler schedule-based model scored by `validate.py` on the same backtest origins; it produces no submission. | `src/task2a_benchmark.py` |
 
-**Task 2B: peak-day allocation** (no trained model)
+**Task 2B: peak day allocation** (no trained model)
 
 | Stage | Description | Code |
 |---|---|---|
@@ -50,11 +50,11 @@ The three tasks run as batch jobs from one container built from `requirements.tx
 
 | Job | Trigger | Input | Output and user |
 |---|---|---|---|
-| Task 1 scoring | Daily, after orders close at 16:00 | The next day's planned routes; the road-condition feed on the morning of dispatch | P(late) and service minutes per stop. Dispatcher: late-risk list. Loader: stop sequence and time at each dock. Driver: expected service time per stop. Store manager: expected arrival window. |
+| Task 1 scoring | Daily, after orders close at 16:00 | The next day's planned routes; the road condition feed on the morning of dispatch | P(late) and service minutes per stop. Dispatcher: late risk list. Loader: stop sequence and time at each dock. Driver: expected service time per stop. Store manager: expected arrival window. |
 | Model choice | Same job | Availability of the disruption index for the date | Available: final blend. Not available: fallback model (`inference.predict_task1(..., use_fallback=True)`). |
 | Task 2A forecast | Weekly | Order history and the calendar of the next 10 weeks | Total and chilled m³ per depot, brand and week. Dispatcher: vehicle, driver and refrigerated capacity plan. |
 | Task 2B allocation | Peak or short-fleet day | Closed orders and fleet status | Trip sheet and deferral list with reasons, after the rule checker passes. Dispatcher: review and deferral record. Store manager: deferral notice. |
-| Monitoring and retraining | Weekly | Recorded actual times of completed routes; new orders | Late log-loss, service MAE and demand WAPE against actuals. Task 1 is retrained monthly or when the error drifts; Task 2A is refitted weekly. |
+| Monitoring and retraining | Weekly | Recorded actual times of completed routes; new orders | Late log loss, service MAE and demand WAPE against actuals. Task 1 is retrained monthly or when the error drifts; Task 2A is refitted weekly. |
 
 The simulator produces a mean and a 90th-percentile arrival time per stop; presenting them as an expected arrival window is part of the proposal, not of the submitted predictions. Inference entry points: `load_models()`, `predict_task1(orders, legs)`, `predict_task2a(rows)` in `src/inference.py`.
 
@@ -70,4 +70,4 @@ The simulator (`src/simulator.py`) is the core of the lateness model. Each plann
 4. **Serve:** service time from a log-linear outlet model; longer if the arrival is after window close.
 5. **Depart:** when service ends, and the next stop begins from that time.
 
-P(late) for a stop is the share of runs that arrive after its window closes. The simulator outputs also become features of the LightGBM models. On the two validation folds the simulator alone reaches a lateness AUC of 0.978 and 0.976 and a log-loss of 0.1518 and 0.1302 (base rate 0.5229 and 0.4076); the final blend reaches 0.1512 and 0.1283 (`models/validation_task1.csv`). A LightGBM model without the simulator reaches 0.1607 and 0.1369 (`models/validation_task1_plain_gbm.csv`; final notebook, section 8.5).
+P(late) for a stop is the share of runs that arrive after its window closes. The simulator outputs also become features of the LightGBM models. On the two validation folds the simulator alone reaches a lateness AUC of 0.978 and 0.976 and a log loss of 0.1518 and 0.1302 (base rate 0.5229 and 0.4076); the final blend reaches 0.1512 and 0.1283 (`models/validation_task1.csv`). A LightGBM model without the simulator reaches 0.1607 and 0.1369 (`models/validation_task1_plain_gbm.csv`; final notebook, section 8.5).

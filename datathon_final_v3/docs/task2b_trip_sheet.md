@@ -6,7 +6,7 @@ Source files: `submissions/submission_task2b.csv`, `models/task2b_trips.csv`, `m
 
 ## 1. Trip sheet
 
-Stops are listed in visiting order (window-close order, as on the indicative timeline). Trip minutes follow the formula in the Challenge Booklet, whose time budgets already allow for the return journey: outbound + inter-stop × (stops − 1) + handling allowances. "Leaves" is the indicative depot departure. **late** marks a stop that arrives after its window closes on the indicative timeline, an additional check that places the return drive on the clock before a second trip; the minutes are lower bounds.
+Stops are listed in visiting order (window close order, as on the indicative timeline). Trip minutes follow the formula in the Challenge Booklet, whose time budgets already allow for the return journey: outbound + inter-stop × (stops − 1) + handling allowances. "Leaves" is the indicative depot departure. **late** marks a stop that arrives after its window closes on the indicative timeline, an additional check that places the return drive on the clock before a second trip; the minutes are lower bounds.
 
 | Vehicle | Type | Trip | Brand, district | Leaves | Stops in order (order, outlet) | Trip min | Volume m³ (fill) | Weight kg (fill) |
 |---|---|---|---|---|---|---|---|---|
@@ -42,22 +42,22 @@ Stops are listed in visiting order (window-close order, as on the indicative tim
 
 | Vehicle | Fresh minutes of 270 | Style/Tech minutes of 480 |
 |---|---|---|
-| VEH003 | 264 | – |
-| VEH006 | 235 | – |
-| VEH007 | 252 | – |
+| VEH003 | 264 | - |
+| VEH006 | 235 | - |
+| VEH007 | 252 | - |
 | VEH008 | 217 | 217 |
 | VEH009 | 133 | 170 |
 | VEH010 | 142 | 173 |
 | VEH011 | 150 | 180 |
 | VEH013 | 148 | 193 |
-| VEH014 | 266 | – |
-| VEH015 | 160 | – |
-| VEH020 | 119 | – |
-| VEH024 | 244 | – |
-| VEH028 | 135 | – |
-| VEH030 | 227 | – |
-| VEH032 | 132 | – |
-| VEH036 | 127 | – |
+| VEH014 | 266 | - |
+| VEH015 | 160 | - |
+| VEH020 | 119 | - |
+| VEH024 | 244 | - |
+| VEH028 | 135 | - |
+| VEH030 | 227 | - |
+| VEH032 | 132 | - |
+| VEH036 | 127 | - |
 | VEH038 | 112 | 183 |
 
 ## 2. Decision for every order
@@ -87,7 +87,7 @@ Stops are listed in visiting order (window-close order, as on the indicative tim
 | S1-018 | OUT011 | Fresh | Colombo | ambient | 2.64 | 564 | 2 | 0 | VEH009, 1 | Served |
 | S1-019 | OUT012 | Fresh | Colombo | ambient | 2.48 | 464 | 2 | 0 | VEH032, 1 | Served |
 | S1-020 | OUT013 | Fresh | Colombo | ambient | 6.27 | 1,265 | 2 | 1 | VEH009, 1 | Served: forced by rule 1 (deferred yesterday) |
-| S1-021 | OUT013 | Fresh | Colombo | chilled | 9.90 | 2,007 | 1 | 0 | – | Deferred: refrigerated space. Its 9.90 m³ exceeds the space remaining on every reefer trip to Colombo (1.72 m³ on VEH006 trip 1; 2.71 m³ on VEH036 trip 1; 1.27 m³ on VEH036 trip 2), and every reefer already runs two trips |
+| S1-021 | OUT013 | Fresh | Colombo | chilled | 9.90 | 2,007 | 1 | 0 | - | Deferred: refrigerated space. Its 9.90 m³ exceeds the space remaining on every reefer trip to Colombo (1.72 m³ on VEH006 trip 1; 2.71 m³ on VEH036 trip 1; 1.27 m³ on VEH036 trip 2), and every reefer already runs two trips |
 | S1-022 | OUT014 | Fresh | Colombo | ambient | 1.90 | 357 | 2 | 0 | VEH009, 1 | Served |
 | S1-023 | OUT022 | Tech | Colombo | ambient | 5.39 | 1,696 | 5 | 1 | VEH013, 2 | Served: forced by rule 1 (deferred yesterday) |
 | S1-024 | OUT023 | Tech | Colombo | ambient | 2.74 | 896 | 1 | 0 | VEH013, 2 | Served |
@@ -122,7 +122,7 @@ Stops are listed in visiting order (window-close order, as on the indicative tim
 | S1-053 | OUT051 | Fresh | Galle | ambient | 1.38 | 294 | 2 | 0 | VEH008, 1 | Served |
 | S1-054 | OUT052 | Fresh | Galle | ambient | 3.79 | 579 | 1 | 0 | VEH020, 1 | Served |
 | S1-055 | OUT053 | Fresh | Galle | ambient | 1.00 | 186 | 1 | 0 | VEH008, 1 | Served |
-| S1-056 | OUT053 | Fresh | Galle | chilled | 3.75 | 671 | 2 | 0 | – | Deferred: refrigerated space. Its 3.75 m³ exceeds the space remaining on every reefer trip to Galle (2.88 m³ on VEH007 trip 2), and every reefer already runs two trips |
+| S1-056 | OUT053 | Fresh | Galle | chilled | 3.75 | 671 | 2 | 0 | - | Deferred: refrigerated space. Its 3.75 m³ exceeds the space remaining on every reefer trip to Galle (2.88 m³ on VEH007 trip 2), and every reefer already runs two trips |
 | S1-057 | OUT054 | Fresh | Galle | ambient | 4.31 | 747 | 1 | 0 | VEH008, 1 | Served |
 | S1-058 | OUT054 | Fresh | Galle | chilled | 16.52 | 2,742 | 1 | 0 | VEH007, 2 | Served |
 | S1-059 | OUT055 | Fresh | Galle | ambient | 2.24 | 401 | 2 | 0 | VEH008, 1 | Served |
@@ -130,21 +130,21 @@ Stops are listed in visiting order (window-close order, as on the indicative tim
 | S1-061 | OUT057 | Style | Galle | ambient | 11.82 | 799 | 1 | 0 | VEH008, 2 | Served |
 | S1-062 | OUT059 | Fresh | Matara | ambient | 3.39 | 562 | 2 | 0 | VEH030, 1 | Served |
 | S1-063 | OUT060 | Fresh | Matara | ambient | 2.30 | 464 | 1 | 0 | VEH030, 1 | Served |
-| S1-064 | OUT060 | Fresh | Matara | chilled | 6.78 | 1,278 | 1 | 0 | – | Deferred: refrigerated time. No reefer trip goes to Matara (a one-stop trip there takes 152 of the 270 Fresh minutes), and every reefer already runs two trips |
+| S1-064 | OUT060 | Fresh | Matara | chilled | 6.78 | 1,278 | 1 | 0 | - | Deferred: refrigerated time. No reefer trip goes to Matara (a one-stop trip there takes 152 of the 270 Fresh minutes), and every reefer already runs two trips |
 | S1-065 | OUT061 | Fresh | Matara | ambient | 2.23 | 461 | 1 | 0 | VEH030, 1 | Served |
 | S1-066 | OUT062 | Fresh | Matara | ambient | 3.42 | 678 | 2 | 0 | VEH030, 1 | Served |
-| S1-067 | OUT062 | Fresh | Matara | chilled | 5.19 | 930 | 1 | 0 | – | Deferred: refrigerated time. No reefer trip goes to Matara (a one-stop trip there takes 152 of the 270 Fresh minutes), and every reefer already runs two trips |
+| S1-067 | OUT062 | Fresh | Matara | chilled | 5.19 | 930 | 1 | 0 | - | Deferred: refrigerated time. No reefer trip goes to Matara (a one-stop trip there takes 152 of the 270 Fresh minutes), and every reefer already runs two trips |
 | S1-068 | OUT063 | Style | Matara | ambient | 7.49 | 469 | 5 | 1 | VEH038, 2 | Served: forced by rule 1 (deferred yesterday) |
 | S1-069 | OUT064 | Tech | Matara | ambient | 1.55 | 478 | 1 | 0 | VEH011, 2 | Served |
 | S1-070 | OUT065 | Fresh | Kurunegala | ambient | 2.60 | 505 | 1 | 0 | VEH024, 1 | Served |
-| S1-071 | OUT065 | Fresh | Kurunegala | chilled | 12.04 | 2,219 | 1 | 0 | – | Deferred: refrigerated time. No reefer trip goes to Kurunegala (a one-stop trip there takes 142 of the 270 Fresh minutes), and every reefer already runs two trips |
+| S1-071 | OUT065 | Fresh | Kurunegala | chilled | 12.04 | 2,219 | 1 | 0 | - | Deferred: refrigerated time. No reefer trip goes to Kurunegala (a one-stop trip there takes 142 of the 270 Fresh minutes), and every reefer already runs two trips |
 | S1-072 | OUT066 | Fresh | Kurunegala | ambient | 2.10 | 382 | 1 | 0 | VEH010, 1 | Served |
-| S1-073 | OUT066 | Fresh | Kurunegala | chilled | 5.77 | 1,049 | 1 | 0 | – | Deferred: refrigerated time. No reefer trip goes to Kurunegala (a one-stop trip there takes 142 of the 270 Fresh minutes), and every reefer already runs two trips |
+| S1-073 | OUT066 | Fresh | Kurunegala | chilled | 5.77 | 1,049 | 1 | 0 | - | Deferred: refrigerated time. No reefer trip goes to Kurunegala (a one-stop trip there takes 142 of the 270 Fresh minutes), and every reefer already runs two trips |
 | S1-074 | OUT067 | Fresh | Kurunegala | ambient | 2.35 | 434 | 1 | 0 | VEH024, 1 | Served |
-| S1-075 | OUT067 | Fresh | Kurunegala | chilled | 7.24 | 1,325 | 2 | 0 | – | Deferred: refrigerated time. No reefer trip goes to Kurunegala (a one-stop trip there takes 142 of the 270 Fresh minutes), and every reefer already runs two trips |
+| S1-075 | OUT067 | Fresh | Kurunegala | chilled | 7.24 | 1,325 | 2 | 0 | - | Deferred: refrigerated time. No reefer trip goes to Kurunegala (a one-stop trip there takes 142 of the 270 Fresh minutes), and every reefer already runs two trips |
 | S1-076 | OUT068 | Fresh | Kurunegala | ambient | 2.03 | 426 | 2 | 0 | VEH024, 1 | Served |
 | S1-077 | OUT069 | Fresh | Kurunegala | ambient | 2.48 | 504 | 1 | 0 | VEH024, 1 | Served |
-| S1-078 | OUT070 | Style | Kurunegala | ambient | 40.66 | 2,562 | 2 | 0 | – | Deferred: 40.66 m³ exceeds the largest available vehicle (38.0 m³); cannot be split |
+| S1-078 | OUT070 | Style | Kurunegala | ambient | 40.66 | 2,562 | 2 | 0 | - | Deferred: 40.66 m³ exceeds the largest available vehicle (38.0 m³); cannot be split |
 | S1-079 | OUT071 | Style | Kurunegala | ambient | 9.38 | 532 | 5 | 1 | VEH010, 2 | Served: forced by rule 1 (deferred yesterday) |
 | S1-080 | OUT072 | Tech | Kurunegala | ambient | 3.72 | 1,006 | 1 | 0 | VEH009, 2 | Served |
 | S1-081 | OUT073 | Fresh | Puttalam | ambient | 2.38 | 402 | 1 | 0 | VEH014, 1 | Served |

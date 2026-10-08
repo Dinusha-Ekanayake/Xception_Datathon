@@ -49,7 +49,7 @@ None of the eight deferred orders was deferred yesterday. All 10 orders with `de
 
 The plan meets the Challenge Booklet's time budgets, which already allow for the return journey to the depot. As an additional check of our own, an indicative timeline places the return drive explicitly on the clock before a vehicle's second trip. Assumptions:
 - Fresh trips leave the depot at 03:30 and Style/Tech trips at 09:00.
-- Stops are visited in window-close order; an early vehicle waits for the window to open.
+- Stops are visited in window close order; an early vehicle waits for the window to open.
 - A vehicle's second trip leaves after the free-flow drive back from its first district.
 - No time is added for reloading at the depot, and travel is free-flow. The late minutes below are therefore lower bounds.
 
