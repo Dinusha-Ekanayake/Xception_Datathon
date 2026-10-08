@@ -16,15 +16,14 @@ File: `datathon_final_v2/docs/ai_tool_disclosure.md`, section 1.
 ## 2. Email the organisers (tech-triathlon@rootcode.io)
 
 - Ask whether the AI assistance described in the disclosure, and the data handling it states (data read by a cloud-hosted assistant; data stored in a private GitHub repository), are acceptable under the data terms. Record the answer in the disclosure.
-- Ask for `check_allocation.py`, which the Challenge Booklet mentions and which was not in the supplied data.
 
-## 3. If the organisers' checker is obtained
+## 3. Organisers' checker: done
 
-Run it on `datathon_final_v2/submissions/submission_task2b.csv`, then update the sentences that say it was not included in the supplied data (`README.md`, `docs/architecture.md`, `docs/ai_tool_disclosure.md`).
+`check_allocation.py` (in the organisers' dataset folder, `Tech-Triathlon 2026/Tech-Triathlon 2026 - Datasets/`) reports `FEASIBILITY: PASSED - every rule satisfied.` on `datathon_final_v2/submissions/submission_task2b.csv` (2026-10-08). The package documents say so.
 
 ## 4. Record the demo video
 
-Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`; its figures predate the final package, so check them against `datathon_final_v2/README.md` before recording.
+Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`; its figures predate the final package, so check them against `datathon_final_v2/README.md` before recording (current: Task 1 MAE 3.56 / 3.72; Task 2A WAPE 3.05% total, 2.12% chilled; Task 2B 77 served, 3 late stops on the indicative timeline, organisers' checker passed).
 
 ## 5. Rebuild the zip after any edit
 
@@ -33,15 +32,15 @@ cd datathon_final_v2
 python make_zip.py Xception
 ```
 
-This writes `Xception_Datathon.zip` in the parent folder (it overwrites the older zip of that name). **The file uploaded must be named `Xception_Datathon.zip`.** If the documents changed, regenerate their PDF copies first or delete the stale PDFs.
+This writes `Xception_Datathon.zip` in the parent folder (it overwrites the older zip of that name). **The file uploaded must be named `Xception_Datathon.zip`.** If the documents changed, regenerate their PDF copies first or delete the stale PDFs. The PDFs and `docs/task2b_trip_sheet.md` were regenerated on 2026-10-08 from the current files. Do not re-run `train.py` or the notebooks on another machine before zipping: Task 1 would change by retraining noise (up to 0.8 minutes) and the hashes below and in `models/retrain_comparison_log.txt` would no longer match.
 
 After rebuilding, confirm the three submission files are unchanged:
 
 | File | sha256 |
 |---|---|
-| `submission_task1.csv` | `111adee1de4b00619997766d793389a872f5e2c37e63349376bc6726070a28cc` |
-| `submission_task2a.csv` | `6b718437a3db1978c3c9b0d017c63488d760263a59f5ed4f6fb11dd9ba2c5b52` |
-| `submission_task2b.csv` | `498fd0d623a43bcc449104897a10cdec1c269ba1d416e2972ddefb0bdee8745b` |
+| `submission_task1.csv` | `8b5278ecbbd7f23b89f23f0512f93980ac81f053e80051a3e8a2761ccee20d1d` |
+| `submission_task2a.csv` | `907972681a17df45886d37f5963f2ab8fb453a4288fcc2ed5989e5e2f97c9f60` |
+| `submission_task2b.csv` | `d94fb4215753fc3788ef080c412db07a6b5259a1206e02718517a4a59788e0c3` |
 
 ## 6. Upload
 

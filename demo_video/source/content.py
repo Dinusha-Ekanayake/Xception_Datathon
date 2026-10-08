@@ -75,7 +75,7 @@ SLIDES = [
         table=[["", "Baseline", "Our model"],
                ["Lateness log-loss", "0.523 / 0.408", "0.151 / 0.128"],
                ["Lateness AUC", "0.50", "0.979 / 0.978"],
-               ["Service MAE (min)", "6.47 / 7.09", "3.55 / 3.72"]],
+               ["Service MAE (min)", "6.47 / 7.09", "3.56 / 3.72"]],
         note="Baseline: dispatcher's service allowance and the training late rate.",
         say=("On two held out periods, lateness log loss falls from about point five to point one five, "
              "with an area under the curve near point nine eight. "
@@ -89,8 +89,8 @@ SLIDES = [
         bullets=["Every order counted once, in the ISO week of its order date",
                  "Fixed weekday schedules per outlet; closed days produce no orders",
                  "Volume per order: payday, monsoon, festival ramps, trend",
-                 "Backtest, 25 origins: total WAPE 3.06% vs 3.76% benchmark",
-                 "Fresh chilled WAPE 2.17% vs 4.23%; better at all 25 origins"],
+                 "Backtest, 25 origins: total WAPE 3.05% vs 3.76% benchmark",
+                 "Fresh chilled WAPE 2.12% vs 4.23%; better at all 25 origins"],
         say=("For demand, each outlet orders on a fixed weekly schedule, so we forecast the number of orders from "
              "the calendar and multiply by a regression for volume per order, with payday, monsoon and festival effects. "
              "Closed days produce no orders. "
@@ -112,7 +112,7 @@ SLIDES = [
         kicker="Task 2B · the plan",
         title="77 served, every rule met, every choice explained",
         bullets=["Rule 1: no outlet skipped two days running (10 orders protected)",
-                 "77 of 85 served · 130.96 m³ chilled · 27 trips on 17 vehicles",
+                 "77 of 85 served · 130.96 m³ chilled · 27 trips on 17 vehicles · organisers' checker PASSED",
                  "6 deferrals unavoidable; 2 chosen to serve Puttalam, 5 days unserved",
                  "Cost of that choice: 2 orders and 9.76 m³ of chilled goods",
                  "Release two workshop reefers and all 26 chilled orders fit"],
@@ -127,12 +127,12 @@ SLIDES = [
         title="What was hard, and how we handled it",
         bullets=["Comparing models fairly: re-scored on identical data and formulas",
                  "Road disruption known only on the day: fallback model, cost measured",
-                 "Booklet budgets ignore the drive back: 4 second-trip stops disclosed",
+                 "Budgets ignore the drive back: late stops minimised to 3, disclosed",
                  "Checking every reported number against the raw data"],
         say=("Our main challenges. First, comparing candidate models fairly: two approaches reported very different "
              "errors because they used different formulas, so we re-scored both on identical data. "
              "Second, road disruption is only known on the day, so we measured what it costs to go without it. "
-             "Third, the booklet's time budgets ignore the drive back, so we report the four stops that would still arrive late. "
+             "Third, the booklet's time budgets ignore the drive back, so we picked, among equally good plans, the one with the fewest late arrivals once the drive back is counted, and report the three that remain. "
              "Finally, we checked every reported number against the raw data."),
     ),
     dict(

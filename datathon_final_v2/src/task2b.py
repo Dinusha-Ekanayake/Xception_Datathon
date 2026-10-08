@@ -13,6 +13,8 @@ Policy (lexicographic):
   L2  (ambient only) maximise urgency priority: 40*deferred_yesterday + 10*(days_since-1) + 15 chilled / 8 other Fresh
   L3  maximise volume served (chilled m3 in the reefer problem)
   L4  minimise trips, then L5 minimise vehicles used (deterministic solver settings -> reproducible plan)
+  L6  (reefers only) among all plans tied on L1-L5, fewest stops after window close on the indicative timeline,
+      then fewest late minutes (exhaustive enumeration, see timeline_best)
   + realism cap: at most 5 Fresh stops per trip.
   + an ambient vehicle runs at most one Fresh trip: a second Fresh trip can only start after the drive back to the depot
     and would reach its outlets after the delivery windows close, and idle ambient vehicles are available. Reefers are
@@ -147,6 +149,46 @@ def lex(orders, veh, DT, stages, force_refs=(), max_fresh_stops=None, time_limit
     return sol, vals
 
 
+def timeline_best(orders, veh, DT, vals, force_refs, others, inp, max_fresh_stops=None, time_limit=60):
+    """Final reefer stage: among ALL plans that keep the proven-optimal count, volume, trips and vehicles, pick the one
+    with the fewest stops after window close on the indicative timeline (then fewest late minutes, then a canonical key
+    so the choice is deterministic). The plans are enumerated exhaustively; `others` (the ambient plan) is unchanged."""
+    orders = orders.reset_index(drop=True); veh = veh.reset_index(drop=True)
+    fin = [i for i in range(len(orders)) if orders.loc[i, 'order_ref'] in set(force_refs)]
+    m, x, E = build(orders, veh, DT, force_in=fin, max_fresh_stops=max_fresh_stops)
+    for name, (v, _) in vals.items():
+        m.Add(E[name] <= v) if name in MINIMISE else m.Add(E[name] >= v)
+    keys = sorted(x)
+
+    class Collect(cp_model.CpSolverSolutionCallback):
+        def __init__(self):
+            super().__init__(); self.plans = {}
+
+        def on_solution_callback(self):
+            on = [(i, k, t) for (i, k, t) in keys if self.Value(x[i, k, t])]
+            trips = {}
+            for i, k, t in on:
+                trips.setdefault((veh.loc[k, 'vehicle_id'], t), []).append(orders.loc[i, 'order_ref'])
+            canon = tuple(sorted((vid, tuple(sorted(tuple(sorted(r)) for (v2, _), r in trips.items() if v2 == vid)))
+                                 for vid in {vid for vid, _ in trips}))
+            self.plans.setdefault(canon, on)                          # trip labels 1/2 are renumbered by order_trips
+
+    s = cp_model.CpSolver()
+    s.parameters.enumerate_all_solutions = True; s.parameters.num_workers = 1; s.parameters.max_deterministic_time = time_limit
+    cb = Collect(); st = s.StatusName(s.Solve(m, cb))
+    best = None
+    for canon in sorted(cb.plans):
+        sol = orders[['scenario', 'order_ref', 'outlet_id']].copy(); sol['decision'] = 'deferred'; sol['vehicle_id'] = ''; sol['trip_id'] = ''
+        for i, k, t in cb.plans[canon]:
+            sol.loc[i, ['decision', 'vehicle_id', 'trip_id']] = ['served', veh.loc[k, 'vehicle_id'], str(t)]
+        tl = indicative_timeline(order_trips(pd.concat([sol, others]), inp), inp)
+        tl = tl[tl.vehicle_id.isin(set(veh.vehicle_id))]; late = tl[tl.late_min > 0]
+        score = (int((late.trip_id == '1').sum()), len(late), int(late.late_min.sum()))
+        if best is None or score < best[0]:
+            best = (score, sol)
+    return best[1], dict(status=st, plans=len(cb.plans), late_stops=best[0][1], late_minutes=best[0][2])
+
+
 FRESH_START, OTHER_START = 210, 540     # indicative depot departures: 03:30 (Fresh window) and 09:00 (trading day)
 MAX_FRESH_STOPS = 5
 
@@ -182,9 +224,17 @@ def solve(inp, C, time_limit=60, workers=1, log=print, max_repairs=5):
             forbid[k].add((r.order_ref, r.vehicle_id)); todo.append(k)
             log(f'  timeline repair: {r.order_ref} {r.late_min} min late on {r.vehicle_id} trip {r.trip_id} -> order forbidden on that vehicle')
         todo = sorted(set(todo))
+    o, v, _, _ = probs['chilled']
+    sols['chilled'], tsel = timeline_best(o, v, DT, vals['chilled'], must, sols['ambient'], inp, MAX_FRESH_STOPS, time_limit)
+    log(f'  2B reefer timeline stage: {tsel["plans"]} plans with the same count/volume/trips/vehicles ({tsel["status"]}); '
+        f'chosen plan has {tsel["late_stops"]} late stops, {tsel["late_minutes"]} late minutes')
+    sol = order_trips(pd.concat(sols.values()), inp)
+    tl = indicative_timeline(sol, inp)
+    late = tl[tl.late_min > 0]
+    fix = late[(late.vehicle_temp == 'ambient') | (late.trip_id == '1')]
     log(f'  timeline: {int((tl.late_min > 0).sum())} of {len(tl)} served stops after window close '
         f'(repairable ones left: {len(fix)}; reefer second-trip stops: {int(((tl.late_min > 0) & (tl.vehicle_temp == "reefer") & (tl.trip_id == "2")).sum())})')
-    return sol, dict(vals=vals, forbidden={k: sorted(v) for k, v in forbid.items()}, timeline=tl, unrepaired=fix)
+    return sol, dict(vals=vals, forbidden={k: sorted(v) for k, v in forbid.items()}, timeline=tl, unrepaired=fix, timeline_stage=tsel)
 
 
 def to_template(sol, C):

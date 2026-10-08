@@ -1,21 +1,25 @@
-1. Cross-machine retraining difference (Task 1).
-A retrain on the build machine (Windows, Python 3.12.2) is compared with the predictions of the same pipeline trained on a different (Linux) machine, both without the after-payday feature (pay12), on the 5,014 test orders. The submitted file includes pay12 and is not this file.
-Correlation: service 0.999983, late 0.999980
-Difference: service max 1.120 min (mean 0.0363), late max 0.0189 (mean 0.00093); identical rows 410/5014
+1. Cross-machine retraining difference (Task 1, same code).
+Previous build of this package: Windows 11, Python 3.12.2. This build: Linux (Ubuntu), Python 3.12, the versions in requirements.txt.
+Correlation on the 5,014 test orders: service 0.999984, late 0.999992
+Difference: service max 0.81 min (mean 0.0363), late max 0.0122 (mean 0.00056); identical rows 466/5014
+Validation F_same_season_2025: log-loss 0.1512 (Windows) and 0.1512 (Linux); service MAE 3.5549 and 3.5556
+Validation F_last6w_2026: log-loss 0.1283 (Windows) and 0.1283 (Linux); service MAE 3.7167 and 3.7180
 
-2. Run times of the scripts on the build machine, in seconds (two runs on 2026-10-05).
-train: 1275
-validate_task1: 2341
-validate_task2a: 229
-validate_task2a: 120
-train: 2562
-notebook: 1460
-task2b_analysis: 327
-experiments: 54
+2. Run sequence behind the saved files (2026-10-08, Linux build machine), from the build script:
+START 05:37:54
+validate1 rc=0 05:45:41
+train rc=0 05:46:58
+validate2a rc=0 05:48:20
+analysis rc=0 05:49:13
+notebooks/Xception_Experiments.ipynb rc=0 05:50:32
+notebooks/Xception_EDA.ipynb rc=0 05:50:39
+Xception_FinalNotebook.ipynb rc=0 05:59:25
+DONE 05:59:25
+(train.py and validate.py --task 1 ran in parallel, then validate.py --task 2a and src.task2b_analysis in parallel, then the notebooks in the order shown.)
 
-3. Submission files. sha256 unchanged across train.py, the notebook run of 2026-10-05 and the notebook run of 2026-10-07, which rewrote the Task 1 and Task 2A model files with identical predictions.
-17a029ab249dd61b5fa6092ebb6f522f500929a5d0c6af5b877df8cc89a257df *submissions/fallback_task1_no_road_conditions.csv
-111adee1de4b00619997766d793389a872f5e2c37e63349376bc6726070a28cc *submissions/submission_task1.csv
-6b718437a3db1978c3c9b0d017c63488d760263a59f5ed4f6fb11dd9ba2c5b52 *submissions/submission_task2a.csv
-498fd0d623a43bcc449104897a10cdec1c269ba1d416e2972ddefb0bdee8745b *submissions/submission_task2b.csv
-142a2d4c3dd960cafbe65cb439ae2e52f9beedeb24acc9cb3a4b1181e4acfd83 *submissions/task1_components.csv
+3. Submission files. sha256 identical after train.py and after the three notebooks (the final notebook retrains every model and solves Task 2B again).
+9692f37e9067fe167ae6057b9e69ffe831425afa6dd90e2f01e0e134faeefb23 *submissions/fallback_task1_no_road_conditions.csv
+8b5278ecbbd7f23b89f23f0512f93980ac81f053e80051a3e8a2761ccee20d1d *submissions/submission_task1.csv
+907972681a17df45886d37f5963f2ab8fb453a4288fcc2ed5989e5e2f97c9f60 *submissions/submission_task2a.csv
+d94fb4215753fc3788ef080c412db07a6b5259a1206e02718517a4a59788e0c3 *submissions/submission_task2b.csv
+76c0645dd4e5ea0da7d421a2ce3f830267d585e1beb52fe1eee4e62f8e1d268d *submissions/task1_components.csv

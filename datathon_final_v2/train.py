@@ -109,6 +109,7 @@ def run_task2b(g):
     summary = {'stages': {k: {s: list(v) for s, v in d.items()} for k, d in info['vals'].items()},
                'forbidden_order_vehicle_pairs': {k: [list(x) for x in v] for k, v in info['forbidden'].items()},
                'served': int((sub.decision == 'served').sum()), 'deferred': int((sub.decision == 'deferred').sum()),
+               'reefer_timeline_stage': info['timeline_stage'],
                'trips': len(T), 'vehicles': int(T.vehicle_id.nunique()),
                'vehicles_by_temp': {k: int(v) for k, v in T.drop_duplicates('vehicle_id').temp.value_counts().items()},
                'timeline': {'stops': len(tl), 'stops_after_window_close': len(late),

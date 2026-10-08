@@ -47,6 +47,12 @@
  },
  "served": 77,
  "deferred": 8,
+ "reefer_timeline_stage": {
+  "status": "OPTIMAL",
+  "plans": 20,
+  "late_stops": 3,
+  "late_minutes": 127
+ },
  "trips": 27,
  "vehicles": 17,
  "vehicles_by_temp": {
@@ -55,16 +61,15 @@
  },
  "timeline": {
   "stops": 77,
-  "stops_after_window_close": 4,
+  "stops_after_window_close": 3,
   "late_on_ambient_vehicles": 0,
   "late_on_first_trips": 0,
-  "late_on_reefer_second_trips": 4,
-  "late_minutes_min": 14,
+  "late_on_reefer_second_trips": 3,
+  "late_minutes_min": 16,
   "late_minutes_max": 87,
   "late_orders": {
-   "S1-083": 17,
-   "S1-033": 14,
-   "S1-035": 38,
+   "S1-083": 16,
+   "S1-035": 24,
    "S1-058": 87
   }
  }

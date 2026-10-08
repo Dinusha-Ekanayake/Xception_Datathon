@@ -1,7 +1,7 @@
-no policy: most chilled orders, then most m3: count 21 (OPTIMAL), volume 140.723 (OPTIMAL) [168s]
-only S1-083 forced: most chilled orders: count 19 (OPTIMAL) [50s]
-policy must-serve set without S1-083: most chilled orders, then most m3: count 21 (OPTIMAL), volume 140.723 (OPTIMAL) [36s]
-policy (all must-serve orders forced): most chilled orders, then most m3: count 19 (OPTIMAL), volume 130.96 (OPTIMAL) [66s]
+no policy: most chilled orders, then most m3: count 21 (OPTIMAL), volume 140.723 (OPTIMAL) [77s]
+only S1-083 forced: most chilled orders: count 19 (OPTIMAL) [13s]
+policy must-serve set without S1-083: most chilled orders, then most m3: count 21 (OPTIMAL), volume 140.723 (OPTIMAL) [18s]
+policy (all must-serve orders forced): most chilled orders, then most m3: count 19 (OPTIMAL), volume 130.96 (OPTIMAL) [24s]
 policy, plus workshop reefers VEH004 and VEH005: most chilled orders, then most m3: count 26 (OPTIMAL), volume 181.629 (OPTIMAL) [1s]
-no policy, ambient orders on the ambient fleet: most orders: count 58 (OPTIMAL) [4s]
+no policy, ambient orders on the ambient fleet: most orders: count 58 (OPTIMAL) [1s]
 written models/task2b_bounds.json

@@ -27,7 +27,7 @@ Three diagrams: (1) the models and the preprocessing pipeline, (2) the proposed 
 | History | Every order once, in the ISO week of its `order_date`: both order files plus the never-run orders of the test period, inferred from gaps in the `delivery_id` sequence. | `src/task2a_demand.py` |
 | Calendar features | One ramp per festival, payday and the two following days, annual cycle, trend, monsoon; all from `calendar.csv`. | `src/task2a_demand.py` |
 | Order schedule | Deterministic: Fresh ambient on every operating day, Fresh chilled and Style on fixed weekdays per outlet, Tech at an outlet × weekday rate. | `src/task2a_demand.py` |
-| Volume per order | One log-linear regression per segment (Fresh ambient, Fresh chilled, Style, Tech). | `src/task2a_demand.py` |
+| Volume per order | One log-linear regression per segment (Fresh ambient, Fresh chilled, Style, Tech); the Fresh chilled one is weighted by recency (half-life one year). | `src/task2a_demand.py` |
 | Forecast | Sum over scheduled orders of expected count × expected volume; chilled volume is the Fresh chilled segment. | `src/task2a_demand.py` |
 | Benchmark model | A simpler schedule-based model scored by `validate.py` on the same backtest origins; it produces no submission. | `src/task2a_benchmark.py` |
 
@@ -37,8 +37,8 @@ Three diagrams: (1) the models and the preprocessing pipeline, (2) the proposed 
 |---|---|---|
 | Feasibility | Per order and vehicle: refrigeration, van-only access, home depot, capacity, trip time. | `src/task2b.py` |
 | Optimiser | Lexicographic CP-SAT model, solved for chilled orders on reefers and for ambient orders on the ambient fleet. Goals in order: serve every order deferred yesterday and every van-only chilled order; most orders; urgency (ambient fleet); most m³; fewest trips; fewest vehicles. The number of orders served is proven optimal; trips and vehicles are the best plan found. | `src/task2b.py` |
-| Trip numbering and timeline | A vehicle's Fresh trip is trip 1. An indicative clock counts the drive back to the depot; a stop that would be late on a first trip or an ambient vehicle is forbidden on that vehicle and the plan is solved again. | `src/task2b.py` |
-| Rule checker | The 7 feasibility rules of the Challenge Booklet, derived from the raw files. The organisers' `check_allocation.py` was not included in the supplied data. | `src/task2b_checker.py` |
+| Trip numbering and timeline | A vehicle's Fresh trip is trip 1. An indicative clock counts the drive back to the depot; a stop that would be late on a first trip or an ambient vehicle is forbidden on that vehicle and the plan is solved again. A final reefer stage enumerates the 20 reefer plans tied on every earlier goal and keeps the one with the fewest late stops (3). | `src/task2b.py` |
+| Rule checker | The 7 feasibility rules of the Challenge Booklet, derived from the raw files. The organisers' `check_allocation.py` was also run on the submitted plan: `FEASIBILITY: PASSED - every rule satisfied.` | `src/task2b_checker.py` |
 
 The saved files are described in `models/README.md`.
 
