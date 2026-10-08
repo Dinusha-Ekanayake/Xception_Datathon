@@ -45,3 +45,5 @@ The text of Xception_FinalNotebook.ipynb was then updated to cite these results;
 
 5. Consolidation on 2026-10-08 (same machine): python -m src.inference --check and python -m src.export_pickle were run (submitted files reproduced, largest difference 0.0000);
 the .pkl copies in models/ are those written by this run. The three notebooks were executed again after additions to their text and tables; no model code changed.
+
+6. After the consolidation: Xception_EDA.ipynb executed again (44 seconds) after corrections to three passages and to the labels of one table; in Xception_FinalNotebook.ipynb the cell of section 1.2 (first rows) was executed again on its own after a change to its number format. All other outputs are those of the full run in item 5.
