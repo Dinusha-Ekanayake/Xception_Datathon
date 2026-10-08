@@ -1,0 +1,193 @@
+experiment,case,window,measure,value
+E1 service objective,L1 model alone (B),F_same_season_2025,mae,3.594986638241333
+E1 service objective,L1 model alone (B),F_same_season_2025,rmse,5.441448875709836
+E1 service objective,L1 model alone (B),F_same_season_2025,bias,-0.6475512773325746
+E1 service objective,Final blend with: L1 model alone (B),F_same_season_2025,mae,3.5682406349348237
+E1 service objective,Final blend with: L1 model alone (B),F_same_season_2025,rmse,5.401220876046157
+E1 service objective,Final blend with: L1 model alone (B),F_same_season_2025,bias,-0.5677717997547155
+E1 service objective,L2 model alone (B),F_same_season_2025,mae,3.5757080170005575
+E1 service objective,L2 model alone (B),F_same_season_2025,rmse,5.368861940499697
+E1 service objective,L2 model alone (B),F_same_season_2025,bias,-0.22066347048670273
+E1 service objective,Final blend with: L2 model alone (B),F_same_season_2025,mae,3.557916121453617
+E1 service objective,Final blend with: L2 model alone (B),F_same_season_2025,rmse,5.343931341493909
+E1 service objective,Final blend with: L2 model alone (B),F_same_season_2025,bias,-0.2689503349626052
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_same_season_2025,mae,3.5702284828064013
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_same_season_2025,rmse,5.356026719163999
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_same_season_2025,bias,-0.43410737390963866
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_same_season_2025,mae,3.554942514479325
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_same_season_2025,rmse,5.348429168876807
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_same_season_2025,bias,-0.4183610673586603
+E1 service objective,Median of the simulated service time (simulator alone),F_same_season_2025,mae,3.607400722021661
+E1 service objective,Median of the simulated service time (simulator alone),F_same_season_2025,rmse,5.449145890377402
+E1 service objective,Median of the simulated service time (simulator alone),F_same_season_2025,bias,-0.6250501403931007
+E2 correction model,"sigmoid(logit(p_sim) + trees), 100 rounds",F_same_season_2025,logloss,0.1511336717297748
+E2 correction model,"sigmoid(logit(p_sim) + trees), 100 rounds",F_same_season_2025,auc,0.9787454250164755
+E2 correction model,"sigmoid(logit(p_sim) + trees), 300 rounds",F_same_season_2025,logloss,0.15096170811010404
+E2 correction model,"sigmoid(logit(p_sim) + trees), 300 rounds",F_same_season_2025,auc,0.9787303011039981
+E2 correction model,Simulator alone,F_same_season_2025,logloss,0.15177807544853328
+E2 correction model,Simulator alone,F_same_season_2025,auc,0.9782983764539499
+E2 correction model,Pipeline B (submitted design),F_same_season_2025,logloss,0.15176760675586937
+E2 correction model,Pipeline B (submitted design),F_same_season_2025,auc,0.9787343500254487
+E2 correction model,Final blend (submitted design),F_same_season_2025,logloss,0.15123775675632103
+E2 correction model,Final blend (submitted design),F_same_season_2025,auc,0.9789282219113814
+E7 clipping,"[0.0001, 0.9999]",F_same_season_2025,logloss,0.15123775675632103
+E7 clipping,"[0.0001, 0.9999]",F_same_season_2025,confident_errors,0.0
+E7 clipping,"[0.0005, 0.9995]",F_same_season_2025,logloss,0.15123775675632103
+E7 clipping,"[0.0005, 0.9995]",F_same_season_2025,confident_errors,0.0
+E7 clipping,"[0.001, 0.999]",F_same_season_2025,logloss,0.15123775675632103
+E7 clipping,"[0.001, 0.999]",F_same_season_2025,confident_errors,0.0
+E7 clipping,"[0.002, 0.998]",F_same_season_2025,logloss,0.15163101714435065
+E7 clipping,"[0.002, 0.998]",F_same_season_2025,confident_errors,0.0
+E7 clipping,"[0.005, 0.995]",F_same_season_2025,logloss,0.15323598117811027
+E7 clipping,"[0.005, 0.995]",F_same_season_2025,confident_errors,1.0
+E7 clipping,"[0.01, 0.99]",F_same_season_2025,logloss,0.15613886582801134
+E7 clipping,"[0.01, 0.99]",F_same_season_2025,confident_errors,1.0
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_same_season_2025,share,0.23565984757320496
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_same_season_2025,legs,1175.0
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_same_season_2025,late_rate,0.3276595744680851
+E8 ambiguous stops,Simulator alone,F_same_season_2025,logloss,0.37852860960838797
+E8 ambiguous stops,Simulator alone,F_same_season_2025,auc,0.8912247246424463
+E8 ambiguous stops,Simulator alone,F_same_season_2025,mean_predicted,0.31231205673758866
+E8 ambiguous stops,Simulator alone,F_same_season_2025,recall_at_half_workload,0.9012987012987013
+E8 ambiguous stops,Pipeline A,F_same_season_2025,logloss,0.3829450186619473
+E8 ambiguous stops,Pipeline A,F_same_season_2025,auc,0.8876672694394213
+E8 ambiguous stops,Pipeline A,F_same_season_2025,mean_predicted,0.3076328338218515
+E8 ambiguous stops,Pipeline A,F_same_season_2025,recall_at_half_workload,0.8935064935064935
+E8 ambiguous stops,Pipeline B,F_same_season_2025,logloss,0.38058424950913017
+E8 ambiguous stops,Pipeline B,F_same_season_2025,auc,0.8908630609896433
+E8 ambiguous stops,Pipeline B,F_same_season_2025,mean_predicted,0.3044759572834877
+E8 ambiguous stops,Pipeline B,F_same_season_2025,recall_at_half_workload,0.9090909090909091
+E8 ambiguous stops,Final blend,F_same_season_2025,logloss,0.37832210610348643
+E8 ambiguous stops,Final blend,F_same_season_2025,auc,0.8918329771494328
+E8 ambiguous stops,Final blend,F_same_season_2025,mean_predicted,0.30573870789883323
+E8 ambiguous stops,Final blend,F_same_season_2025,recall_at_half_workload,0.9064935064935065
+E9 reducible error,Final blend,F_same_season_2025,observed_logloss,0.15123775675632103
+E9 reducible error,Final blend,F_same_season_2025,expected_if_exact,0.14825858955365342
+E1 service objective,L1 model alone (B),F_last6w_2026,mae,3.7709201199619753
+E1 service objective,L1 model alone (B),F_last6w_2026,rmse,6.0715074124554365
+E1 service objective,L1 model alone (B),F_last6w_2026,bias,-0.5150687260771334
+E1 service objective,Final blend with: L1 model alone (B),F_last6w_2026,mae,3.730564678256943
+E1 service objective,Final blend with: L1 model alone (B),F_last6w_2026,rmse,5.937768476063177
+E1 service objective,Final blend with: L1 model alone (B),F_last6w_2026,bias,-0.6019067615220202
+E1 service objective,L2 model alone (B),F_last6w_2026,mae,3.7687232520807776
+E1 service objective,L2 model alone (B),F_last6w_2026,rmse,5.819106408235385
+E1 service objective,L2 model alone (B),F_last6w_2026,bias,-0.04123189810359746
+E1 service objective,Final blend with: L2 model alone (B),F_last6w_2026,mae,3.720558911143108
+E1 service objective,Final blend with: L2 model alone (B),F_last6w_2026,rmse,5.765283882105394
+E1 service objective,Final blend with: L2 model alone (B),F_last6w_2026,bias,-0.270220981940545
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_last6w_2026,mae,3.7468795730753888
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_last6w_2026,rmse,5.875812897724513
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_last6w_2026,bias,-0.2781503120903654
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_last6w_2026,mae,3.7167477829331723
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_last6w_2026,rmse,5.816997403001106
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_last6w_2026,bias,-0.4360638717312827
+E1 service objective,Median of the simulated service time (simulator alone),F_last6w_2026,mae,3.7978392235854237
+E1 service objective,Median of the simulated service time (simulator alone),F_last6w_2026,rmse,6.137136037882992
+E1 service objective,Median of the simulated service time (simulator alone),F_last6w_2026,bias,-0.5879875480681194
+E2 correction model,"sigmoid(logit(p_sim) + trees), 100 rounds",F_last6w_2026,logloss,0.1286754166252188
+E2 correction model,"sigmoid(logit(p_sim) + trees), 100 rounds",F_last6w_2026,auc,0.9761318658840115
+E2 correction model,"sigmoid(logit(p_sim) + trees), 300 rounds",F_last6w_2026,logloss,0.1292254265656965
+E2 correction model,"sigmoid(logit(p_sim) + trees), 300 rounds",F_last6w_2026,auc,0.9761068776372044
+E2 correction model,Simulator alone,F_last6w_2026,logloss,0.1301571969771029
+E2 correction model,Simulator alone,F_last6w_2026,auc,0.9761783556455133
+E2 correction model,Pipeline B (submitted design),F_last6w_2026,logloss,0.12907732045262088
+E2 correction model,Pipeline B (submitted design),F_last6w_2026,auc,0.9769477611983667
+E2 correction model,Final blend (submitted design),F_last6w_2026,logloss,0.12825899758105794
+E2 correction model,Final blend (submitted design),F_last6w_2026,auc,0.9775158079717157
+E7 clipping,"[0.0001, 0.9999]",F_last6w_2026,logloss,0.12825899758105794
+E7 clipping,"[0.0001, 0.9999]",F_last6w_2026,confident_errors,0.0
+E7 clipping,"[0.0005, 0.9995]",F_last6w_2026,logloss,0.12825899758105794
+E7 clipping,"[0.0005, 0.9995]",F_last6w_2026,confident_errors,0.0
+E7 clipping,"[0.001, 0.999]",F_last6w_2026,logloss,0.12825899758105794
+E7 clipping,"[0.001, 0.999]",F_last6w_2026,confident_errors,0.0
+E7 clipping,"[0.002, 0.998]",F_last6w_2026,logloss,0.12872026790320043
+E7 clipping,"[0.002, 0.998]",F_last6w_2026,confident_errors,0.0
+E7 clipping,"[0.005, 0.995]",F_last6w_2026,logloss,0.13048769666681856
+E7 clipping,"[0.005, 0.995]",F_last6w_2026,confident_errors,1.0
+E7 clipping,"[0.01, 0.99]",F_last6w_2026,logloss,0.13351238547574776
+E7 clipping,"[0.01, 0.99]",F_last6w_2026,confident_errors,2.0
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_last6w_2026,share,0.22102179088079107
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_last6w_2026,legs,1207.0
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_last6w_2026,late_rate,0.2866611433305717
+E8 ambiguous stops,Simulator alone,F_last6w_2026,logloss,0.36052556710912737
+E8 ambiguous stops,Simulator alone,F_last6w_2026,auc,0.899481715708982
+E8 ambiguous stops,Simulator alone,F_last6w_2026,mean_predicted,0.28280585473626074
+E8 ambiguous stops,Simulator alone,F_last6w_2026,recall_at_half_workload,0.930635838150289
+E8 ambiguous stops,Pipeline A,F_last6w_2026,logloss,0.35301207542711355
+E8 ambiguous stops,Pipeline A,F_last6w_2026,auc,0.9016770390660143
+E8 ambiguous stops,Pipeline A,F_last6w_2026,mean_predicted,0.2681265875587442
+E8 ambiguous stops,Pipeline A,F_last6w_2026,recall_at_half_workload,0.9190751445086706
+E8 ambiguous stops,Pipeline B,F_last6w_2026,logloss,0.35281580688627023
+E8 ambiguous stops,Pipeline B,F_last6w_2026,auc,0.8999180949695542
+E8 ambiguous stops,Pipeline B,F_last6w_2026,mean_predicted,0.28569868162804396
+E8 ambiguous stops,Pipeline B,F_last6w_2026,recall_at_half_workload,0.9075144508670521
+E8 ambiguous stops,Final blend,F_last6w_2026,logloss,0.34915856453859223
+E8 ambiguous stops,Final blend,F_last6w_2026,auc,0.902583365222587
+E8 ambiguous stops,Final blend,F_last6w_2026,mean_predicted,0.2786698440003241
+E8 ambiguous stops,Final blend,F_last6w_2026,recall_at_half_workload,0.9190751445086706
+E9 reducible error,Final blend,F_last6w_2026,observed_logloss,0.12825899758105794
+E9 reducible error,Final blend,F_last6w_2026,expected_if_exact,0.13448293784623314
+E1 service objective,L1 model alone (B),F_extra_window_2025,mae,3.28772909719422
+E1 service objective,L1 model alone (B),F_extra_window_2025,rmse,4.992429657954239
+E1 service objective,L1 model alone (B),F_extra_window_2025,bias,-0.3274145539310372
+E1 service objective,Final blend with: L1 model alone (B),F_extra_window_2025,mae,3.278291580462193
+E1 service objective,Final blend with: L1 model alone (B),F_extra_window_2025,rmse,4.978555206786461
+E1 service objective,Final blend with: L1 model alone (B),F_extra_window_2025,bias,-0.3285235483806441
+E1 service objective,L2 model alone (B),F_extra_window_2025,mae,3.3087547071906123
+E1 service objective,L2 model alone (B),F_extra_window_2025,rmse,5.017338189131378
+E1 service objective,L2 model alone (B),F_extra_window_2025,bias,0.07141552209306821
+E1 service objective,Final blend with: L2 model alone (B),F_extra_window_2025,mae,3.2877713772169432
+E1 service objective,Final blend with: L2 model alone (B),F_extra_window_2025,rmse,4.9977051828536805
+E1 service objective,Final blend with: L2 model alone (B),F_extra_window_2025,bias,-0.049342495163770345
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_extra_window_2025,mae,3.282222256281819
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_extra_window_2025,rmse,4.973619611166244
+E1 service objective,"Average of L1 and L2 (B, submitted design)",F_extra_window_2025,bias,-0.12799951591898448
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_extra_window_2025,mae,3.2753568439836402
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_extra_window_2025,rmse,4.972785205730174
+E1 service objective,"Final blend with: Average of L1 and L2 (B, submitted design)",F_extra_window_2025,bias,-0.1889330217722072
+E1 service objective,Median of the simulated service time (simulator alone),F_extra_window_2025,mae,3.2905701754385963
+E1 service objective,Median of the simulated service time (simulator alone),F_extra_window_2025,rmse,4.993591387386299
+E1 service objective,Median of the simulated service time (simulator alone),F_extra_window_2025,bias,-0.36273923444976075
+E2 correction model,"sigmoid(logit(p_sim) + trees), 100 rounds",F_extra_window_2025,logloss,0.11731259719977079
+E2 correction model,"sigmoid(logit(p_sim) + trees), 100 rounds",F_extra_window_2025,auc,0.978261403929232
+E2 correction model,"sigmoid(logit(p_sim) + trees), 300 rounds",F_extra_window_2025,logloss,0.11889665006918038
+E2 correction model,"sigmoid(logit(p_sim) + trees), 300 rounds",F_extra_window_2025,auc,0.977550866778509
+E2 correction model,Simulator alone,F_extra_window_2025,logloss,0.11620955349052457
+E2 correction model,Simulator alone,F_extra_window_2025,auc,0.9787293982633705
+E2 correction model,Pipeline B (submitted design),F_extra_window_2025,logloss,0.11764419848876373
+E2 correction model,Pipeline B (submitted design),F_extra_window_2025,auc,0.9782959706014295
+E2 correction model,Final blend (submitted design),F_extra_window_2025,logloss,0.11683354313970218
+E2 correction model,Final blend (submitted design),F_extra_window_2025,auc,0.9787265177073539
+E7 clipping,"[0.0001, 0.9999]",F_extra_window_2025,logloss,0.11683354313970218
+E7 clipping,"[0.0001, 0.9999]",F_extra_window_2025,confident_errors,0.0
+E7 clipping,"[0.0005, 0.9995]",F_extra_window_2025,logloss,0.11683354313970218
+E7 clipping,"[0.0005, 0.9995]",F_extra_window_2025,confident_errors,0.0
+E7 clipping,"[0.001, 0.999]",F_extra_window_2025,logloss,0.11683354313970218
+E7 clipping,"[0.001, 0.999]",F_extra_window_2025,confident_errors,0.0
+E7 clipping,"[0.002, 0.998]",F_extra_window_2025,logloss,0.11730821788396154
+E7 clipping,"[0.002, 0.998]",F_extra_window_2025,confident_errors,0.0
+E7 clipping,"[0.005, 0.995]",F_extra_window_2025,logloss,0.11914208739237701
+E7 clipping,"[0.005, 0.995]",F_extra_window_2025,confident_errors,0.0
+E7 clipping,"[0.01, 0.99]",F_extra_window_2025,logloss,0.12246571991197591
+E7 clipping,"[0.01, 0.99]",F_extra_window_2025,confident_errors,0.0
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_extra_window_2025,share,0.21690590111642744
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_extra_window_2025,legs,1088.0
+E8 ambiguous stops,share of legs with an expected margin between 0 and 60 minutes,F_extra_window_2025,late_rate,0.2545955882352941
+E8 ambiguous stops,Simulator alone,F_extra_window_2025,logloss,0.34343058752911876
+E8 ambiguous stops,Simulator alone,F_extra_window_2025,auc,0.8965955476814736
+E8 ambiguous stops,Simulator alone,F_extra_window_2025,mean_predicted,0.2551960784313726
+E8 ambiguous stops,Simulator alone,F_extra_window_2025,recall_at_half_workload,0.9350180505415162
+E8 ambiguous stops,Pipeline A,F_extra_window_2025,logloss,0.34075786272927716
+E8 ambiguous stops,Pipeline A,F_extra_window_2025,auc,0.896918276228928
+E8 ambiguous stops,Pipeline A,F_extra_window_2025,mean_predicted,0.23741502891826705
+E8 ambiguous stops,Pipeline A,F_extra_window_2025,recall_at_half_workload,0.9530685920577617
+E8 ambiguous stops,Pipeline B,F_extra_window_2025,logloss,0.34431345816866993
+E8 ambiguous stops,Pipeline B,F_extra_window_2025,auc,0.8957341963168883
+E8 ambiguous stops,Pipeline B,F_extra_window_2025,mean_predicted,0.24954757189063473
+E8 ambiguous stops,Pipeline B,F_extra_window_2025,recall_at_half_workload,0.9350180505415162
+E8 ambiguous stops,Final blend,F_extra_window_2025,logloss,0.3395777825616239
+E8 ambiguous stops,Final blend,F_extra_window_2025,auc,0.8978886875854118
+E8 ambiguous stops,Final blend,F_extra_window_2025,mean_predicted,0.2446945547016877
+E8 ambiguous stops,Final blend,F_extra_window_2025,recall_at_half_workload,0.9422382671480144
+E9 reducible error,Final blend,F_extra_window_2025,observed_logloss,0.11683354313970218
+E9 reducible error,Final blend,F_extra_window_2025,expected_if_exact,0.12723137718266278
