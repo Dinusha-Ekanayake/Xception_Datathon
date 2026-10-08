@@ -1,6 +1,6 @@
 # Datathon demo video: narration script
 
-Total about 4.8 minutes (708 words). Read it in your own voice over the slides in `slides/`.
+Total about 4.9 minutes (730 words). Read it in your own voice over the slides in `slides/`.
 
 ## 1. Planning intelligence for Waypoint Group  (   0s –   22s)
 
@@ -38,10 +38,10 @@ On the festival peak day, the limit is refrigeration. Twenty six chilled orders 
 
 Our first rule is that no outlet is skipped two days running. Solving in strict priority order, we serve seventy seven of eighty five orders, with every booklet rule met. Seventy nine is the most any plan can serve. We chose seventy seven so a Puttalam outlet unserved for five days gets its delivery, at a cost of two orders and under ten cubic metres. Our recommendation: release two reefers from the workshop, and every chilled order fits.
 
-## 10. What was hard, and how we handled it  ( 244s –  277s)
+## 10. What was hard, and how we handled it  ( 244s –  283s)
 
-Our main challenges. First, comparing candidate models fairly: two approaches reported very different errors because they used different formulas, so we re-scored both on identical data. Second, road disruption is only known on the day, so we measured what it costs to go without it. Third, the booklet's time budgets ignore the drive back, so we report the four stops that would still arrive late. Finally, we checked every reported number against the raw data.
+Our main challenges. First, comparing candidate models fairly: two approaches reported very different errors because they used different formulas, so we re-scored both on identical data. Second, road disruption is only known on the day, so we measured what it costs to go without it. Third, the plan meets the booklet's time budgets, and we added a stricter check that counts the drive back to the depot: among equally good plans we picked the one with the fewest late arrivals, and we report the three that remain. Finally, we checked every reported number against the raw data.
 
-## 11. Predictions a dispatcher can act on  ( 277s –  290s)
+## 11. Predictions a dispatcher can act on  ( 283s –  296s)
 
 In short: a dispatcher can see which stops will be late before the trucks leave, plan capacity ten weeks ahead, and defer orders on a peak day with a clear reason. Thank you.
