@@ -313,7 +313,8 @@ def order_trips(sol, inp):
 
 def indicative_timeline(sub, inp):
     """Stop-by-stop indicative clock for an allocation (see _vehicle_timeline), one row per served order. The drive
-    back to the depot before a second trip is counted here although the booklet's time budgets exclude it."""
+    back to the depot before a second trip is counted here, although the Challenge Booklet states that its time
+    budgets already allow for the return journey."""
     S = inp['S'].set_index(inp['S'].order_ref.rename('ref'))
     vt = inp['V'].set_index('vehicle_id')
     a = sub[sub.decision == 'served']

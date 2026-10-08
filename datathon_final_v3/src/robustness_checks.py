@@ -21,8 +21,10 @@ result is reported as obtained.
 import tempfile
 from pathlib import Path
 
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 from sklearn.metrics import log_loss, mean_absolute_error, roc_auc_score
 
 from . import config as CFG, data, features_b, task1_b, task2a_demand as T2A
@@ -145,7 +147,6 @@ def task1_rows(log=print):
 def paired_variant_rows(log=print):
     """7. The two changes of final_checks that lowered both measures in both folds, as paired differences per leg
     against the reference pipeline, with a 95% interval from standard errors clustered by day."""
-    import statsmodels.api as sm
     g = data.load_general(); t = data.load_task1(); fests = features_b.festivals(g['calendar'])
     XB = features_b.build([('train', t['dtr'], t['ltr']), ('test', t['dte'], t['lte'])], g)
     cats = task1_b.categories(XB); outlets = sorted(XB.outlet_id.unique())
@@ -153,7 +154,6 @@ def paired_variant_rows(log=print):
     nll = lambda y, q: -(y * np.log(_clip(q)) + (1 - y) * np.log(1 - _clip(q)))
 
     def faster_rate(Z, y, obj, rounds, threads=2):
-        import lightgbm as lgb
         p = dict(objective=obj, learning_rate=0.05, num_leaves=31, min_data_in_leaf=50, feature_fraction=0.8, bagging_fraction=0.8,
                  bagging_freq=1, lambda_l2=1.0, verbose=-1, num_threads=threads, seed=1, cat_smooth=20)
         return lgb.train(p, lgb.Dataset(Z, y), int(round(rounds * 0.6)))
