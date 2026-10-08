@@ -19,7 +19,7 @@ File: `datathon_final_v3/docs/ai_tool_disclosure.md`, section 1.
 
 ## 3. Organisers' checker: done
 
-`check_allocation.py` (organisers' dataset folder; a copy is at the repository root) was run on `datathon_final_v3/submissions/submission_task2b.csv` on the Linux build machine and again on the Windows development machine on 2026-10-08: `FEASIBILITY: PASSED - every rule satisfied.` To repeat: `python check_allocation.py datathon_final_v3/submissions/submission_task2b.csv` from the repository root. Record in section 1 of the disclosure which team member ran it.
+`check_allocation.py` (organisers' dataset folder; a copy is at the repository root) was run on `datathon_final_v3/submissions/submission_task2b.csv` on the Windows build machine on 2026-10-08 (final plan), and on the earlier Linux build of the same plan: `FEASIBILITY: PASSED - every rule satisfied.` To repeat: `python check_allocation.py datathon_final_v3/submissions/submission_task2b.csv` from the repository root. Record in section 1 of the disclosure which team member ran it.
 
 ## 4. Record the demo video
 
@@ -34,13 +34,13 @@ python make_zip.py Xception
 
 This writes `Xception_Datathon.zip` in the parent folder (it overwrites the older zip of that name). **The file uploaded must be named `Xception_Datathon.zip`.** If the documents changed, regenerate their PDF copies first or delete the stale PDFs.
 
-After rebuilding, confirm the three submission files are unchanged (the files use LF line endings on every machine; `.gitattributes` stops Git from converting them):
+After rebuilding, confirm the three submission files are unchanged (the files are stored byte for byte as the Windows build wrote them; `.gitattributes` stops Git from converting their line endings, so the values are the same on every system):
 
 | File | sha256 |
 |---|---|
-| `submission_task1.csv` | `8b5278ecbbd7f23b89f23f0512f93980ac81f053e80051a3e8a2761ccee20d1d` |
-| `submission_task2a.csv` | `907972681a17df45886d37f5963f2ab8fb453a4288fcc2ed5989e5e2f97c9f60` |
-| `submission_task2b.csv` | `d94fb4215753fc3788ef080c412db07a6b5259a1206e02718517a4a59788e0c3` |
+| `submission_task1.csv` | `111adee1de4b00619997766d793389a872f5e2c37e63349376bc6726070a28cc` |
+| `submission_task2a.csv` | `76c3f46edf1c8d44b86346d181b4280384bb3aa07730f9f713f307fb7dafe7e0` |
+| `submission_task2b.csv` | `d11a73da5e4e42dc7180a3150489071c3630e80a752dcfb00ed8ab4d7f0982de` |
 
 ## 6. Upload
 

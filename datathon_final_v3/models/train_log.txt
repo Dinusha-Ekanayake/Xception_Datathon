@@ -1,17 +1,17 @@
-05:37:55 Task 2A: demand model (order schedule × expected volume per order)
-05:37:55   history: 97,345 orders 2024-01-01 to 2026-03-28, of which 24 never-run test-period orders inferred from delivery_id gaps
-05:37:58 Task 2A written: 60 rows, total 18680.4 m³, chilled 6010.8 m³
-05:37:58 Task 2B: lexicographic CP-SAT (deterministic)
-05:38:21   2B chilled stages {'count': (19, 'OPTIMAL'), 'volume': (130960, 'OPTIMAL'), 'trips': (8, 'OPTIMAL'), 'vehicles': (4, 'OPTIMAL')} (forbidden order-vehicle pairs: 0)
-05:41:24   2B ambient stages {'count': (58, 'OPTIMAL'), 'priority': (1052, 'OPTIMAL'), 'volume': (187575, 'OPTIMAL'), 'trips': (19, 'FEASIBLE'), 'vehicles': (13, 'FEASIBLE')} (forbidden order-vehicle pairs: 0)
-05:41:47   2B reefer timeline stage: 20 plans with the same count/volume/trips/vehicles (OPTIMAL); chosen plan has 3 late stops, 127 late minutes
-05:41:47   timeline: 3 of 77 served stops after window close (repairable ones left: 0; reefer second-trip stops: 3)
-05:41:48 Task 2B written: 77 served, 27 trips, 17 vehicles, checker OK; 3 stops after window close on the indicative timeline (all on reefer second trips: True)
-05:41:48 Task 1: simulator-LightGBM pipeline (B)
-05:42:19 Task 1: boosted-ensemble pipeline (A)
-05:42:59   boosted-ensemble pipeline (A): stage-1 model fitted
-05:44:47   boosted-ensemble pipeline (A): service-time models fitted
-05:46:35   boosted-ensemble pipeline (A): lateness models fitted
-05:46:37 Task 1 fallback: simulator-LightGBM pipeline without road_conditions
-05:46:58 Task 1 models and submission written
-05:46:58 done in 9.1 min
+11:47:00 Task 2A: demand model (order schedule × expected volume per order)
+11:47:01   history: 97,345 orders 2024-01-01 to 2026-03-28, of which 24 never-run test-period orders inferred from delivery_id gaps
+11:47:05 Task 2A written: 60 rows, total 18680.4 m³, chilled 6010.8 m³
+11:47:05 Task 2B: lexicographic CP-SAT (deterministic)
+11:48:22   2B chilled stages {'count': (19, 'OPTIMAL'), 'volume': (130960, 'OPTIMAL'), 'trips': (8, 'OPTIMAL'), 'vehicles': (4, 'OPTIMAL')} (forbidden order-vehicle pairs: 0)
+11:57:12   2B ambient stages {'count': (58, 'OPTIMAL'), 'priority': (1052, 'OPTIMAL'), 'volume': (187575, 'OPTIMAL'), 'trips': (19, 'FEASIBLE'), 'vehicles': (13, 'FEASIBLE')} (forbidden order-vehicle pairs: 0)
+11:58:50   2B reefer timeline stage: 20 plans with the same count/volume/trips/vehicles (OPTIMAL); chosen plan has 3 late stops, 127 late minutes
+11:58:50   timeline: 3 of 77 served stops after window close (repairable ones left: 0; reefer second-trip stops: 3)
+11:58:51 Task 2B written: 77 served, 27 trips, 17 vehicles, checker OK; 3 stops after window close on the indicative timeline (all on reefer second trips: True)
+11:58:53 Task 1: simulator-LightGBM pipeline (B)
+12:00:24 Task 1: boosted-ensemble pipeline (A)
+12:02:23   boosted-ensemble pipeline (A): stage-1 model fitted
+12:12:24   boosted-ensemble pipeline (A): service-time models fitted
+12:23:51   boosted-ensemble pipeline (A): lateness models fitted
+12:24:03 Task 1 fallback: simulator-LightGBM pipeline without road_conditions
+12:25:29 Task 1 models and submission written
+12:25:29 done in 38.5 min

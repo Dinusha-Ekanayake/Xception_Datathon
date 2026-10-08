@@ -20,7 +20,7 @@ Validation figures from the final package (`datathon_final_v3/models/validation_
 |---|---|---|---|
 | 1, lateness | Log-loss, same-season fold / last six weeks | 0.151 / 0.128 | Base rate 0.523 / 0.408 |
 | 1, lateness | AUC | 0.979 / 0.978 | LightGBM without the simulator: log-loss 0.161 / 0.137 |
-| 1, service time | MAE, minutes | 3.56 / 3.72 | Planning allowance 6.47 / 7.09 |
+| 1, service time | MAE, minutes | 3.55 / 3.72 | Planning allowance 6.47 / 7.09 |
 | 2A, total volume | Pooled WAPE, 25 forecast origins | 3.05% | Other methods 6.99% to 8.56% |
 | 2A, chilled volume | Pooled WAPE | 2.12% | Benchmark model 4.23% |
 | 2B | Orders served | 77 of 85 | 79 is the maximum under the rules alone; all 7 rules pass in the organisers' `check_allocation.py` |
@@ -53,7 +53,7 @@ Both original solutions were evaluated on identical validation data, and each ta
 
 `datathon_final_v2` then added: data-quality checks, exploratory analysis, a leakage audit, a full set of validation metrics, error analysis, comparison models, an outlier analysis, a restructured policy with a trip sheet, and three architecture diagrams. The three submission files are identical in `datathon_final` and `datathon_final_v2`.
 
-`datathon_final_v3` is a complete rebuild on one machine with two validated changes: a final Task 2B stage that selects, among the 20 reefer plans tied on every allocation goal, the one with the fewest late arrivals on the indicative timeline (3 instead of 4; served and deferred orders unchanged), and recency weighting of the Fresh chilled volume regression in Task 2A (chilled WAPE 2.17% to 2.12%). Its submission files therefore differ from those of the earlier versions; the Task 1 predictions differ only by retraining variation (mean 0.04 minutes).
+`datathon_final_v3` is a complete rebuild on one Windows machine with two validated changes: a final Task 2B stage that selects, among the 20 reefer plans tied on every allocation goal, the one with the fewest late arrivals on the indicative timeline (3 instead of 4; served and deferred orders unchanged), and recency weighting of the Fresh chilled volume regression in Task 2A (chilled WAPE 2.17% to 2.12%). Its Task 1 predictions are byte-identical to those of `datathon_final_v2`; the Task 2A and Task 2B files differ because of the two changes. Eight further changes were re-run and not adopted (`python -m src.final_checks`). Differences between operating systems are described in `datathon_final_v3/README.md`.
 
 ## Running the package
 
@@ -68,7 +68,7 @@ python validate.py --task 2a      # Task 2A rolling-origin backtest
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 Xception_FinalNotebook.ipynb
 ```
 
-The code looks for the data in `data/` inside or next to the package, or in the folder named by the `DATA_DIR` environment variable. Run times depend on the machine: `train.py` takes about 9 minutes on an 8-thread Linux laptop and 20 to 45 minutes on the Windows development laptop. Further details are in `datathon_final_v3/README.md`.
+The code looks for the data in `data/` inside or next to the package, or in the folder named by the `DATA_DIR` environment variable. Run times depend on the machine: `train.py` took 39 minutes and the final notebook 112 minutes on the Windows build laptop, against 9 minutes each on an 8-thread Linux laptop. Further details are in `datathon_final_v3/README.md`.
 
 ## Submission
 

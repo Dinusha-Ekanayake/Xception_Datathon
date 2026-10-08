@@ -22,6 +22,7 @@ All models are fitted from the supplied data by `train.py`; no pre-trained model
 | `validation_task2a.csv`, `validation_task2a_by_origin.csv`, `validation_task2a_summary.csv` | Task 2A rolling-origin backtest: forecasts per row, WAPE per origin, and the summary (`python validate.py --task 2a`) |
 | `validation_task2a_extra_baselines.csv` | Comparison: the 1,500 backtest rows with three further forecasting methods (written by the experiments notebook, section 5.2; read by the final notebook, section 9.1) |
 | `validation_task1_outlier_capping.csv` | Comparison: LightGBM service-time model trained on labels as recorded and on labels capped at the 99th percentile per brand, scored on the same validation folds (written by the experiments notebook, section 5.3; read by the final notebook, section 3.5) |
+| `validation_final_checks.csv` | Re-run of the eight changes examined and not adopted, with the reference rows (written by `python -m src.final_checks`; read by the experiments notebook, section 6) |
 | `task2b_trips.csv`, `task2b_timeline.csv`, `task2b_solution_info.json` | Task 2B plan: one row per trip, the indicative stop-by-stop timeline, and the solver status of each stage (`train.py`) |
 | `task2b_bounds.json`, `task2b_analysis_log.txt` | Task 2B bounds cited in the policy (`python -m src.task2b_analysis`) |
 | `train_log.txt`, `validate_task1_log.txt`, `validate_task2a_log.txt` | Logs of the training and validation runs behind the saved files |

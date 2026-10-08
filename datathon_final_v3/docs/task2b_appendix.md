@@ -76,8 +76,8 @@ For each reefer the two trips are numbered in the order that gives the fewest la
 
 - **Urgency score (rule 4, ambient fleet only).** Defined in `urgency()` (`src/task2b.py`): 40 for `deferred_yesterday`, 10 per day unserved beyond the first, 8 for a Fresh order (15 for a chilled Fresh order, which does not occur on the ambient fleet). Orders deferred yesterday are already forced by rule 1, so the score ranks the remaining orders by days unserved and brand. Every ambient order that fits a vehicle is served today, so the score changed no decision.
 - **Stop cap.** The cap of 5 Fresh stops per trip costs no order: the chilled bound is 21 with and without it (table A).
-- **Mall windows.** Both mall orders have the window 10:00 to 12:00 and are inside it on the indicative timeline: S1-023 arrives 09:24 and waits until 10:00; S1-060 arrives 11:17.
-- **Weight against volume.** Both limits are enforced on every trip. Weight is the fuller limit on 15 of 27 trips (VEH032 trip 2: 99% by weight, 53% by volume).
+- **Mall windows.** Both mall orders have the window 10:00 to 12:00 and are inside it on the indicative timeline: S1-023 arrives 09:24 and waits until 10:00; S1-060 arrives 10:43.
+- **Weight against volume.** Both limits are enforced on every trip. Weight is the fuller limit on 13 of 27 trips (VEH036 trip 2: 99% by weight, 82% by volume).
 - **Fuel quota.** The weekly fuel quota is not a Task 2B feasibility rule and is not modelled.
 
 ## F. Recommendation to operations
