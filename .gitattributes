@@ -1,0 +1,2 @@
+# Submission files are kept byte-for-byte as the build wrote them (LF), on every operating system.
+datathon_final_v3/submissions/*.csv -text
