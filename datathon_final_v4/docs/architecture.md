@@ -60,15 +60,15 @@ Task 2A: pooled WAPE over 25 forecast origins in 2025, 10 weeks each (`models/va
 
 | Task 2A model | Total volume | Fresh chilled volume |
 |---|---|---|
-| Previous year week scaled by operating days | 8.56% | - |
+| Same week of the previous year, scaled by operating days | 8.56% | - |
 | Mean of the last 8 weeks | 7.62% | - |
 | Damped exponential smoothing | 7.10% | - |
 | LightGBM on calendar features | 6.99% | - |
 | Benchmark schedule model | 3.76% | 4.23% |
 | **Final model (submitted)** | **3.05%** | **2.12%** |
 
-- **Task 1.** The final blend has the best log loss, Brier score, AUC, MAE and RMSE in both folds, so it is submitted while the scoring metric is undisclosed. Most of the gain over LightGBM alone comes from the route simulator, which carries delays from stop to stop, something a model that sees one row at a time cannot do. Pipeline B alone is within 0.001 in log loss and 0.015 to 0.030 minutes in MAE, trains in 1.7 minutes against 14.8 for pipeline A on the build machine, and is the choice for deployment.
-- **Task 2A.** The final model is better than the benchmark at all 25 origins for total and for chilled volume. Methods fitted on weekly totals are more than twice as far off, because they cannot see the fixed ordering weekdays of each outlet.
+- **Task 1.** The final blend has the best log loss, Brier score, AUC, MAE and RMSE in both folds, so it is submitted while the scoring metric is undisclosed. Most of the gain over LightGBM alone comes from the route simulator, which carries delays from stop to stop, something a model that sees one row at a time cannot do. Pipeline B alone is within 0.001 in log loss and 0.015 to 0.030 minutes in MAE, trained in 0.8 minutes against 13.2 for pipeline A on the build machine, and is the choice for deployment.
+- **Task 2A.** The final model is better than the benchmark at all 25 origins for total and for chilled volume. The methods fitted on weekly totals are more than twice as far off; they were not given the fixed ordering weekdays of each outlet, which the final model uses.
 - **Task 2B.** An exact optimisation problem with stated rules, so it is solved rather than learned: the solver proves that no plan serves more than 79 orders and the plan serves 77 under the stated priorities.
 - **Model families.** The Task 1 data are tabular (about 92,000 delivered legs with outlet, vehicle and district fields), for which gradient boosted trees are a standard and strong choice; the simulator and the demand regressions keep the mechanism readable. Neural networks were not used.
 
