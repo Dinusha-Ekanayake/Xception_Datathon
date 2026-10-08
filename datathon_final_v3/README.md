@@ -40,6 +40,8 @@ All figures are in `models/validation_*.csv`. Task 1 uses two time folds, each t
 
 Route resampling 95% intervals: log loss 0.138 to 0.165 and 0.117 to 0.139; MAE 3.44 to 3.69 and 3.58 to 3.87 (final notebook, section 8.8). A LightGBM model without the route simulator scores log loss 0.161 and 0.137 and MAE 3.60 and 3.79 on the same folds (section 8.5).
 
+The two folds also guided model choices, so the figures above are development validation scores. A third window that guided no decision (2025-08-18 to 2025-09-27, 5,016 orders, late rate 11.7%) was scored afterwards with the design unchanged: log loss 0.117 (base rate 0.386), AUC 0.979, service MAE 3.28 minutes (planning allowance 6.02). By brand over the two folds the service MAE is 3.3 minutes for Fresh, 9.9 for Style and 12.5 for Tech (`notebooks/Xception_Experiments.ipynb`, section 9).
+
 | Task 2A, 25 forecast origins in 2025, 10 weeks each | Final model | Benchmark model | Other methods |
 |---|---|---|---|
 | Total volume WAPE, pooled | **3.05%** | 3.76% | LightGBM on calendar features 6.99%; damped exponential smoothing 7.10%; mean of the last 8 weeks 7.62%; previous year week scaled by operating days 8.56% |
@@ -50,9 +52,11 @@ Route resampling 95% intervals: log loss 0.138 to 0.165 and 0.117 to 0.139; MAE 
 **Limitations.**
 - *Tech demand.* WAPE is 28.0% for Tech, which carries about 3% of the volume; no method tested forecasts it accurately.
 - *Road conditions.* Without the disruption index the lateness log loss of the simulator-LightGBM pipeline (B) rises from 0.152 to 0.238 (same season) and from 0.129 to 0.166 (last six weeks).
-- *Blend against the simpler pipeline.* The route simulator alone reaches AUC 0.978 in both folds. The final blend is not distinguishable from the simulator-LightGBM pipeline (B) alone on lateness (log loss 0.151 against 0.152; the interval of the difference includes zero) and is 0.015 to 0.030 minutes better on service time (final notebook, section 8.5). The blend weights were set on the same two folds.
+- *Blend against the simpler pipeline.* The route simulator alone reaches AUC 0.978 in both folds. The final blend shows no detectable difference from the simulator-LightGBM pipeline (B) alone on lateness (log loss 0.151 against 0.152; the interval of the difference includes zero) and is 0.015 to 0.030 minutes better on service time (final notebook, section 8.5). The blend weights were set on the same two folds.
 - *Model choice.* For deployment, the simulator-LightGBM pipeline (B) alone is the simpler choice: it trained in 1.7 minutes against 14.8 minutes for the boosted-ensemble pipeline (A) on the build machine (final notebook, section 8.5). The final blend is submitted because it is not worse than pipeline B on any metric in `models/validation_task1.csv` and is slightly better on service time, and the scoring metric is not disclosed.
 - *Hyperparameters.* No automated hyperparameter search is part of this package; values were set during development on the same two folds.
+- *Uncertainty outputs.* The simulated 90th-percentile arrival time covers 90% of actual arrivals on the validation legs. The 80% demand band covers 76% of later backtest weeks (Style 70%), so it is slightly too narrow.
+- *Simulation noise.* Between 300 and 1,000 simulator paths and three seeds the fold log loss varies by up to 0.001, as much as the gap between the blend and pipeline B.
 
 ## How to run
 
@@ -77,16 +81,17 @@ python validate.py --task 2a             # Task 2A rolling origin backtest
 python -m src.task2b_checker submissions/submission_task2b.csv
 python -m src.task2b_analysis            # Task 2B bounds -> models/task2b_bounds.json
 python -m src.final_checks               # changes examined and not adopted -> models/validation_final_checks.csv
+python -m src.robustness_checks          # robustness of the validation claims -> models/validation_robustness.csv
 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 Xception_FinalNotebook.ipynb
 ```
 
-Measured on the build machine (Windows 11 laptop, 4 threads, with other programs running): `train.py` 39 minutes, `validate.py --task 1` 96, `validate.py --task 2a` 2.5, `src.task2b_analysis` 6.5, `src.final_checks` 22. The final notebook retrains the Task 1 and Task 2A models and solves Task 2B again; it ran in 112 minutes in the build sequence and in 35 minutes when run alone. The experiments notebook runs in about 5 minutes and the EDA notebook in under one. On an 8-thread Linux laptop, `train.py`, the two validation runs and `src.task2b_analysis` took 9, 8, 1.5 and 1 minutes and the final notebook 9 minutes; run time depends strongly on the hardware.
+Measured on the build machine (Windows 11 laptop, 4 threads, with other programs running): `train.py` 39 minutes, `validate.py --task 1` 96, `validate.py --task 2a` 2.5, `src.task2b_analysis` 6.5, `src.final_checks` 22, `src.robustness_checks` 35. The final notebook retrains the Task 1 and Task 2A models and solves Task 2B again; it ran in 112 minutes in the build sequence and in 35 minutes when run alone. The experiments notebook runs in about 5 minutes and the EDA notebook in under one. On an 8-thread Linux laptop, `train.py`, the two validation runs and `src.task2b_analysis` took 9, 8, 1.5 and 1 minutes and the final notebook 9 minutes; run time depends strongly on the hardware.
 
 ## Notes
 
 - **Team name.** "Xception" is the team name; no pre-trained model is used.
 - **Model file format.** The `.joblib` files are Python pickle files; load them with `joblib.load` from this folder so that the `src` package is importable (`src/inference.py`). Load pickle files only from a trusted source.
-- **Reproducibility.** Every saved model, submission, validation file, log and notebook output comes from one build on one Windows machine, run in this order: `train.py`, `validate.py --task 1`, `validate.py --task 2a`, `src.task2b_analysis`, `src.final_checks`, then the experiments, EDA and final notebooks (`models/retrain_comparison_log.txt`). The saved models reproduce the submitted Task 1 and Task 2A files exactly. The final notebook retrains all models and solves Task 2B again; all five files in `submissions/` were byte-identical before and after it, and the Task 1 file is byte-identical to the one produced by an earlier build on the same machine.
+- **Reproducibility.** Every saved model, submission, validation file, log and notebook output comes from one build on one Windows machine, run in this order: `train.py`, `validate.py --task 1`, `validate.py --task 2a`, `src.task2b_analysis`, `src.final_checks`, then the experiments, EDA and final notebooks; `src.robustness_checks` and a second execution of the notebooks followed on the same machine (`models/retrain_comparison_log.txt`). The saved models reproduce the submitted Task 1 and Task 2A files exactly. The final notebook retrains all models and solves Task 2B again; all five files in `submissions/` were byte-identical before and after it, and the Task 1 file is byte-identical to the one produced by an earlier build on the same machine.
 - **Differences between operating systems.** The package runs on Windows, Linux and macOS, and the saved models give the same predictions on each. Retraining on another machine is close but not bit-for-bit:
   - *Task 1.* The boosted tree libraries are multi-threaded, so a retrained model differs slightly. Between this Windows build and a build of the same code on Linux, the predictions for the 5,014 test orders differ by at most 0.81 minutes in service time (mean 0.036) and 0.012 in late probability (mean 0.0006); the validation log loss is equal to four decimals and the service MAE differs by 0.001 minutes.
   - *Task 2A.* The forecasts are numerically identical on both systems.

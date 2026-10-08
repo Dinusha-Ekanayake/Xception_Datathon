@@ -4,7 +4,7 @@
 
 **Role in the model.** Actual travel time is planned travel × 100/speed × 100/disruption; the fitted log-coefficient on disruption is −1.003 (final notebook, section 5). After the plan itself, the index is the strongest single driver of lateness in the models: removing it raises the lateness log loss as shown below.
 
-**Availability at prediction time.** The index cannot be forecast from its own history: its lag-1 autocorrelation within a district is 0.12, and 43.2% of district-days are exactly 100 (`notebooks/Xception_Experiments.ipynb`, section 1.4). It records the day's realised disruption, such as an incident, flooding or roadworks. A planner would know it only on the morning of dispatch, or from a roadworks feed.
+**Availability at prediction time.** The index shows weak day-to-day dependence: its lag-1 autocorrelation within a district is 0.12, and 43.2% of district-days are exactly 100. No forecasting model for the index was tested (`notebooks/Xception_Experiments.ipynb`, section 1.4). It records the day's realised disruption, such as an incident, flooding or roadworks. A planner would know it only on the morning of dispatch, or from a roadworks feed.
 
 **Decision.** The index is used for the submission, because it is supplied, date-specific data covering the test dates. A fallback model without it is also provided (`models/task1_B_no_road_conditions.joblib`, predictions in `submissions/fallback_task1_no_road_conditions.csv`) for deployment where disruption is unknown in advance.
 

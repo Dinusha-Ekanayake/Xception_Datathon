@@ -1,0 +1,174 @@
+check,case,fold,measure,value
+reference,"Simulator-LightGBM pipeline (B), as validated (300 paths, seed 7)",F_same_season_2025,late_logloss,0.1517676067558693
+reference,"Simulator-LightGBM pipeline (B), as validated (300 paths, seed 7)",F_same_season_2025,late_auc,0.9787343500254488
+reference,"Simulator-LightGBM pipeline (B), as validated (300 paths, seed 7)",F_same_season_2025,service_mae,3.5702284828064013
+simulation settings,"300 paths, seed 7",F_same_season_2025,late_logloss,0.1517676067558693
+simulation settings,"300 paths, seed 7",F_same_season_2025,late_auc,0.9787343500254488
+simulation settings,"300 paths, seed 7",F_same_season_2025,service_mae,3.5702284828064013
+simulation settings,"300 paths, seed 7",F_same_season_2025,mean_abs_prob_diff,0.0038995342448198
+simulation settings,"300 paths, seed 7",F_same_season_2025,max_abs_prob_diff,0.097499820177131
+simulation settings,"300 paths, seed 7",F_same_season_2025,max_abs_service_diff,17.151214530632203
+simulation settings,"300 paths, seed 11",F_same_season_2025,late_logloss,0.1513033820799358
+simulation settings,"300 paths, seed 11",F_same_season_2025,late_auc,0.978871775182922
+simulation settings,"300 paths, seed 11",F_same_season_2025,service_mae,3.5688454104037977
+simulation settings,"300 paths, seed 11",F_same_season_2025,mean_abs_prob_diff,0.003822582721258
+simulation settings,"300 paths, seed 11",F_same_season_2025,max_abs_prob_diff,0.0818561071188572
+simulation settings,"300 paths, seed 11",F_same_season_2025,max_abs_service_diff,7.791665309508218
+simulation settings,"300 paths, seed 23",F_same_season_2025,late_logloss,0.1509589734808619
+simulation settings,"300 paths, seed 23",F_same_season_2025,late_auc,0.97897871434359
+simulation settings,"300 paths, seed 23",F_same_season_2025,service_mae,3.569693818080033
+simulation settings,"300 paths, seed 23",F_same_season_2025,mean_abs_prob_diff,0.0038401762220001
+simulation settings,"300 paths, seed 23",F_same_season_2025,max_abs_prob_diff,0.0816328578361844
+simulation settings,"300 paths, seed 23",F_same_season_2025,max_abs_service_diff,7.443450785523197
+simulation settings,"1,000 paths, seed 7",F_same_season_2025,late_logloss,0.1510364488524364
+simulation settings,"1,000 paths, seed 7",F_same_season_2025,late_auc,0.9789532299556356
+simulation settings,"1,000 paths, seed 7",F_same_season_2025,service_mae,3.5664497697814777
+simulation settings,"1,000 paths, seed 7",F_same_season_2025,mean_abs_prob_diff,0.0
+simulation settings,"1,000 paths, seed 7",F_same_season_2025,max_abs_prob_diff,0.0
+simulation settings,"1,000 paths, seed 7",F_same_season_2025,max_abs_service_diff,0.0
+simulation settings,"1,000 paths, seed 11",F_same_season_2025,late_logloss,0.1510595968509465
+simulation settings,"1,000 paths, seed 11",F_same_season_2025,late_auc,0.9789298891143318
+simulation settings,"1,000 paths, seed 11",F_same_season_2025,service_mae,3.5533217185588515
+simulation settings,"1,000 paths, seed 11",F_same_season_2025,mean_abs_prob_diff,0.0026222584690713
+simulation settings,"1,000 paths, seed 11",F_same_season_2025,max_abs_prob_diff,0.0687818464245923
+simulation settings,"1,000 paths, seed 11",F_same_season_2025,max_abs_service_diff,17.151214530632203
+simulation settings,"1,000 paths, seed 23",F_same_season_2025,late_logloss,0.1508845644876642
+simulation settings,"1,000 paths, seed 23",F_same_season_2025,late_auc,0.9789725218754892
+simulation settings,"1,000 paths, seed 23",F_same_season_2025,service_mae,3.561205427345045
+simulation settings,"1,000 paths, seed 23",F_same_season_2025,mean_abs_prob_diff,0.002664196145472
+simulation settings,"1,000 paths, seed 23",F_same_season_2025,max_abs_prob_diff,0.0781541149472971
+simulation settings,"1,000 paths, seed 23",F_same_season_2025,max_abs_service_diff,6.509595966848224
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,late_logloss,0.15162947806654
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,late_auc,0.9788272370469644
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,service_mae,3.5709170938354644
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,mean_abs_prob_diff,0.003647055788443
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,max_abs_prob_diff,0.084230379123518
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,pool_mean_all,7.780626354735032
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,pool_mean_restricted,7.081232955954054
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,share_routes_removed,0.095522834292548
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_same_season_2025,validation_legs_at_festival_ramp,0.0
+simulator features in training,Training features generated out of sample (4 blocks of days),F_same_season_2025,late_logloss,0.1517280310915084
+simulator features in training,Training features generated out of sample (4 blocks of days),F_same_season_2025,late_auc,0.9788084214708112
+simulator features in training,Training features generated out of sample (4 blocks of days),F_same_season_2025,service_mae,3.567429973129595
+arrival bound coverage,all validation legs,F_same_season_2025,coverage_q90,0.90072202166065
+arrival bound coverage,all validation legs,F_same_season_2025,legs,4986.0
+arrival bound coverage,"hill districts (Badulla, Nuwara Eliya)",F_same_season_2025,coverage_q90,0.9009009009009008
+arrival bound coverage,"hill districts (Badulla, Nuwara Eliya)",F_same_season_2025,legs,555.0
+arrival bound coverage,other districts,F_same_season_2025,coverage_q90,0.9006996163394267
+arrival bound coverage,other districts,F_same_season_2025,legs,4431.0
+arrival bound coverage,first stop,F_same_season_2025,coverage_q90,0.90521675238795
+arrival bound coverage,first stop,F_same_season_2025,legs,1361.0
+arrival bound coverage,second and third stop,F_same_season_2025,coverage_q90,0.8965007392804337
+arrival bound coverage,second and third stop,F_same_season_2025,legs,2029.0
+arrival bound coverage,fourth stop and later,F_same_season_2025,coverage_q90,0.9022556390977444
+arrival bound coverage,fourth stop and later,F_same_season_2025,legs,1596.0
+reference,"Simulator-LightGBM pipeline (B), as validated (300 paths, seed 7)",F_last6w_2026,late_logloss,0.1290773204526208
+reference,"Simulator-LightGBM pipeline (B), as validated (300 paths, seed 7)",F_last6w_2026,late_auc,0.9769477611983668
+reference,"Simulator-LightGBM pipeline (B), as validated (300 paths, seed 7)",F_last6w_2026,service_mae,3.7468795730753888
+simulation settings,"300 paths, seed 7",F_last6w_2026,late_logloss,0.1290773204526208
+simulation settings,"300 paths, seed 7",F_last6w_2026,late_auc,0.9769477611983668
+simulation settings,"300 paths, seed 7",F_last6w_2026,service_mae,3.7468795730753888
+simulation settings,"300 paths, seed 7",F_last6w_2026,mean_abs_prob_diff,0.0036560487005397
+simulation settings,"300 paths, seed 7",F_last6w_2026,max_abs_prob_diff,0.07523669026527
+simulation settings,"300 paths, seed 7",F_last6w_2026,max_abs_service_diff,8.533569036675786
+simulation settings,"300 paths, seed 11",F_last6w_2026,late_logloss,0.1289966446520132
+simulation settings,"300 paths, seed 11",F_last6w_2026,late_auc,0.9769384632460664
+simulation settings,"300 paths, seed 11",F_last6w_2026,service_mae,3.739351825043517
+simulation settings,"300 paths, seed 11",F_last6w_2026,mean_abs_prob_diff,0.0035916989504987
+simulation settings,"300 paths, seed 11",F_last6w_2026,max_abs_prob_diff,0.0847946484621159
+simulation settings,"300 paths, seed 11",F_last6w_2026,max_abs_service_diff,4.709190707240467
+simulation settings,"300 paths, seed 23",F_last6w_2026,late_logloss,0.1296872625530558
+simulation settings,"300 paths, seed 23",F_last6w_2026,late_auc,0.9766816073137692
+simulation settings,"300 paths, seed 23",F_last6w_2026,service_mae,3.741446706222756
+simulation settings,"300 paths, seed 23",F_last6w_2026,mean_abs_prob_diff,0.0034520606018538
+simulation settings,"300 paths, seed 23",F_last6w_2026,max_abs_prob_diff,0.0782255758078431
+simulation settings,"300 paths, seed 23",F_last6w_2026,max_abs_service_diff,17.285036408989328
+simulation settings,"1,000 paths, seed 7",F_last6w_2026,late_logloss,0.1290708471836057
+simulation settings,"1,000 paths, seed 7",F_last6w_2026,late_auc,0.9769686815910422
+simulation settings,"1,000 paths, seed 7",F_last6w_2026,service_mae,3.742505547044356
+simulation settings,"1,000 paths, seed 7",F_last6w_2026,mean_abs_prob_diff,0.0
+simulation settings,"1,000 paths, seed 7",F_last6w_2026,max_abs_prob_diff,0.0
+simulation settings,"1,000 paths, seed 7",F_last6w_2026,max_abs_service_diff,0.0
+simulation settings,"1,000 paths, seed 11",F_last6w_2026,late_logloss,0.1287461491953744
+simulation settings,"1,000 paths, seed 11",F_last6w_2026,late_auc,0.9771648102723778
+simulation settings,"1,000 paths, seed 11",F_last6w_2026,service_mae,3.740191077922965
+simulation settings,"1,000 paths, seed 11",F_last6w_2026,mean_abs_prob_diff,0.0024456459418354
+simulation settings,"1,000 paths, seed 11",F_last6w_2026,max_abs_prob_diff,0.0559546320560399
+simulation settings,"1,000 paths, seed 11",F_last6w_2026,max_abs_service_diff,8.528789296929261
+simulation settings,"1,000 paths, seed 23",F_last6w_2026,late_logloss,0.1289050697331138
+simulation settings,"1,000 paths, seed 23",F_last6w_2026,late_auc,0.9770410312823796
+simulation settings,"1,000 paths, seed 23",F_last6w_2026,service_mae,3.74148425926693
+simulation settings,"1,000 paths, seed 23",F_last6w_2026,mean_abs_prob_diff,0.0023762628261286
+simulation settings,"1,000 paths, seed 23",F_last6w_2026,max_abs_prob_diff,0.0715262664799364
+simulation settings,"1,000 paths, seed 23",F_last6w_2026,max_abs_service_diff,4.685241821295193
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,late_logloss,0.1290704651414064
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,late_auc,0.9768597212125228
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,service_mae,3.733332378459973
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,mean_abs_prob_diff,0.0031864416701862
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,max_abs_prob_diff,0.0778172491029856
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,pool_mean_all,7.723078221959559
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,pool_mean_restricted,7.054838559381261
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,share_routes_removed,0.0939676643167715
+start-delay pool,Pool without routes at a festival ramp of 0.6 or more,F_last6w_2026,validation_legs_at_festival_ramp,0.1038271378868339
+simulator features in training,Training features generated out of sample (4 blocks of days),F_last6w_2026,late_logloss,0.1289393523389355
+simulator features in training,Training features generated out of sample (4 blocks of days),F_last6w_2026,late_auc,0.9769881491786712
+simulator features in training,Training features generated out of sample (4 blocks of days),F_last6w_2026,service_mae,3.74692036613388
+arrival bound coverage,all validation legs,F_last6w_2026,coverage_q90,0.9033144112799854
+arrival bound coverage,all validation legs,F_last6w_2026,legs,5461.0
+arrival bound coverage,"hill districts (Badulla, Nuwara Eliya)",F_last6w_2026,coverage_q90,0.8938640132669984
+arrival bound coverage,"hill districts (Badulla, Nuwara Eliya)",F_last6w_2026,legs,603.0
+arrival bound coverage,other districts,F_last6w_2026,coverage_q90,0.9044874433923424
+arrival bound coverage,other districts,F_last6w_2026,legs,4858.0
+arrival bound coverage,first stop,F_last6w_2026,coverage_q90,0.903247183565275
+arrival bound coverage,first stop,F_last6w_2026,legs,1509.0
+arrival bound coverage,second and third stop,F_last6w_2026,coverage_q90,0.9050576752440106
+arrival bound coverage,second and third stop,F_last6w_2026,legs,2254.0
+arrival bound coverage,fourth stop and later,F_last6w_2026,coverage_q90,0.901060070671378
+arrival bound coverage,fourth stop and later,F_last6w_2026,legs,1698.0
+demand band coverage,all series,backtest,coverage_80,0.7560606060606061
+demand band coverage,all series,backtest,rows,660.0
+demand band coverage,Fresh,backtest,coverage_80,0.7636363636363637
+demand band coverage,Fresh,backtest,rows,220.0
+demand band coverage,Style,backtest,coverage_80,0.7045454545454546
+demand band coverage,Style,backtest,rows,220.0
+demand band coverage,Tech,backtest,coverage_80,0.8
+demand band coverage,Tech,backtest,rows,220.0
+task 2a constants,Submitted demand model,backtest,wape_total,0.0305097041911425
+task 2a constants,Submitted demand model,backtest,wape_chilled,0.0212372417552924
+task 2a constants,Submitted demand model,backtest,wape_style,0.0501946855780173
+task 2a constants,Without the Style peak-week indicators,backtest,wape_total,0.0328116351062641
+task 2a constants,Without the Style peak-week indicators,backtest,wape_chilled,0.0212372417552924
+task 2a constants,Without the Style peak-week indicators,backtest,wape_style,0.0683956693800496
+task 2a constants,Chilled-day threshold 2 instead of 5,backtest,wape_total,0.0305097041911425
+task 2a constants,Chilled-day threshold 2 instead of 5,backtest,wape_chilled,0.0212372417552924
+task 2a constants,Chilled-day threshold 2 instead of 5,backtest,wape_style,0.0501946855780173
+task 2a constants,Chilled-day threshold 10 instead of 5,backtest,wape_total,0.0305097041911425
+task 2a constants,Chilled-day threshold 10 instead of 5,backtest,wape_chilled,0.0212372417552924
+task 2a constants,Chilled-day threshold 10 instead of 5,backtest,wape_style,0.0501946855780173
+task 2a constants,Chilled-day threshold 20 instead of 5,backtest,wape_total,0.0305097041911425
+task 2a constants,Chilled-day threshold 20 instead of 5,backtest,wape_chilled,0.0212372417552924
+task 2a constants,Chilled-day threshold 20 instead of 5,backtest,wape_style,0.0501946855780173
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,late_logloss_diff,-8.503042955163447e-05
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,late_logloss_diff_low,-0.0008049320903308622
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,late_logloss_diff_high,0.0006348712312275933
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,service_abs_error_diff,-0.003639684214614043
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,service_abs_error_diff_low,-0.010555762650953175
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,service_abs_error_diff_high,0.0032763942217250886
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,late_logloss_diff,-3.874245621780127e-05
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,late_logloss_diff_low,-0.0007253187841477603
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,late_logloss_diff_high,0.0006478338717121576
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,service_abs_error_diff,-0.00042615658941560987
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,service_abs_error_diff_low,-0.012675760616229678
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,service_abs_error_diff_high,0.011823447437398457
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,late_logloss_diff,-0.00030121142744248886
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,late_logloss_diff_low,-0.0009156037222721096
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,late_logloss_diff_high,0.0003131808673871319
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,service_abs_error_diff,-0.0020960125293448917
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,service_abs_error_diff_low,-0.009297862843748134
+paired difference of the two passing changes,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,service_abs_error_diff_high,0.005105837785058352
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,late_logloss_diff,-0.00026641224101671467
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,late_logloss_diff_low,-0.000637674512414565
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,late_logloss_diff_high,0.00010485003038113562
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,service_abs_error_diff,-0.008332768627930249
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,service_abs_error_diff_low,-0.018152979185988738
+paired difference of the two passing changes,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,service_abs_error_diff_high,0.0014874419301282409

@@ -38,3 +38,7 @@ d11a73da5e4e42dc7180a3150489071c3630e80a752dcfb00ed8ab4d7f0982de *submissions/su
 3. Re-execution of the notebooks on 2026-10-08 (same machine) after a change of wording in labels and chart titles; no model code changed.
 Xception_Experiments.ipynb and Xception_EDA.ipynb re-executed; Xception_FinalNotebook.ipynb re-executed in full (35.3 minutes), retraining every model.
 All five files in submissions/ were byte-identical before and after (sha256 values as listed above).
+
+4. Robustness checks on 2026-10-08 (same machine): python -m src.robustness_checks wrote validation_robustness.csv and the two
+validation_task1_extra_window files; no model, setting or submission file was changed. Xception_Experiments.ipynb was re-executed to add sections 8 and 9.
+The text of Xception_FinalNotebook.ipynb was then updated to cite these results; its code cells and outputs are those of the full re-execution in item 3.
