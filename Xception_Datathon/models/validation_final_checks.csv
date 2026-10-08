@@ -1,0 +1,23 @@
+task,change,fold,late_logloss,service_mae,wape_total,wape_chilled,origins_better_total,origins_better_chilled
+Task 1,"Reference: simulator-LightGBM pipeline (B), submitted settings",F_same_season_2025,0.15176760675586937,3.5702284828064013,,,,
+Task 1,"1,000 instead of 150 simulator paths for the training features",F_same_season_2025,0.15172886429965157,3.569802326216986,,,,
+Task 1,LightGBM: 15 leaves,F_same_season_2025,0.15247981712174297,3.5720686504058676,,,,
+Task 1,LightGBM: 63 leaves,F_same_season_2025,0.1519925554604046,3.5795771402125722,,,,
+Task 1,"LightGBM: learning rate 0.05, 60% of the rounds",F_same_season_2025,0.15168257632631774,3.566588798591787,,,,
+Task 1,LightGBM: minimum 100 rows per leaf,F_same_season_2025,0.151695264598548,3.580602804631947,,,,
+Task 1,Separate service-time models for Style and Tech,F_same_season_2025,0.15176760675586937,3.58559455920698,,,,
+Task 1,"Reference: simulator-LightGBM pipeline (B), submitted settings",F_last6w_2026,0.12907732045262088,3.7468795730753888,,,,
+Task 1,"1,000 instead of 150 simulator paths for the training features",F_last6w_2026,0.12881090821160418,3.738546804447458,,,,
+Task 1,LightGBM: 15 leaves,F_last6w_2026,0.12869898791808057,3.7497814353615437,,,,
+Task 1,LightGBM: 63 leaves,F_last6w_2026,0.1290665256802509,3.7405396932341652,,,,
+Task 1,"LightGBM: learning rate 0.05, 60% of the rounds",F_last6w_2026,0.1287761090251784,3.744783560546044,,,,
+Task 1,LightGBM: minimum 100 rows per leaf,F_last6w_2026,0.1286919897407199,3.745343901709312,,,,
+Task 1,Separate service-time models for Style and Tech,F_last6w_2026,0.12907732045262088,3.754117903010535,,,,
+Task 1,"Reference: final blend, as submitted (fold 2 only)",F_last6w_2026,0.12825899758105794,,,,,
+Task 1,Platt recalibration of the final blend (slope 0.999),F_last6w_2026,0.12830778710517296,,,,,
+Task 1,Isotonic recalibration of the final blend,F_last6w_2026,0.12993878534656178,,,,,
+Task 2A,Reference: submitted demand model,,,,0.030509704191142534,0.02123724175529246,,
+Task 2A,Gamma regression with log link instead of least squares on log volume,,,,0.03061991554943247,0.021159063947535195,6.0,10.0
+Task 2A,Outlet-specific trends,,,,0.030801282735501964,0.021416938993288056,7.0,7.0
+Task 2A,Second annual harmonic for Fresh,,,,0.030673030048821066,0.0216490348401125,7.0,4.0
+Task 2A,Recency weights (half-life one year) on every segment,,,,0.030409308343474502,0.021237241755292464,13.0,11.0

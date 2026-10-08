@@ -1,0 +1,114 @@
+{
+ "chilled_orders": 26,
+ "chilled_m3": 181.629,
+ "reefers_available": [
+  "VEH003",
+  "VEH006",
+  "VEH007",
+  "VEH036"
+ ],
+ "must_serve_chilled": [
+  "S1-001",
+  "S1-003",
+  "S1-005",
+  "S1-038",
+  "S1-041",
+  "S1-083"
+ ],
+ "workshop_reefer_trucks": [
+  "VEH004",
+  "VEH005",
+  "VEH001",
+  "VEH002"
+ ],
+ "cases": {
+  "no policy: most chilled orders, then most m3": {
+   "count": {
+    "value": 21,
+    "status": "OPTIMAL"
+   },
+   "volume": {
+    "value": 140.723,
+    "status": "OPTIMAL"
+   },
+   "deferred": [
+    "S1-056",
+    "S1-058",
+    "S1-064",
+    "S1-067",
+    "S1-083"
+   ]
+  },
+  "only S1-083 forced: most chilled orders": {
+   "count": {
+    "value": 19,
+    "status": "OPTIMAL"
+   },
+   "deferred": [
+    "S1-001",
+    "S1-058",
+    "S1-064",
+    "S1-067",
+    "S1-071",
+    "S1-073",
+    "S1-075"
+   ]
+  },
+  "policy must-serve set without S1-083: most chilled orders, then most m3": {
+   "count": {
+    "value": 21,
+    "status": "OPTIMAL"
+   },
+   "volume": {
+    "value": 140.723,
+    "status": "OPTIMAL"
+   },
+   "deferred": [
+    "S1-056",
+    "S1-058",
+    "S1-064",
+    "S1-067",
+    "S1-083"
+   ]
+  },
+  "policy (all must-serve orders forced): most chilled orders, then most m3": {
+   "count": {
+    "value": 19,
+    "status": "OPTIMAL"
+   },
+   "volume": {
+    "value": 130.96,
+    "status": "OPTIMAL"
+   },
+   "deferred": [
+    "S1-021",
+    "S1-056",
+    "S1-064",
+    "S1-067",
+    "S1-071",
+    "S1-073",
+    "S1-075"
+   ]
+  },
+  "policy, plus workshop reefers VEH004 and VEH005: most chilled orders, then most m3": {
+   "count": {
+    "value": 26,
+    "status": "OPTIMAL"
+   },
+   "volume": {
+    "value": 181.629,
+    "status": "OPTIMAL"
+   },
+   "deferred": []
+  },
+  "no policy, ambient orders on the ambient fleet: most orders": {
+   "count": {
+    "value": 58,
+    "status": "OPTIMAL"
+   },
+   "deferred": [
+    "S1-078"
+   ]
+  }
+ }
+}
