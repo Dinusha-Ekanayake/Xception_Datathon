@@ -8,7 +8,7 @@ The five model files below produce the submitted predictions. The `.joblib` file
 | `task1_A.joblib` | Boosted-ensemble pipeline (A, `src/task1_a.py`): a first-stage LightGBM service model, simulator noise tables, and LightGBM, XGBoost and CatBoost models for service time and for lateness | Same as above | Same as above | 23.8 MB |
 | `task1_blend.json` | Blend weights of the final Task 1 prediction: P(late) = 0.4 × A + 0.6 × B; service = 0.3 × A + 0.7 × B; probabilities clipped to 0.0005 to 0.9995 | The two pipelines' predictions → submitted prediction | Fixed values, not fitted | 59 bytes |
 | `task1_B_no_road_conditions.joblib` | Fallback: the simulator-LightGBM pipeline trained without `road_conditions.csv`, for days on which the disruption index is unknown | Same as `task1_B.joblib`, without the disruption index | Same as above | 9.6 MB |
-| `task2a_demand.joblib` | Task 2A demand model (`src/task2a_demand.py`): order-schedule tables and four log-linear regressions of volume per order; holds no raw data | Depot, brand, ISO year and week → total and chilled m³ | Orders from 2024-01-01 to 2026-03-28 (97,345 in the schedule; the 24 inferred orders enter no regression) | 13 KB |
+| `task2a_demand.joblib` | Task 2A demand model (`src/task2a_demand.py`): order-schedule tables and four log-linear regressions of volume per order (the Fresh chilled one weighted by recency, half-life one year); holds no raw data | Depot, brand, ISO year and week → total and chilled m³ | Orders from 2024-01-01 to 2026-03-28 (97,345 in the schedule; the 24 inferred orders enter no regression) | 13 KB |
 
 All models are fitted from the supplied data by `train.py`; no pre-trained model is used.
 

@@ -28,6 +28,8 @@ Ambient orders on the ambient fleet, seven rules alone, no cap: 58 of 59 (S1-078
 | Chilled on reefers | 19 (optimal) | not used | 130.96 (optimal) | 8 (optimal) | 4 (optimal) |
 | Ambient on the ambient fleet | 58 (optimal) | 1052 (optimal) | 187.58 (optimal) | 19 (best found) | 13 (best found) |
 
+A final reefer stage (`timeline_best` in `src/task2b.py`) keeps every value above fixed and enumerates all reefer plans that reach them: 20 plans (enumeration complete, status OPTIMAL). It keeps the plan with the fewest stops after window close on the indicative timeline of section D, then the fewest late minutes, then a sorted key, so the choice does not depend on the machine. The chosen plan has 3 late stops (127 minutes); the plan before this stage had 4 (156 minutes).
+
 ## C. Deferred orders
 
 The reason for each of the 8 deferrals is in `task2b_policy.md`, section 3, and the decision for every order in `task2b_trip_sheet.md`, section 2.
@@ -56,27 +58,26 @@ The plan meets the Challenge Booklet's time budgets, which already allow for the
 | Ambient vehicles, first trip (Fresh) | 49 | 0 |
 | Ambient vehicles, second trip (Style/Tech) | 9 | 0 |
 | Reefers, first trip | 11 | 0 |
-| Reefers, second trip | 8 | 4 |
+| Reefers, second trip | 8 | 3 |
 
 Late stops:
 
 | Vehicle | Second trip | Order | Leaves depot | Arrives | Window closes | Minutes late |
 |---|---|---|---|---|---|---|
-| VEH003 | Puttalam | S1-083 | 05:24 | 08:17 | 08:00 | 17 |
-| VEH006 | Gampaha | S1-033 | 06:49 | 08:14 | 08:00 | 14 |
-| VEH006 | Gampaha | S1-035 | 06:49 | 08:38 | 08:00 | 38 |
+| VEH003 | Puttalam | S1-083 | 05:23 | 08:16 | 08:00 | 16 |
+| VEH006 | Gampaha | S1-035 | 06:34 | 08:24 | 08:00 | 24 |
 | VEH007 | Galle | S1-058 | 07:14 | 08:57 | 07:30 | 87 |
 
 For each reefer the two trips are numbered in the order that gives the fewest late stops, then the fewest late minutes. `models/task2b_timeline.csv` lists every stop with its arrival and the time unloading can start.
 
-**Consequence and choice.** On this stricter view, 4 stops on reefers' second trips arrive after their window closes; they remain feasible under the 7 rules. The alternative is to defer the 4 orders (38.83 m³), one of which, S1-083, was already deferred yesterday. The plan delivers them late and the outlets are notified. Treating a late arrival as delivered is an assumption taken from the Task 1 description; the Task 2B rules contain no window rule.
+**Consequence and choice.** On this stricter view, 3 stops on reefers' second trips arrive after their window closes, the fewest of the 20 equally good reefer plans; they remain feasible under the 7 rules. The alternative is to defer the 3 orders (32.60 m³), one of which, S1-083, was already deferred yesterday. The plan delivers them late and the outlets are notified. Treating a late arrival as delivered is an assumption taken from the Task 1 description; the Task 2B rules contain no window rule.
 
 ## E. Urgency score and other scenario columns
 
 - **Urgency score (rule 4, ambient fleet only).** Defined in `urgency()` (`src/task2b.py`): 40 for `deferred_yesterday`, 10 per day unserved beyond the first, 8 for a Fresh order (15 for a chilled Fresh order, which does not occur on the ambient fleet). Orders deferred yesterday are already forced by rule 1, so the score ranks the remaining orders by days unserved and brand. Every ambient order that fits a vehicle is served today, so the score changed no decision.
 - **Stop cap.** The cap of 5 Fresh stops per trip costs no order: the chilled bound is 21 with and without it (table A).
-- **Mall windows.** Both mall orders have the window 10:00 to 12:00 and are inside it on the indicative timeline: S1-023 arrives 09:24 and waits until 10:00; S1-060 arrives 10:43.
-- **Weight against volume.** Both limits are enforced on every trip. Weight is the fuller limit on 13 of 27 trips (VEH036 trip 1: 85% by weight, 66% by volume).
+- **Mall windows.** Both mall orders have the window 10:00 to 12:00 and are inside it on the indicative timeline: S1-023 arrives 09:24 and waits until 10:00; S1-060 arrives 11:17.
+- **Weight against volume.** Both limits are enforced on every trip. Weight is the fuller limit on 15 of 27 trips (VEH032 trip 2: 99% by weight, 53% by volume).
 - **Fuel quota.** The weekly fuel quota is not a Task 2B feasibility rule and is not modelled.
 
 ## F. Recommendation to operations

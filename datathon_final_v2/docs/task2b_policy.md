@@ -1,6 +1,6 @@
 # Task 2B: peak-day allocation policy (Scenario S1, Peliyagoda)
 
-**Result.** 77 of 85 orders served, 8 deferred; 130.96 of 181.63 m³ chilled delivered; 27 trips on 17 vehicles; the 7 feasibility rules hold in the team's rule checker. Detail: `task2b_appendix.md`.
+**Result.** 77 of 85 orders served, 8 deferred; 130.96 of 181.63 m³ chilled delivered; 27 trips on 17 vehicles; the 7 feasibility rules hold in the team's rule checker and in the organisers' `check_allocation.py` ("FEASIBILITY: PASSED"). Detail: `task2b_appendix.md`.
 
 ## 1. Limiting resource
 
@@ -10,7 +10,7 @@
 | Reefer time | Puttalam, 1 order: 173 + 15 = 188 min | 270 Fresh min per vehicle | **Binding:** 82 min left |
 | Ambient fleet | 59 orders, 228.2 m³ | 24 vehicles | Slack: 11 unused |
 
-Trip time, VEH006 trip 2 (Gampaha, 4 rear-dock orders): outbound 37; between stops 9 × (4 − 1) = 27; handling 4 × 15 = 60; total **124 min**. With its Colombo trip (109) it uses 233 of 270.
+Trip time, VEH006 trip 2 (Gampaha, 3 rear-dock orders and 1 street order): outbound 37; between stops 9 × (4 − 1) = 27; handling 3 × 15 + 16 = 61; total **125 min**. With its Colombo trip (110) it uses 235 of 270.
 
 ## 2. Priority rules, in order
 
@@ -19,6 +19,7 @@ Trip time, VEH006 trip 2 (Gampaha, 4 rear-dock orders): outbound 37; between sto
 3. **Most orders served.**
 4. **Tie-break:** most chilled m³ on reefers; an urgency score, then m³, on ambient vehicles.
 5. **Fewest trips, then fewest vehicles:** retains reserve vehicles.
+6. **Fewest late stops:** of the 20 reefer plans tied on rules 1 to 5, the one with the fewest stops after window close on the indicative timeline (section 4).
 
 Added rules: chilled orders on reefers only; at most 5 Fresh stops per trip; 1 Fresh trip per ambient vehicle. Orders served: proven optimal; trips and vehicles: best found (appendix A, B, E).
 
@@ -40,6 +41,6 @@ All 8 were last served 1 or 2 days ago and none was deferred yesterday.
 
 ## 4. Delivery windows
 
-The plan meets the Challenge Booklet's time budgets, which already allow for the return journey. A stricter check of our own puts the return drive on the clock before second trips: 73 of 77 stops then arrive inside their window and 4 on reefers' second trips arrive at least 14 to 87 minutes late. They are delivered late (Task 1 assumption: a late arrival is still delivered) rather than deferred (appendix D).
+The plan meets the Challenge Booklet's time budgets, which already allow for the return journey. A stricter check of our own puts the return drive on the clock before second trips: 74 of 77 stops then arrive inside their window and 3 on reefers' second trips arrive at least 16 to 87 minutes late, the fewest of any plan that serves the same orders (rule 6; 4 before this rule). They are delivered late (Task 1 assumption: a late arrival is still delivered) rather than deferred (appendix D).
 
 **Recommendation.** Refrigerated capacity at Peliyagoda is a standing constraint: in the order history, 1,911 of the 1,956 orders not dispatched on their order date are Peliyagoda chilled orders. Releasing reefer trucks VEH004 and VEH005 lets the same rules serve all 26 chilled orders. S1-078 should be split at order entry.
