@@ -30,10 +30,10 @@ SLIDES = [
         kicker="Label construction",
         title="Service time starts when the window opens",
         bullets=["Join: 91,894 orders to 91,894 route legs, one to one",
-                 "service = leave time − max(arrival, window open)",
+                 "service = leave time - max(arrival, window open)",
                  "Raw dwell rises 0.93 min for every minute an early truck waits",
                  "late = arrival strictly after window close · base rate 19.6%",
-                 "Residual service: −0.062 just before close, +0.166 just after"],
+                 "Residual service: -0.062 just before close, +0.166 just after"],
         say=("Neither target is given, so label construction mattered most. "
              "We joined every dispatched order to exactly one route leg. "
              "A truck that arrives early waits for the window to open, so we measure service time from "
@@ -45,7 +45,7 @@ SLIDES = [
     dict(
         kicker="What the data showed",
         title="Structure we found and used",
-        bullets=["Planned travel = distance ÷ free-flow speed, exactly",
+        bullets=["Planned travel = distance / free-flow speed, exactly",
                  "Actual travel scales with hourly traffic and the day's road disruption",
                  "Delays carry forward from stop to stop along a route",
                  "Service time stays about 6% higher 1 to 2 days after payday",
@@ -85,7 +85,7 @@ SLIDES = [
     ),
     dict(
         kicker="Task 2A · demand",
-        title="Order schedule × volume per order",
+        title="Order schedule x volume per order",
         bullets=["Every order counted once, in the ISO week of its order date",
                  "Fixed weekday schedules per outlet; closed days produce no orders",
                  "Volume per order: payday, monsoon, festival ramps, trend",

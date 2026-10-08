@@ -26,7 +26,7 @@ For Task 1 we simulate each planned route a thousand times, drawing start delays
 
 On two held out periods, lateness log loss falls from about point five to point one five, with an area under the curve near point nine eight. Service time error falls from about six and a half minutes, using the dispatcher's allowance, to about three and a half. Road disruption is a strong driver, so we also ship a model without it for days when it is not known.
 
-## 7. Order schedule × volume per order  ( 165s -  192s)
+## 7. Order schedule x volume per order  ( 165s -  192s)
 
 For demand, each outlet orders on a fixed weekly schedule, so we forecast the number of orders from the calendar and multiply by a regression for volume per order, with payday, monsoon and festival effects. Closed days produce no orders. Over twenty five backtests, total error is about three percent and chilled error about two percent, better than our earlier model at every one.
 

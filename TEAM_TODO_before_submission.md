@@ -1,12 +1,12 @@
 # Team actions before submitting the Datathon package
 
-This file is not part of the submission. The submission package is `datathon_final_v3/`; the built zip is `Xception_Datathon_v3.zip`.
+This file is not part of the submission. The submission package is `datathon_final_v4/`; the built zip is `Xception_Datathon.zip`.
 
 Deadline: **Friday 9 October 2026, 23:59 Sri Lanka time.**
 
 ## 1. Confirm the AI tool disclosure (highest priority)
 
-File: `datathon_final_v3/docs/ai_tool_disclosure.md` (rewritten on 2026-10-08 around the booklet's three questions; no placeholders remain).
+File: `datathon_final_v4/docs/ai_tool_disclosure.md` (rewritten on 2026-10-08 around the booklet's three questions; no placeholders remain).
 
 Each member must read it and confirm that every statement about them is true. Check in particular:
 
@@ -23,16 +23,16 @@ If anything is changed, regenerate the PDF copy or delete `ai_tool_disclosure.pd
 
 ## 3. Organisers' checker: done
 
-`check_allocation.py` (organisers' dataset folder; a copy is at the repository root) was run on `datathon_final_v3/submissions/submission_task2b.csv` on the Windows build machine on 2026-10-08 (final plan), and on the earlier Linux build of the same plan: `FEASIBILITY: PASSED - every rule satisfied.` To repeat: `python check_allocation.py datathon_final_v3/submissions/submission_task2b.csv` from the repository root.
+`check_allocation.py` (organisers' dataset folder; a copy is at the repository root) was run on `datathon_final_v4/submissions/submission_task2b.csv` on the Windows build machine on 2026-10-08 (final plan), and on the earlier Linux build of the same plan: `FEASIBILITY: PASSED - every rule satisfied.` To repeat: `python check_allocation.py datathon_final_v4/submissions/submission_task2b.csv` from the repository root.
 
 ## 4. Record the demo video
 
-Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`, with the figures of `datathon_final_v3`. The draft uses a computer voice; record the narration in a member's voice.
+Three to five minutes, unlisted on YouTube. Cover: architecture, preprocessing, label construction, business decisions, challenges and how they were addressed. A draft with slides and a narration script is in `demo_video/`, with the figures of `datathon_final_v4`. The draft uses a computer voice; record the narration in a member's voice.
 
 ## 5. Rebuild the zip after any edit
 
 ```bash
-cd datathon_final_v3
+cd datathon_final_v4
 python make_zip.py Xception
 ```
 
