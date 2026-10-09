@@ -43,3 +43,15 @@ Plain view and technical view of the same method:
 | Rule checks | The seven rules re-derived from the raw files; the organisers' checker also passes | `src/task2b_checker.py` |
 
 **Deployment.** Run on a peak or short-fleet day after orders close: the dispatcher receives the trip sheet and the list of postponed orders with reasons (`task2b_trip_sheet.md`, `task2b_policy.md`).
+
+## 4. Proposed deployment, all three tasks
+
+All three run as batch jobs on a normal CPU from the packages in `requirements.txt`. No external service is called and no pre-trained model is used.
+
+| Job | When | Input | Output and who uses it |
+|---|---|---|---|
+| Task 1 scoring | Each afternoon when the routes of the next day are planned; again in the morning when the road feed arrives | The planned orders and route legs | A service time and a probability of lateness per stop. The dispatcher reviews the risky stops and edits the plan before trucks leave |
+| Task 1 fallback | The same job, when the road-condition feed is not yet available | The same, without road conditions | The fallback model saved in the same file |
+| Task 2A forecast | Weekly | The order history and the calendar of the next 10 weeks | Total and chilled volume per depot, brand and week. Used to plan vehicles, drivers and refrigerated capacity |
+| Task 2B allocation | On a peak or short-fleet day, after orders close | The orders of the day and the fleet status | A trip sheet and the list of postponed orders with reasons, after the rule checker passes |
+| Monitoring | Weekly | Recorded actual times and new orders | Task 1 error against the holdout figures; Task 2A error against the 3% of the backtest. A model is retrained when its error drifts |
