@@ -237,7 +237,7 @@ The steps match notebook sections 6–9 of part 1 of `Xception_FinalNotebook.ipy
 **Cost:** the notebook ran end to end in **22.1 min** on a CPU, including the out-of-fold runs for both the primary and fallback models. The final refit of both models alone takes about 2 min.
 
 ### 8.3 The promotion gate
-A new model must earn its place. Both models are scored on the newest month, which neither has seen: the champion was trained before that month, and the challenger is trained without it. The tests are the paired day-resampled bootstrap already used in this project (`significance_test.py`). Days are resampled, not single deliveries, because stops on the same day and route are correlated.
+A new model must earn its place. Both models are scored on the newest month, which neither has seen: the champion was trained before that month, and the challenger is trained without it. The tests are the paired day-resampled bootstrap already used in this project (final notebook, part 1, section 8.2). Days are resampled, not single deliveries, because stops on the same day and route are correlated.
 
 | Measure | Rule to promote |
 |---|---|
