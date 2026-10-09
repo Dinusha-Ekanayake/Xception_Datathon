@@ -1,6 +1,6 @@
 # Task 2B: trip sheet and per-order decisions (Scenario S1, Peliyagoda)
 
-Source files: `submissions/submission_task2b.csv`, `models/task2b_trips.csv`, `models/task2b_timeline.csv` and the scenario files. The policy is in `task2b_policy.md`.
+Source files: `submissions/submission_task2b.csv`, `docs/task2b_records/task2b_trips.csv`, `docs/task2b_records/task2b_timeline.csv` and the scenario files. The policy is in `task2b_policy.md`.
 
 **Totals.** 77 of 85 orders served, 8 deferred; 27 trips on 17 vehicles (4 refrigerated, 13 ambient) of 28 available. Refrigerated vehicles at Peliyagoda: 9 (7 trucks, 2 vans), of which 4 available and 5 in the workshop.
 

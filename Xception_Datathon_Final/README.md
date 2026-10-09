@@ -15,6 +15,20 @@ This folder is our Datathon submission. It predicts the service time and the lat
 | AI tool disclosure | `docs/ai_tool_disclosure.md` |
 | Demo video | Unlisted YouTube link, submitted with the form |
 
+## What is where
+
+| Kind | Location | Contents |
+|---|---|---|
+| **Final deliverables** | `Xception_FinalNotebook.ipynb` | the final notebook |
+| | `models/` | the two saved model files, nothing else |
+| | `submissions/` | the three submission files |
+| | `docs/` | architecture diagrams, preprocessing document, AI tool disclosure, Task 2B policy with its appendix, trip sheet and solution records |
+| **Experiments and supporting material** | `notebooks/` | exploration and experiment notebooks; not needed to run the final notebook |
+| | `task1_earlier_results/` | saved results of our earlier Task 1 models, read by the comparison in part 1, section 8 |
+| **Code the final notebook imports** | `mc_task1.py`, `parallel_model.py` | Task 1 |
+| | `task2a_demand.py`, `task2a_candidates.py`, `task2a_benchmark.py` | Task 2A |
+| | `src/` | Task 2B solver, rule checker and bounds analysis |
+
 ## The models
 
 | Task | Model | Result on data not used for fitting |

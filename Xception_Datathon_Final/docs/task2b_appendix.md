@@ -1,6 +1,6 @@
 # Task 2B: supporting material for the policy
 
-Referenced from `task2b_policy.md`; the trip sheet is `task2b_trip_sheet.md`. The allocation is checked again in the final notebook, part 3. Every figure is in a saved file: `models/task2b_bounds.json` (written by `python -m src.task2b_analysis`), `models/task2b_solution_info.json`, `models/task2b_trips.csv` and `models/task2b_timeline.csv` (written when the allocation was solved with `src/task2b.py`).
+Referenced from `task2b_policy.md`; the trip sheet is `task2b_trip_sheet.md`. The allocation is checked again in the final notebook, part 3. Every figure is in a saved file: `docs/task2b_records/task2b_bounds.json` (written by `python -m src.task2b_analysis`), `docs/task2b_records/task2b_solution_info.json`, `docs/task2b_records/task2b_trips.csv` and `docs/task2b_records/task2b_timeline.csv` (written when the allocation was solved with `src/task2b.py`).
 
 ## A. Bounds on the chilled orders
 
@@ -34,7 +34,7 @@ A final reefer stage (`timeline_best` in `src/task2b.py`) keeps every value abov
 
 The reason for each of the 8 deferrals is in `task2b_policy.md`, section 3, and the decision for every order in `task2b_trip_sheet.md`, section 2.
 
-Deferred sets recorded in `models/task2b_bounds.json` (an optimal plan is not unique, so each is one optimal plan):
+Deferred sets recorded in `docs/task2b_records/task2b_bounds.json` (an optimal plan is not unique, so each is one optimal plan):
 
 | Case | Chilled orders deferred |
 |---|---|
@@ -68,7 +68,7 @@ Late stops:
 | VEH006 | Gampaha | S1-035 | 06:34 | 08:24 | 08:00 | 24 |
 | VEH007 | Galle | S1-058 | 07:14 | 08:57 | 07:30 | 87 |
 
-For each reefer the two trips are numbered in the order that gives the fewest late stops, then the fewest late minutes. `models/task2b_timeline.csv` lists every stop with its arrival and the time unloading can start.
+For each reefer the two trips are numbered in the order that gives the fewest late stops, then the fewest late minutes. `docs/task2b_records/task2b_timeline.csv` lists every stop with its arrival and the time unloading can start.
 
 **Consequence and choice.** On this stricter view, 3 stops on reefers' second trips arrive after their window closes, the fewest of the 20 equally good reefer plans; they remain feasible under the 7 rules. The alternative is to defer the 3 orders (32.60 m³), one of which, S1-083, was already deferred yesterday. The plan delivers them late and the outlets are notified. Treating a late arrival as delivered is an assumption taken from the Task 1 description; the Task 2B rules contain no window rule.
 
