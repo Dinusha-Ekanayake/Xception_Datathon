@@ -1,0 +1,5 @@
+,Trained models,Libraries,Model file size (MB),"Predict 5,014 test orders (s)",Training time (min)
+1. Statistical baseline,0,pandas (2 lookup tables),0.003292,0.000762939453125,0.00010000864664713541
+2. Single LightGBM,2,LightGBM,3.743256,0.12128114700317383,0.2780297636985779
+3. Monte Carlo + ML (ours),6,LightGBM,2.932112,2.670407295227051,2.8846898714701337
+4. 2-pipeline blend,11,LightGBM + XGBoost + CatBoost,33.442221,5.908718824386597,

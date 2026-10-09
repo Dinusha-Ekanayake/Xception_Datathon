@@ -1,0 +1,54 @@
+[
+  {
+    "Measure": "Avg service error (min)",
+    "Blend advantage": 0.138,
+    "95% CI (day bootstrap)": "[0.073, 0.209]",
+    "p-value (day bootstrap)": 0.0,
+    "Significant at 5%?": "yes",
+    "Classic test": "paired t-test",
+    "p-value (classic)": 1.18e-06,
+    "Wilcoxon p": 3.38e-08,
+    "Equivalence margin": "\u00b11.0 min",
+    "90% CI": "[0.083, 0.197]",
+    "Practically equivalent (TOST 5%)?": "yes"
+  },
+  {
+    "Measure": "Service within \u00b15 min (pts)",
+    "Blend advantage": 0.715,
+    "95% CI (day bootstrap)": "[0.077, 1.325]",
+    "p-value (day bootstrap)": 0.0308,
+    "Significant at 5%?": "yes",
+    "Classic test": "exact McNemar (blend-only right 222, ours-only right 185)",
+    "p-value (classic)": 0.0742,
+    "Wilcoxon p": null,
+    "Equivalence margin": "\u00b11.0 pts",
+    "90% CI": "[0.175, 1.238]",
+    "Practically equivalent (TOST 5%)?": "no"
+  },
+  {
+    "Measure": "Late/on-time correct (pts)",
+    "Blend advantage": 0.193,
+    "95% CI (day bootstrap)": "[-0.116, 0.500]",
+    "p-value (day bootstrap)": 0.2348,
+    "Significant at 5%?": "no",
+    "Classic test": "exact McNemar (blend-only right 36, ours-only right 26)",
+    "p-value (classic)": 0.253,
+    "Wilcoxon p": null,
+    "Equivalence margin": "\u00b11.0 pts",
+    "90% CI": "[-0.059, 0.446]",
+    "Practically equivalent (TOST 5%)?": "yes"
+  },
+  {
+    "Measure": "Late deliveries caught (pts)",
+    "Blend advantage": 1.18,
+    "95% CI (day bootstrap)": "[-0.447, 2.742]",
+    "p-value (day bootstrap)": 0.179,
+    "Significant at 5%?": "no",
+    "Classic test": "exact McNemar (blend-only right 21, ours-only right 13)",
+    "p-value (classic)": 0.229,
+    "Wilcoxon p": null,
+    "Equivalence margin": "\u00b11.0 pts",
+    "90% CI": "[-0.152, 2.508]",
+    "Practically equivalent (TOST 5%)?": "no"
+  }
+]

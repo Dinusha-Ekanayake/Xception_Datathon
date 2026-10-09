@@ -1,0 +1,100 @@
+{
+  "w_late": 0.30000000000000004,
+  "w_svc": 0.55,
+  "holdout": [
+    {
+      "Model": "Branch A alone: simulator",
+      "Avg service error (min)": 3.78439399487687,
+      "Service RMSE (min)": 6.189474127645125,
+      "Service within \u00b15 min (%)": 77.11192731490432,
+      "Late/on-time correct (%)": 94.3939686835492,
+      "Late caught (of 678)": 479,
+      "False alarms": 91,
+      "Predicted late count": 647.57,
+      "Late log-loss": 0.1390618584308491,
+      "Late AUC": 0.9695294017279115
+    },
+    {
+      "Model": "Branch B alone: LightGBM",
+      "Avg service error (min)": 3.785559542427626,
+      "Service RMSE (min)": 6.17505368925277,
+      "Service within \u00b15 min (%)": 76.60931761067079,
+      "Late/on-time correct (%)": 94.41329982601971,
+      "Late caught (of 678)": 493,
+      "False alarms": 104,
+      "Predicted late count": 655.0365610872332,
+      "Late log-loss": 0.13473768403613184,
+      "Late AUC": 0.9743513769806504
+    },
+    {
+      "Model": "PARALLEL (A and B averaged)",
+      "Avg service error (min)": 3.7618815121328906,
+      "Service RMSE (min)": 6.145328084784203,
+      "Service within \u00b15 min (%)": 76.87995360525807,
+      "Late/on-time correct (%)": 94.62594239319544,
+      "Late caught (of 678)": 487,
+      "False alarms": 87,
+      "Predicted late count": 645.0415522926137,
+      "Late log-loss": 0.13241191979141678,
+      "Late AUC": 0.9752251764497425
+    },
+    {
+      "Model": "SEQUENTIAL (ours, A feeds B)",
+      "Avg service error (min)": 3.8028989521526615,
+      "Service RMSE (min)": 6.37909918868468,
+      "Service within \u00b15 min (%)": 76.95727817514015,
+      "Late/on-time correct (%)": 94.43263096849024,
+      "Late caught (of 678)": 481,
+      "False alarms": 91,
+      "Predicted late count": 649.3883924535187,
+      "Late log-loss": 0.12777730386630332,
+      "Late AUC": 0.9770643225347075
+    }
+  ],
+  "tests": [
+    {
+      "Measure": "Avg service error (min)",
+      "Sequential advantage": -0.04101744001977077,
+      "95% CI (by day)": "[-0.0780, -0.0126]",
+      "p-value": 0.0026,
+      "Significant at 5%?": "yes"
+    },
+    {
+      "Measure": "Service within \u00b15 min (pts)",
+      "Sequential advantage": 0.07732456988208003,
+      "95% CI (by day)": "[-0.4488, 0.6124]",
+      "p-value": 0.8216,
+      "Significant at 5%?": "no"
+    },
+    {
+      "Measure": "Late/on-time correct (pts)",
+      "Sequential advantage": -0.19331142470520007,
+      "95% CI (by day)": "[-0.5546, 0.1909]",
+      "p-value": 0.3288,
+      "Significant at 5%?": "no"
+    },
+    {
+      "Measure": "Late log-loss",
+      "Sequential advantage": 0.004634615925113493,
+      "95% CI (by day)": "[0.0011, 0.0084]",
+      "p-value": 0.0134,
+      "Significant at 5%?": "yes"
+    }
+  ],
+  "practical": [
+    {
+      "Model": "PARALLEL",
+      "Trained LightGBM models": 6,
+      "Model file size (MB)": 7.357306,
+      "Final training (min)": 0.8308316032091777,
+      "Load + predict test set (s)": 2.9265706539154053
+    },
+    {
+      "Model": "SEQUENTIAL (ours)",
+      "Trained LightGBM models": 6,
+      "Model file size (MB)": 2.932112,
+      "Final training (min)": 3.783333333333333,
+      "Load + predict test set (s)": 2.747370958328247
+    }
+  ]
+}
