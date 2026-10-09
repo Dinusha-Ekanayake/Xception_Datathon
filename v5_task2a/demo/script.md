@@ -1,6 +1,25 @@
 # Task 2A demo segment: script and pictures
 
-Length: about 1 minute 45 seconds at a normal speaking pace (230 words, about 135 words per minute). One idea per picture. The order follows how we worked: problem, what we found in the data, the model that follows from it, how we tested it, the result, the limit.
+For the video editor there is a separate guide, `Editor_Guide_Task2A_Task2B.pdf`, with one page per picture for the one-minute Task 2A segment and a one-minute Task 2B segment.
+
+Two versions: a one-minute version with four pictures, and a longer one (1 minute 45 seconds) with six. One idea per picture.
+
+## One-minute version (four pictures)
+
+About 56 seconds at a normal speaking pace (127 words, about 135 words per minute). Four pictures is the most that stays readable in one minute: each is on screen for about 15 seconds.
+
+| # | Time | Picture | What to say | Point at |
+|---|---|---|---|---|
+| 1 | 0:00 to 0:14 | `02_what_moves_demand.png` | "Waypoint needs weekly order volume ten weeks ahead. In the data we found that the size of an order follows the calendar: festivals, payday and the weekday. And outlets order on fixed days." | Panels b, c, then d |
+| 2 | 0:14 to 0:33 | `03_model_flow.png` | "So our model works from single orders. It learns when each outlet orders, and how big an order is, with a linear regression on the calendar. Then it lists every order expected in the next ten weeks, predicts its size, and adds them up." | Boxes 2a and 2b, then 3 and 4 |
+| 3 | 0:33 to 0:47 | `05_results.png` | "We tested eleven approaches the same way, each fitted only on past orders. Ours had the lowest error: three percent on total volume and two percent on chilled." | The top green bar |
+| 4 | 0:47 to 0:58 | `06_confirmation.png` | "On later weeks the error stayed near three percent. A simpler daily model comes close, and Tech stays hard for every approach." | The first row, then the third |
+
+After this minute a listener should know four things: what is forecast, what drives it, how the model uses that, and how well it works.
+
+## Longer version (six pictures)
+
+Length: about 1 minute 45 seconds at a normal speaking pace (230 words, about 135 words per minute). The order follows how we worked: problem, what we found in the data, the model that follows from it, how we tested it, the result, the limit.
 
 | # | Time | Picture | What to say | Point at |
 |---|---|---|---|---|

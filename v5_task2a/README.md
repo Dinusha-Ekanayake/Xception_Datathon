@@ -2,6 +2,8 @@
 
 Team Xception, Tech-Triathlon 2026 Datathon. This folder holds our model selection study for Task 2A (weekly order volume per depot and brand, 10 weeks ahead, total and chilled). It is self-contained: it starts from the raw order files and fits every model itself.
 
+The notebook is the final run of a study we worked on in several rounds. In earlier rounds we had already seen scores on all three sets of weeks, and two candidates and the tuning of the LightGBM models were added after that. The later weeks therefore confirm the choice; they are not a blind test.
+
 ## What the notebook does
 
 `Xception_Task2A_ModelSelection.ipynb` follows one line of reasoning, step by step. Each code cell is preceded by why we run it and followed by what we saw and what we decided next.
@@ -9,7 +11,7 @@ Team Xception, Tech-Triathlon 2026 Datathon. This folder holds our model selecti
 1. The problem and the booklet's counting rules.
 2. Data checks and the six weekly series.
 3. What moves demand: closed days, festivals, payday, fixed ordering days.
-4. The evaluation design, fixed before any model is fitted.
+4. The evaluation design: which weeks are used for choosing and which for checking.
 5. Eleven candidates and the rules that keep the comparison fair.
 6. Results, and where the candidates differ.
 7. Statistical tests of the differences.
@@ -22,7 +24,7 @@ Team Xception, Tech-Triathlon 2026 Datathon. This folder holds our model selecti
 
 Total volume WAPE (lower is better):
 
-| Candidate | Family | Selection origins | Test origins | Untouched block |
+| Candidate | Family | Selection origins | Test origins | Later block |
 |---|---|---|---|---|
 | Bottom-up order regression | Bottom-up | 3.03% | 3.18% | 2.99% |
 | Average of the two best | Combination | 3.10% | 3.22% | 2.92% |
@@ -37,10 +39,10 @@ Total volume WAPE (lower is better):
 | Mean of the last 8 weeks | Baseline | 7.82% | 7.98% | 8.04% |
 | Same week of the previous year | Baseline | 8.26% | 8.55% | 6.82% |
 
-- **Chosen model:** the bottom-up order regression. Every expected order of the horizon gets an expected size from a linear regression on the daily calendar; the orders are then summed per depot, brand and week. Chilled WAPE: 2.07% (selection), 1.97% (test), 2.65% (untouched block).
+- **Chosen model:** the bottom-up order regression. Every expected order of the horizon gets an expected size from a linear regression on the daily calendar; the orders are then summed per depot, brand and week. Chilled WAPE: 2.07% (selection), 1.97% (test), 2.65% (later block).
 - **Tests:** on the selection origins every single model is significantly worse on total volume (Diebold-Mariano test with the Harvey-Leybourne-Newbold correction, Holm-adjusted p between 0.001 and 0.017). The average of the two best is not significantly worse.
-- **What we learned:** working per day instead of per week matters most (5.5% to 3.3%); the outlet level adds a quarter of a point; gradient boosted trees given the same information are worse than the linear regression.
-- **A real alternative:** the daily calendar regression, with a fifth of the fitted values, is within 0.1 to 0.3 points and level on the untouched block.
+- **What we learned:** a daily calendar model is two points ahead of the weekly ones (5.5% to 3.3%), through the daily unit and the festival-specific ramps together, which we did not separate; the outlet level adds a quarter of a point; gradient boosted trees given the same information, as we set them up, are worse than the linear regression.
+- **A real alternative:** the daily calendar regression, with a fifth of the fitted values, is within 0.3 points on every set and slightly ahead on the later block.
 - **Overfitting:** the chosen model has 2.7% error on its last 10 training weeks and 3.0% on the next 10 weeks.
 
 ## Evaluation design
@@ -48,12 +50,12 @@ Total volume WAPE (lower is better):
 | Set | Forecast origins | Use |
 |---|---|---|
 | Selection | 15 origins, 6 January to 21 July 2025 | every tuning step and the choice of model |
-| Test | 6 origins, 29 September to 8 December 2025 | scored after the choice, to confirm it |
-| Untouched block | 16 February 2026, 6 weeks | the most recent weeks with known orders, kept out of every earlier step |
+| Test | 6 origins, 29 September to 8 December 2025 | not used for tuning or for the choice; used to confirm it |
+| Later block | 16 February 2026, 6 weeks | the most recent weeks with known orders; not used for tuning or for the choice |
 
-**Controls against leakage.** Every fit uses only orders dated before its origin (asserted in the code). Inputs are fields of `calendar.csv` or quantities computed from the training orders. No constant is set by eye. Tuning uses the selection origins only.
+**Controls against leakage.** Every fit uses only orders dated before its origin (asserted in the code). Inputs are fields of `calendar.csv` or quantities computed from the training orders. No constant of our model is set by eye. Tuning uses the selection origins only.
 
-**Rules for a fair comparison.** Same origins, same cleaned data and same forecast rows for all candidates. Every weekly candidate works on volume per operating day. Each candidate with a free setting is tuned on the selection origins from a small grid fixed in advance. Two candidates exist to isolate what matters: the daily regression (the same calendar features without outlet information) and the order-level LightGBM (the same information with a more flexible learner).
+**Rules for a fair comparison.** Same origins, same cleaned data and same forecast rows for all candidates. Every weekly candidate works on volume per operating day. Each candidate with a free setting is tuned on the selection origins from a small grid that was not extended after seeing its results. Two candidates exist to isolate what matters: the daily regression (the same calendar features without outlet information) and the order-level LightGBM (the same information with a more flexible learner).
 
 ## Files
 
@@ -63,7 +65,7 @@ Total volume WAPE (lower is better):
 | `task2a_candidates.py` | Data loading and cleaning, the candidates, the leakage guards, scores and tests |
 | `task2a_demand.py` | The bottom-up order regression |
 | `task2a_benchmark.py` | The simple schedule model |
-| `results/` | Forecast rows of every candidate for the selection origins, the test origins and the untouched block |
+| `results/` | Forecast rows of every candidate for the selection origins, the test origins and the later block (`untouched_forecasts.csv`) |
 | `data_clean/` | Cleaned order history and weekly table, written by the notebook. Not in the repository: it is derived from the confidential competition data |
 
 ## Running it
@@ -77,9 +79,9 @@ The raw data is expected in `../data` (or set `DATA_DIR`). Packages: pandas, num
 
 ## Limits
 
-- The margin between the two leading models is small (0.1 to 0.3 points).
+- The margin between the two leading models is small (within 0.3 points on every set), and about half of it comes from Tech.
 - The selection rows cover 38 calendar weeks of 2025, one festival season.
-- We had drafted the bottom-up model before this study while looking at 2025, so the 2025 test origins are not blind for that model family. The untouched block of 2026 is blind for everything, and it is short.
+- None of the later weeks is a blind test: we had drafted the bottom-up model before this study while looking at 2025, and we saw scores on the test origins and the later block in earlier rounds. No setting and no choice in the notebook uses those weeks.
 - Tech is forecast at 30% error or more by every candidate; it is 3% of the volume.
 - The chosen model under-forecasts by 0.45% of volume on the selection origins; this is reported and not corrected.
 - The scoring metric of the competition is not published; the study uses WAPE.

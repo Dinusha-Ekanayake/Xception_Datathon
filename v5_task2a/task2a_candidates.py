@@ -3,11 +3,11 @@
 Every candidate is fitted at a forecast origin (a Monday) on information dated before that origin only, and forecasts
 the following ISO weeks from calendar.csv, which is known in advance. Nothing saved by an earlier version is read.
 
-Evaluation design (fixed before any model is fitted):
+Evaluation design:
   SELECTION  origins 1 to 15 of 2025   all tuning and the choice of model
   GAP        origins 16 to 19          not scored for any decision: their windows overlap both sides
-  TEST       origins 20 to 25          scored once, after the choice; they start after the selection windows end
-  UNTOUCHED  origin 2026-02-16, 6 weeks: the most recent weeks with known orders, kept out of every earlier step
+  TEST       origins 20 to 25          not used for tuning or the choice; they start after the selection windows end
+  LATER      origin 2026-02-16, 6 weeks: the most recent weeks with known orders; not used for tuning or the choice
 """
 import os
 import time
