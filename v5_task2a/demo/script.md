@@ -2,6 +2,8 @@
 
 For the video editor: `Editor_Guide_One_Minute.pdf` has one page per picture of the one-minute story below, with what each picture means and how to show it.
 
+Every picture also exists with a black background in `dark/`, under the same file name (the two full Task 2B flow charts are `Task_2B_highlevel_architecture.png` and `Task_2B_technical_flow_diagram.png` there).
+
 ## The one-minute story (both models, six pictures)
 
 108 words. Spoken calmly it takes about 55 seconds. The picture changes while the voice continues.
