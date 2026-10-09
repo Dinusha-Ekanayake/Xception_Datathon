@@ -49,7 +49,7 @@ This folder is our Datathon submission. It predicts the service time and the lat
 
 ## How to run
 
-Python 3.9 or later with the packages in `requirements.txt` (part 1 was run on Python 3.9 with LightGBM 4.6.0, parts 2 to 4 on Python 3.12 with LightGBM 4.7.0). Put the competition data in `data/` inside this folder or one level above it (the folder that holds `General Data`, `Training Data`, `Test Data`, `Submission Templates`).
+Python 3.12 with the packages in `requirements.txt`. Parts 2 to 4 were run with exactly these versions. Part 1 was run by its author on Python 3.9 with LightGBM 4.6.0; its saved model loads under the versions of `requirements.txt` and reproduces the submitted Task 1 file. Put the competition data in `data/` inside this folder or one level above it (the folder that holds `General Data`, `Training Data`, `Test Data`, `Submission Templates`).
 
 ```
 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 Xception_FinalNotebook.ipynb
