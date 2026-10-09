@@ -7,7 +7,7 @@ Evaluation design (fixed before any model is fitted):
   SELECTION  origins 1 to 15 of 2025   all tuning and the choice of model
   GAP        origins 16 to 19          not scored for any decision: their windows overlap both sides
   TEST       origins 20 to 25          scored once, after the choice; they start after the selection windows end
-  UNTOUCHED  origin 2026-02-16, 6 weeks: the Task 1 test period, which no rolling window of the package reaches
+  UNTOUCHED  origin 2026-02-16, 6 weeks: the most recent weeks with known orders, kept out of every earlier step
 """
 import os
 import time
@@ -38,9 +38,14 @@ STYLE_PEAK_RATIO = 1.3                           # a Style peak week: volume per
 CHILLED_DAY_SHARE = 0.5                          # a chilled weekday: ordered on more than half of that weekday's operating days
 WEEKLY_X = ['max_ramp', 'mean_ramp', 'pay_share', 'monsoon_share']
 LGB_FEATS = ['op_days', 'max_ramp', 'mean_ramp', 'payday_days', 'monsoon_days', 'widx', 'iso_week', 'is_peliyagoda']
-LGB_PARAMS = dict(objective='regression', learning_rate=0.05, num_leaves=7, min_data_in_leaf=5, feature_fraction=0.9, lambda_l2=1.0,
-                  verbose=-1, num_threads=2, seed=1)
-LGB_ROUNDS = 300
+LGB_BASE = dict(objective='regression', learning_rate=0.05, feature_fraction=0.9, lambda_l2=1.0, verbose=-1, num_threads=2, seed=1)
+# settings tried on the selection origins (weekly model: about 100 to 160 rows per brand; order model: about 40,000 to 70,000 orders)
+LGB_WEEKLY_GRID = [dict(num_leaves=3, min_data_in_leaf=10, rounds=100), dict(num_leaves=3, min_data_in_leaf=10, rounds=300),
+                   dict(num_leaves=7, min_data_in_leaf=10, rounds=100), dict(num_leaves=7, min_data_in_leaf=5, rounds=300)]
+LGB_ORDER_GRID = [dict(num_leaves=15, min_data_in_leaf=40, rounds=300), dict(num_leaves=63, min_data_in_leaf=20, rounds=300)]
+LGB_ORDER_FEATS = ['outlet_code', 'chilled', 'brand_code', 'dow', 'iso_week', 't_years', 'pay0', 'pay12', 'monsoon', 's1', 'c1'] + ['ramp_' + f for f in T2A.FESTS]
+ARIMA_ORDERS = [(0, 0, 0), (1, 0, 0), (1, 0, 1)]      # error structure chosen by AIC inside each training window
+DAILY_NUM = ['t_years', 'pay0', 'pay12', 'monsoon', 's1', 'c1']
 
 # key: (name, family, what the model is given)
 MODELS = {
@@ -48,12 +53,14 @@ MODELS = {
     'last_year': ('Same week of the previous year', 'Baseline', 'weekly totals, operating days'),
     'ets': ('Damped exponential smoothing', 'Time series', 'weekly totals, operating days'),
     'theta': ('Theta method', 'Time series', 'weekly totals, operating days'),
-    'regarima': ('Regression with AR(1) errors', 'Time series', 'weekly totals, weekly calendar features'),
+    'regarima': ('Regression with ARMA errors', 'Time series', 'weekly totals, weekly calendar features'),
     'weekly_ols': ('Weekly calendar regression', 'Statistical regression', 'weekly totals, weekly calendar features'),
+    'daily_glm': ('Daily calendar regression per depot and brand', 'Statistical regression', 'daily totals, daily calendar'),
     'lgbm': ('LightGBM on weekly calendar features', 'Machine learning', 'weekly totals, weekly calendar features'),
-    'bench': ('Benchmark schedule model', 'Bottom-up', 'single orders, daily calendar'),
-    'bu_fixed': ('Order schedule x volume per order (constants as submitted)', 'Bottom-up', 'single orders, daily calendar'),
-    'bu_strict': ('Order schedule x volume per order (constants from training data)', 'Bottom-up', 'single orders, daily calendar'),
+    'bu_lgbm': ('Bottom-up order LightGBM', 'Machine learning', 'single orders, daily calendar'),
+    'bench': ('Simple schedule model', 'Bottom-up', 'single orders, daily calendar'),
+    'bu_fixed': ('Bottom-up order regression, hand-set constants (earlier draft)', 'Bottom-up', 'single orders, daily calendar'),
+    'bu_strict': ('Bottom-up order regression', 'Bottom-up', 'single orders, daily calendar'),
 }
 WEEKLY_MODELS = ['recent8', 'last_year', 'ets', 'theta', 'regarima', 'weekly_ols', 'lgbm']
 EXTRA = ['iso_year', 'iso_week', 'dow', 'is_operating']      # calendar columns added to the cleaned history for convenience
@@ -113,8 +120,18 @@ def prepare(raw, hist):
     wk, grid = weekly_tables(hist, raw['cal'])
     o = BENCH.orders_history(raw['dtr'], raw['dte'])
     c, wk_b, fests = BENCH.calendar_features(raw['cal'])
-    return dict(hist=hist, cal=raw['cal'], outlets=raw['outlets'], wk=wk, grid=grid,
+    return dict(hist=hist, cal=raw['cal'], outlets=raw['outlets'], wk=wk, grid=grid, daily=daily_panel(hist, raw['cal']),
                 bench=dict(daily=BENCH.daily_panel(o, c), W=BENCH.weekly_actuals(o, c), c=c, wk=wk_b, fests=fests))
+
+
+def daily_panel(hist, cal):
+    """Operating days x 6 series with the total (v) and chilled (ch) volume of the day and the daily calendar features."""
+    h = core(hist[hist.order_volume_m3.notna()]).copy()
+    h['ch'] = np.where(h.temp_requirement == 'chilled', h.order_volume_m3, 0.0)
+    d = h.groupby(['order_date', 'depot', 'brand']).agg(v=('order_volume_m3', 'sum'), ch=('ch', 'sum')).reset_index().rename(columns={'order_date': 'date'})
+    C = T2A.calendar_features(cal); C = C[C.is_operating == 1]
+    series = d[['depot', 'brand']].drop_duplicates()
+    return C.merge(series, how='cross').merge(d, on=['date', 'depot', 'brand'], how='left').fillna({'v': 0.0, 'ch': 0.0})
 
 
 # ---------------------------------------------------------------------------------------------- weekly candidates
@@ -135,18 +152,41 @@ def _ols_fit_predict(past, target, y):
     return out, n_par
 
 
-def _lgbm_fit_predict(past, target, y):
+def _lgbm_fit_predict(past, target, y, cfg=None):
+    """Gradient boosted trees on weekly calendar features, one model per brand, on volume per operating day like the
+    other weekly candidates."""
+    cfg = dict(LGB_WEEKLY_GRID[0] if cfg is None else cfg); rounds = cfg.pop('rounds')
     out = np.zeros(len(target))
     for b, h in past.groupby('brand'):
         sel = (target.brand == b).values
+        h = h[h.op_days > 0]
         if sel.any() and h[y].sum() > 0:
-            out[sel] = lgb.train(LGB_PARAMS, lgb.Dataset(h[LGB_FEATS], h[y]), LGB_ROUNDS).predict(target.loc[sel, LGB_FEATS])
+            booster = lgb.train({**LGB_BASE, **cfg}, lgb.Dataset(h[LGB_FEATS], h[y] / h.op_days), rounds)
+            out[sel] = booster.predict(target.loc[sel, LGB_FEATS]) * target.loc[sel, 'op_days'].values
     return np.clip(out, 0, None)
 
 
-def weekly_forecasts(past, fut, y, clock=None):
+def _arima_forecast(per, X, Xf, steps, diag):
+    """Regression on weekly calendar features with ARMA errors; the error structure with the lowest AIC is used."""
+    best = None
+    for order in ARIMA_ORDERS:
+        try:
+            r = ARIMA(per, exog=X, order=order, trend='ct').fit()
+        except Exception:
+            continue
+        converged = bool(getattr(r, 'mle_retvals', None) is None or r.mle_retvals.get('converged', True))
+        if best is None or r.aic < best[0]:
+            best = (r.aic, order, r, converged)
+    diag['arima_fits'] = diag.get('arima_fits', 0) + 1
+    diag['arima_not_converged'] = diag.get('arima_not_converged', 0) + (0 if best[3] else 1)
+    diag[f'arima_order_{best[1]}'] = diag.get(f'arima_order_{best[1]}', 0) + 1
+    return np.asarray(best[2].forecast(steps, exog=Xf))
+
+
+def weekly_forecasts(past, fut, y, clock=None, lgb_cfg=None, diag=None):
     """All weekly candidates for the rows of fut (the forecast weeks of every series), fitted on past only."""
     clock = {} if clock is None else clock
+    diag = {} if diag is None else diag
     P = {k: np.zeros(len(fut)) for k in WEEKLY_MODELS}
 
     def timed(key, fn):
@@ -166,9 +206,9 @@ def weekly_forecasts(past, fut, y, clock=None):
         P['last_year'][sel] = timed('last_year', lambda: np.nan_to_num(ly.reindex(f.widx.values - 52).values, nan=per[-8:].mean()) * op_f)
         P['ets'][sel] = timed('ets', lambda: np.asarray(ExponentialSmoothing(per, trend='add', damped_trend=True).fit().forecast(steps)) * op_f)
         P['theta'][sel] = timed('theta', lambda: np.asarray(ThetaModel(per, period=1, deseasonalize=False).fit().forecast(steps)) * op_f)
-        P['regarima'][sel] = timed('regarima', lambda: np.asarray(ARIMA(per, exog=hh[WEEKLY_X].values, order=(1, 0, 0), trend='ct').fit().forecast(steps, exog=f[WEEKLY_X].values)) * op_f)
+        P['regarima'][sel] = timed('regarima', lambda: _arima_forecast(per, hh[WEEKLY_X].values, f[WEEKLY_X].values, steps, diag) * op_f)
     P['weekly_ols'] = timed('weekly_ols', lambda: _ols_fit_predict(past, fut, y)[0])
-    P['lgbm'] = timed('lgbm', lambda: _lgbm_fit_predict(past, fut, y))
+    P['lgbm'] = timed('lgbm', lambda: _lgbm_fit_predict(past, fut, y, lgb_cfg))
     return {k: np.clip(v, 0, None) for k, v in P.items()}
 
 
@@ -217,7 +257,7 @@ def _constants(peaks=None, half_life='keep'):
 
 def bottom_up(D, origin, weeks, strict, half_life=1.0, dates=None, return_model=False):
     """Order schedule x expected volume per order, fitted on orders dated before the origin. strict = the three constants
-    of the model are computed from the training data (and half_life is the value passed in); otherwise as submitted."""
+    of the model are computed from the training data (and half_life is the value passed in); otherwise the hand-set constants of the earlier draft."""
     start = pd.Timestamp(origin).strftime('%Y-%m-%d')
     end = (pd.Timestamp(origin) + pd.Timedelta(days=7 * weeks - 1)).strftime('%Y-%m-%d')
     train = D['hist'][D['hist'].order_date < start]
@@ -234,6 +274,82 @@ def bottom_up(D, origin, weeks, strict, half_life=1.0, dates=None, return_model=
     return (f, m) if return_model else f
 
 
+def lgbm_weekly(D, origin, weeks, cfg):
+    """The weekly LightGBM candidate alone (used for tuning its settings on the selection origins)."""
+    wk, grid = D['wk'], D['grid']
+    w0 = int(wk[wk.week_start == origin].widx.iloc[0])
+    past, fut = grid[grid.widx < w0], grid[(grid.widx >= w0) & (grid.widx < w0 + weeks)].copy().reset_index(drop=True)
+    assert past.week_start.max() < origin, 'time cut violated'
+    fut['total'] = _lgbm_fit_predict(past, fut, 'v', cfg)
+    fresh = (fut.brand == 'Fresh').values
+    fut['chilled'] = 0.0
+    fut.loc[fresh, 'chilled'] = np.minimum(_lgbm_fit_predict(past[past.brand == 'Fresh'], fut[fresh], 'ch', cfg), fut.total[fresh])
+    return fut[KEYS + ['total', 'chilled']]
+
+
+def daily_regression(D, origin, weeks):
+    """Poisson regression (log link) of the daily volume of each depot and brand on the daily calendar: weekday, trend,
+    payday, monsoon, annual cycle and one ramp per festival, the calendar features of the bottom-up model without any
+    outlet information. Style also gets the peak weeks found in the training data."""
+    import statsmodels.api as sm
+    start = pd.Timestamp(origin).strftime('%Y-%m-%d'); end = (pd.Timestamp(origin) + pd.Timedelta(days=7 * weeks - 1)).strftime('%Y-%m-%d')
+    P = D['daily']; train, fut = P[P.date < start], P[(P.date >= start) & (P.date <= end)].copy()
+    assert train.date.max() < start, 'time cut violated'
+    peaks = style_peak_weeks(D['hist'][D['hist'].order_date < start], D['cal'], origin)
+    fut['total'], fut['chilled'] = 0.0, 0.0
+    n_par = 0
+
+    def design(g, dows, ramps, weeks_):
+        cols = [np.ones(len(g))] + [(g.dow.values == w).astype(float) for w in dows[1:]] + [g[c].values.astype(float) for c in DAILY_NUM + ramps]
+        return np.column_stack(cols + [(g.iso_week.values == w).astype(float) for w in weeks_])
+
+    for (d, b), h in train.groupby(['depot', 'brand']):
+        sel = ((fut.depot == d) & (fut.brand == b)).values
+        for y, col in [('v', 'total'), ('ch', 'chilled')]:
+            if h[y].sum() == 0:
+                continue
+            dows = [w for w, m in h.groupby('dow')[y].mean().items() if m > 0]          # weekdays with no volume are forecast as 0
+            hh = h[h.dow.isin(dows)]
+            ramps = ['ramp_' + f for f in T2A.FESTS if (hh['ramp_' + f] != 0).any()]
+            wk_ = [w for w in (peaks if b == 'Style' else ()) if (hh.iso_week == w).any()]
+            res = sm.GLM(hh[y].values, design(hh, dows, ramps, wk_), family=sm.families.Poisson()).fit()
+            n_par += len(res.params)
+            f = fut[sel]; ok = f.dow.isin(dows).values
+            pred = np.zeros(len(f)); pred[ok] = res.predict(design(f[ok], dows, ramps, wk_))
+            fut.loc[sel, col] = pred
+    fut['chilled'] = np.minimum(fut.chilled, fut.total)
+    out = fut.groupby(KEYS)[['total', 'chilled']].sum().reset_index()
+    out.attrs['n_parameters'] = n_par
+    return out
+
+
+def _order_features(X, outlets):
+    X = X.copy()
+    X['outlet_code'] = X.outlet_id.map({o: i for i, o in enumerate(sorted(outlets.outlet_id))}).astype(int)
+    X['brand_code'] = X.brand.map({'Fresh': 0, 'Style': 1, 'Tech': 2}).astype(int)
+    X['chilled'] = (X.temp_requirement == 'chilled').astype(int)
+    return X
+
+
+def order_lgbm(D, origin, weeks, model, cfg=None):
+    """The bottom-up model with its volume regressions replaced by gradient boosted trees: the same expected orders
+    (schedule of the fitted bottom-up model) and the same daily calendar features, with free interactions."""
+    cfg = dict(LGB_ORDER_GRID[0] if cfg is None else cfg); rounds = cfg.pop('rounds')
+    start = pd.Timestamp(origin).strftime('%Y-%m-%d'); end = (pd.Timestamp(origin) + pd.Timedelta(days=7 * weeks - 1)).strftime('%Y-%m-%d')
+    cal = D['cal']; C = T2A.calendar_features(cal)
+    train = core(D['hist'][(D['hist'].order_date < start) & D['hist'].order_volume_m3.notna()])
+    assert train.order_date.max() < start, 'time cut violated'
+    X = _order_features(train.merge(C, left_on='order_date', right_on='date', how='left'), D['outlets'])
+    z = np.log(X.order_volume_m3.values)
+    booster = lgb.train({**LGB_BASE, **cfg}, lgb.Dataset(X[LGB_ORDER_FEATS], z, categorical_feature=['outlet_code']), rounds)
+    smear = float(np.exp(z - booster.predict(X[LGB_ORDER_FEATS])).mean())
+    S = model.schedule(cal[(cal.date >= start) & (cal.date <= end)], D['outlets'])
+    F = _order_features(S.merge(C, left_on='order_date', right_on='date', how='left'), D['outlets'])
+    F['total'] = np.exp(booster.predict(F[LGB_ORDER_FEATS])) * smear * F.expected_count
+    F['chilled'] = np.where(F.temp_requirement == 'chilled', F.total, 0.0)
+    return F.groupby(KEYS)[['total', 'chilled']].sum().reset_index()
+
+
 def benchmark(D, origin, weeks):
     B = D['bench']
     w0 = int(B['wk'][B['wk'].start == origin].widx.iloc[0])
@@ -242,10 +358,11 @@ def benchmark(D, origin, weeks):
 
 
 # ---------------------------------------------------------------------------------------------- one origin, all candidates
-def run_origin(D, origin, weeks=HORIZON, half_life=1.0, models=None, clock=None, strict_forecast=None):
+def run_origin(D, origin, weeks=HORIZON, half_life=1.0, models=None, clock=None, strict=None, cfg=None, diag=None):
     """Forecast rows (6 series x weeks) with the actual volumes and one pair of columns per candidate."""
     models = list(MODELS) if models is None else models
     clock = {} if clock is None else clock
+    cfg = cfg or {}
     wk, grid = D['wk'], D['grid']
     w0 = int(wk[wk.week_start == origin].widx.iloc[0])
     past, fut = grid[grid.widx < w0], grid[(grid.widx >= w0) & (grid.widx < w0 + weeks)].copy().reset_index(drop=True)
@@ -253,16 +370,20 @@ def run_origin(D, origin, weeks=HORIZON, half_life=1.0, models=None, clock=None,
     R = fut[KEYS + ['widx', 'week_start', 'op_days', 'max_ramp', 'v', 'ch']].copy()
     R.insert(0, 'origin', origin); R['h'] = R.widx - w0 + 1
     if any(k in models for k in WEEKLY_MODELS):
-        tot = weekly_forecasts(past, fut, 'v', clock)
+        tot = weekly_forecasts(past, fut, 'v', clock, cfg.get('lgbm'), diag)
         fresh = (fut.brand == 'Fresh').values
-        chl = weekly_forecasts(past[past.brand == 'Fresh'], fut[fresh], 'ch')
+        chl = weekly_forecasts(past[past.brand == 'Fresh'], fut[fresh], 'ch', None, cfg.get('lgbm'))
         for k in WEEKLY_MODELS:
             if k in models:
                 R[k + '_total'] = tot[k]
                 R[k + '_chilled'] = 0.0
                 R.loc[fresh, k + '_chilled'] = np.minimum(chl[k], tot[k][fresh])
+    if strict is None and any(k in models for k in ('bu_strict', 'bu_lgbm')):
+        t0 = time.perf_counter(); strict = bottom_up(D, origin, weeks, strict=True, half_life=half_life, return_model=True)
+        clock['bu_strict'] = clock.get('bu_strict', 0.0) + time.perf_counter() - t0
     for k, fn in [('bench', lambda: benchmark(D, origin, weeks)), ('bu_fixed', lambda: bottom_up(D, origin, weeks, strict=False)),
-                  ('bu_strict', lambda: strict_forecast if strict_forecast is not None else bottom_up(D, origin, weeks, strict=True, half_life=half_life))]:
+                  ('daily_glm', lambda: daily_regression(D, origin, weeks)), ('bu_strict', lambda: strict[0]),
+                  ('bu_lgbm', lambda: order_lgbm(D, origin, weeks, strict[1], cfg.get('bu_lgbm')))]:
         if k in models:
             t0 = time.perf_counter(); f = fn(); clock[k] = clock.get(k, 0.0) + time.perf_counter() - t0
             f = f.rename(columns={'total': k + '_total', 'chilled': k + '_chilled'})[KEYS + [k + '_total', k + '_chilled']]

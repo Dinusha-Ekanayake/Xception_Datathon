@@ -14,3 +14,4 @@ catboost_info/
 
 # v5 Task 2A: cleaned data is derived from the confidential competition data and stays local
 v5_task2a/data_clean/
+v5_task2a/*_preview.html
