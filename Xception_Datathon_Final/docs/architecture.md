@@ -4,7 +4,7 @@ Three parts, one per task. Each has a diagram of the model, the preprocessing th
 
 ## 1. Task 1: service time and lateness (Hybrid Monte Carlo and LightGBM ensemble)
 
-![Task 1 architecture](architecture_diagram.png)
+![Task 1 architecture](architecture_diagrams/task1_architecture.png)
 
 Two models look at the same planned delivery in different ways and their answers are blended. A route simulator replays every route 500 times and carries delays from stop to stop; a LightGBM model learns the same two targets directly from 47 features that are known before the truck leaves.
 
@@ -14,7 +14,7 @@ Two models look at the same planned delivery in different ways and their answers
 
 ## 2. Task 2A: weekly demand (bottom-up order regression)
 
-![Task 2A model](task2a_model_flow.png)
+![Task 2A model](architecture_diagrams/task2a_highlevel_architecture.png)
 
 | Stage | What happens | Code |
 |---|---|---|
@@ -31,9 +31,9 @@ Two models look at the same planned delivery in different ways and their answers
 
 Plain view and technical view of the same method:
 
-![Task 2B, plain view](task2b_flow_highlevel.png)
+![Task 2B, plain view](architecture_diagrams/task2b_highlevel_architecture.png)
 
-![Task 2B, technical view](task2b_flow_technical.png)
+![Task 2B, technical view](architecture_diagrams/task2b_technical_flow_diagram.png)
 
 | Stage | What happens | Code |
 |---|---|---|
@@ -55,3 +55,13 @@ All three run as batch jobs on a normal CPU from the packages in `requirements.t
 | Task 2A forecast | Weekly | The order history and the calendar of the next 10 weeks | Total and chilled volume per depot, brand and week. Used to plan vehicles, drivers and refrigerated capacity |
 | Task 2B allocation | On a peak or short-fleet day, after orders close | The orders of the day and the fleet status | A trip sheet and the list of postponed orders with reasons, after the rule checker passes |
 | Monitoring | Weekly | Recorded actual times and new orders | Task 1 error against the holdout figures; Task 2A error against the 3% of the backtest. A model is retrained when its error drifts |
+
+## 5. Diagram files
+
+The diagrams of the three tasks are also provided as separate image files in `architecture_diagrams/`:
+
+- `task1_architecture.png`: Task 1, high-level activity diagram
+- `task2a_highlevel_architecture.png` and `task2a_technical_flow_diagram.png`: Task 2A, plain and technical view
+- `task2b_highlevel_architecture.png` and `task2b_technical_flow_diagram.png`: Task 2B, plain and technical view
+
+The production deployment and monthly retraining of the Task 1 model are described in `deployment.md`.

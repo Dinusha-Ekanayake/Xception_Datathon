@@ -6,7 +6,7 @@
 
 **Model.** A Hybrid Monte Carlo–LightGBM Ensemble. Two models look at the same delivery in different ways, and their answers are blended.
 
-![Architecture](architecture_diagram.png)
+![Architecture](architecture_diagrams/task1_architecture.png)
 
 ---
 
@@ -70,7 +70,7 @@
 | Late deliveries caught | 488 of 678 |
 | False alarms | 95 |
 
-![Comparison](model_comparison_table.png)
+![Comparison](Task1_model_comparison_table.png)
 
 **No overfitting.** Results on unseen data are close to results on training data:
 

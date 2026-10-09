@@ -2,7 +2,7 @@
 
 **Purpose.** Each afternoon, dispatchers plan tomorrow's routes. The model checks every stop on that plan and flags the ones likely to arrive late, so dispatchers can fix the plan before the trucks leave. It is retrained every month on all deliveries to date, and a new version goes live only if it scores at least as well as the current one on the most recent month (§8).
 
-**What goes live:** the parallel model, `parallel_model/task1_parallel_model.joblib` (9.7 MB). It loads into one `ParallelModel` object, defined in `parallel_model/parallel_model.py`, which holds two complete models:
+**What goes live:** the parallel model, `models/task1_parallel_model.joblib` (9.7 MB). It loads into one `ParallelModel` object, defined in `parallel_model.py`, which holds two complete models:
 
 | Part | Used when | Holdout late log-loss | Late caught (of 678) | Holdout service MAE |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ The service runs these first and **fails loudly** rather than producing quietly 
 
 - **One Docker container** with:
   - Python, plus `lightgbm`, `scikit-learn`, `pandas`, `numpy` and `joblib` pinned to the **exact versions used for training**. A joblib file is a pickle, and loading it with different library versions can fail or change results.
-  - the model code: `parallel_model/parallel_model.py` and `parallel_model/mc_task1.py`;
+  - the model code: `parallel_model.py` and `mc_task1.py`;
   - entry points: `api.py`, `score_day.py` (morning re-score) and `retrain.py`.
 - **The model file is not baked into the image.** The container downloads it at startup from the registry, using the tag in `champion.txt`. Promoting or rolling back a model therefore needs no rebuild.
 - **Load models only from the trusted registry.** `joblib.load` unpickles the file, and unpickling can run arbitrary code. Write access to the registry bucket is limited to the retrain job, and the API never accepts a model file or path from a request.
@@ -197,7 +197,7 @@ The service runs these first and **fails loudly** rather than producing quietly 
 - **Early:** after a big change (new depot, new routes, new districts), or when monitoring alerts persist (§10).
 
 ### 8.2 Pipeline
-The steps match notebook sections 6–9 of `parallel_model/Task1_Parallel_Model.ipynb`. For production they are moved from the notebook into a `retrain.py` script that calls the same functions.
+The steps match notebook sections 6–9 of part 1 of `Xception_FinalNotebook.ipynb`. For production they are moved from the notebook into a `retrain.py` script that calls the same functions.
 
 ```
  all actuals to date  +  latest reference tables (outlets, calendar, road feed, traffic, allowance)
@@ -232,7 +232,7 @@ The steps match notebook sections 6–9 of `parallel_model/Task1_Parallel_Model.
  [8] promote: update champion.txt → the service picks it up on its next start
 ```
 
-**Vocabulary note:** the outlet and district lists are rebuilt from `outlets.csv` and `district_travel.csv` at every retrain, so new outlets and districts are learned automatically. The vehicle list is **hard-coded** to VEH001–VEH060 (`parallel_model/mc_task1.py:135`). Before the first production retrain, change it to come from the vehicles in the training data, or a new vehicle will never get its own learned pattern.
+**Vocabulary note:** the outlet and district lists are rebuilt from `outlets.csv` and `district_travel.csv` at every retrain, so new outlets and districts are learned automatically. The vehicle list is **hard-coded** to VEH001–VEH060 (`mc_task1.py:135`). Before the first production retrain, change it to come from the vehicles in the training data, or a new vehicle will never get its own learned pattern.
 
 **Cost:** the notebook ran end to end in **22.1 min** on a CPU, including the out-of-fold runs for both the primary and fallback models. The final refit of both models alone takes about 2 min.
 
@@ -339,7 +339,7 @@ An alert that persists triggers an **early retrain** using the same pipeline and
 ## 13. Go-live checklist
 
 - [ ] `retrain.py` and `score_day.py` extracted from notebook §§6–9, giving the same holdout numbers as the notebook
-- [ ] Docker image built with pinned library versions; the model loads and reproduces `parallel_model/submission_task1.csv`
+- [ ] Docker image built with pinned library versions; the model loads and reproduces `submissions/submission_task1.csv`
 - [ ] `refresh_tables` in place and tested on a date after 2026-06-28
 - [ ] Vehicle vocabulary built from the data instead of hard-coded VEH001–VEH060 (§8.2)
 - [ ] Data checks (§6) in place, each with a test case

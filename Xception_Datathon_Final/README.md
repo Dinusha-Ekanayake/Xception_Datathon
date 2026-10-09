@@ -10,9 +10,9 @@ This folder is our Datathon submission. It predicts the service time and the lat
 | Model files | `models/task1_parallel_model.joblib` (Task 1), `models/task2a_model.joblib` (Task 2A). Task 2B has no trained model |
 | Prediction files | `submissions/submission_task1.csv`, `submissions/submission_task2a.csv` |
 | Peak day allocation and policy | `submissions/submission_task2b.csv`, `docs/task2b_policy.md` (one page, also as PDF), `docs/task2b_trip_sheet.md`, `docs/task2b_appendix.md` |
-| Architecture diagrams | `docs/architecture.md` with the diagrams of the three tasks and the deployment approach |
+| Architecture diagrams | `docs/architecture.md` with the diagrams of the three tasks and the deployment approach; the diagram files are in `docs/architecture_diagrams/`; Task 1 deployment and retraining in `docs/deployment.md` |
 | Data preprocessing document | `docs/data_preprocessing.md` |
-| AI tool disclosure | `docs/ai_tool_disclosure.md` |
+| AI tool disclosure | `docs/Xception_Datathon_AIdisclosure.pdf` |
 | Demo video | Unlisted YouTube link, submitted with the form |
 
 ## What is where
