@@ -64,5 +64,5 @@ The last cell of the final notebook needs only the files in `models/` and the te
 
 - **How the final notebook was produced.** Part 1 (Task 1) was executed by the team member who built that model, on their machine. Parts 2 to 4 were executed in a second session. The notebook keeps the outputs of both runs.
 - **Self-contained.** The notebook needs only this folder and the competition data. The comparison in part 1, section 8 reads the saved results of our earlier Task 1 models from `task1_earlier_results/` (`significance_rows.csv`, `comparison_practical.csv`, `task1_mc_model.joblib`). The Task 1 model code is in `mc_task1.py` and `parallel_model.py`.
-- **Supporting notebooks** are included as executed. `Xception_EDA.ipynb` and `Xception_Experiments.ipynb` belong to our earlier Task 1 approach and call that blend "final"; the submitted Task 1 model is the one in the final notebook.
+- **Supporting notebooks** are included as executed. `Xception_EDA.ipynb` and `Xception_Experiments.ipynb` belong to our first Task 1 approach; a note at the top of each says that "final" in them means the model of that approach. The submitted Task 1 model is the one in the final notebook.
 - **Task 2B.** The allocation file was produced by `src/task2b.py`; the final notebook checks it and does not solve it again.
