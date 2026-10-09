@@ -37,12 +37,13 @@ The notebook reads the code and data of `../datathon_final_v4` and the organiser
 
 ## Adopting the plan
 
-Replacing the allocation alone would leave the package inconsistent, because several documents describe the submitted plan. To adopt it:
+Replacing the allocation alone would leave the package inconsistent, because the training script and several documents describe the submitted plan. To adopt it:
 
-1. Replace `submissions/submission_task2b.csv` with the file of this folder.
+1. Keep a copy of the submitted allocation (for example as `models/task2b_volume_first.csv`), then replace `submissions/submission_task2b.csv` with the file of this folder.
 2. Replace `docs/task2b_policy.md` with `task2b_policy_improved.md` and regenerate its PDF (it fits one page).
-3. Copy `task2b_reefers.py` into `src/` and bring sections 3 to 5 of the notebook into section 10 of the final notebook.
-4. Update the appendix, the trip sheet, the README, the architecture page, the final notebook text and the demo slides where they quote the figures below.
+3. Copy `task2b_reefers.py` into `src/` (it imports only numpy, pandas and OR-Tools) and have `run_task2b` in `train.py` write this plan. That function writes the allocation file, `models/task2b_trips.csv`, `models/task2b_timeline.csv` and `models/task2b_solution_info.json`, so a later run of `train.py` would otherwise restore the submitted plan.
+4. If the final notebook is to recompute the plan, add the cells of this notebook to its section 10 (next section).
+5. Update the appendix, the trip sheet, the README, the architecture page, the final notebook text and the demo slides where they quote the figures below.
 
 | Figure | Submitted plan | This plan |
 |---|---|---|
@@ -53,6 +54,33 @@ Replacing the allocation alone would leave the package inconsistent, because sev
 | Chilled volume returning the next day | 50.67 m³ | 57.29 m³ |
 | Cost of our choices against the seven rules alone | 2 orders, 9.76 m³ | 2 orders, 16.38 m³ |
 | Ambient trips and vehicles | best found | proven minimal by counting (notebook, section 8) |
+
+## Adding the cells to the final notebook
+
+The cells are written to run from this folder. To move them into `Xception_FinalNotebook.ipynb`:
+
+- **Which cells.** Sections 2 to 5, after the last cell of section 10. Section 2 belongs with them: it defines the clock functions (`clock_of`, `late_of`, `show_clock`) that sections 4 and 5 call. Sections 6 to 8 can follow in the same order.
+- **First code cell.** It sets the paths of this folder and should not be copied. The final notebook already defines `CFG`, `inp`, `S`, `AV`, `DT`, `task2b`, `task2b_checker` and `yn` with the same meaning. The lines below supply the rest.
+- **The comparison.** `submitted` has to remain the allocation of v4.1, read from the copy kept in step 1. Read from `submissions/` after the replacement, it would be the new plan compared with itself.
+- **Files.** Section 4 writes `submission_task2b.csv` into the folder `HERE`. In the package that is the job of `train.py`, so the line can go once step 3 is done. Section 5 runs the organisers' `check_allocation.py` from the folder `ROOT`. That checker is not part of the package, so its row has to be skipped where the file is absent.
+- **Table of cases.** Section 10 of the final notebook labels one row of its table "Rules 1 and 2 (submitted plan)". That row is the plan with the most volume (130.96 m³), which would no longer be the submitted one.
+- **Names.** No variable of these cells replaces one that the final notebook reads after section 10.
+
+```python
+import subprocess
+from src import task2b_reefers as R
+SA, V = inp['SA'], inp['V']
+chilled = S.temp_requirement == 'chilled'
+CH, RE = S[chilled], AV[AV.temp == 'reefer']
+required = S[(S.deferred_yesterday == 1) | (chilled & (S.parking_constraint == 'van_only'))].order_ref.tolist()
+required_chilled = [r for r in required if r in set(CH.order_ref)]
+volume = S.set_index('order_ref').order_volume_m3
+submitted = pd.read_csv(CFG.MODELS_DIR / 'task2b_volume_first.csv', dtype=str, keep_default_na=False)
+HERE = str(CFG.SUB_DIR)             # folder the allocation is written to and read from
+ROOT = str(CFG.DATA_DIR.parent)     # folder of the organisers' check_allocation.py (it sits beside the data folder)
+```
+
+These lines and the cells of sections 2 to 5 were run together in a copy of the package's `src/` folder, with `inp`, `S`, `AV` and `DT` defined as in the final notebook. They gave the same tables and check results as this notebook and the same allocation file, byte for byte. They have not been run inside the final notebook itself, so it should be run from section 10 to its end once they are in.
 
 ## Limits
 
