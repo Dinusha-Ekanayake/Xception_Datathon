@@ -1,0 +1,76 @@
+{
+ "stages": {
+  "chilled": {
+   "count": [
+    19,
+    "OPTIMAL"
+   ],
+   "volume": [
+    130960,
+    "OPTIMAL"
+   ],
+   "trips": [
+    8,
+    "OPTIMAL"
+   ],
+   "vehicles": [
+    4,
+    "OPTIMAL"
+   ]
+  },
+  "ambient": {
+   "count": [
+    58,
+    "OPTIMAL"
+   ],
+   "priority": [
+    1052,
+    "OPTIMAL"
+   ],
+   "volume": [
+    187575,
+    "OPTIMAL"
+   ],
+   "trips": [
+    19,
+    "FEASIBLE"
+   ],
+   "vehicles": [
+    13,
+    "FEASIBLE"
+   ]
+  }
+ },
+ "forbidden_order_vehicle_pairs": {
+  "chilled": [],
+  "ambient": []
+ },
+ "served": 77,
+ "deferred": 8,
+ "reefer_timeline_stage": {
+  "status": "OPTIMAL",
+  "plans": 20,
+  "late_stops": 3,
+  "late_minutes": 127
+ },
+ "trips": 27,
+ "vehicles": 17,
+ "vehicles_by_temp": {
+  "ambient": 13,
+  "reefer": 4
+ },
+ "timeline": {
+  "stops": 77,
+  "stops_after_window_close": 3,
+  "late_on_ambient_vehicles": 0,
+  "late_on_first_trips": 0,
+  "late_on_reefer_second_trips": 3,
+  "late_minutes_min": 16,
+  "late_minutes_max": 87,
+  "late_orders": {
+   "S1-083": 16,
+   "S1-035": 24,
+   "S1-058": 87
+  }
+ }
+}

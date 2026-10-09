@@ -1,6 +1,6 @@
 # Task 1 Notebook Walkthrough
 
-*How our data science team explains `Task1_Parallel_Model.ipynb` to the rest of the business.*
+*How our data science team explains part 1 of `Xception_FinalNotebook.ipynb` to the rest of the business.*
 
 ---
 
@@ -37,4 +37,4 @@ When the model says "50% chance of being late", about half of those deliveries r
 - **A single LightGBM and our earlier sequential design:** our model matches or beats both.
 - **A heavier three-library model:** it scored slightly higher. Statistical tests show its lead on late/on-time calls isn't significant, and on service time it's about 3 seconds per delivery. It has a small real edge on probability quality. We chose our simpler model, because it needs one library instead of three and is easier to explain and run.
 
-**The final result (sections 9–10).** The final model was retrained on all the data and saved as one file. It predicts all 5,014 test orders in about 11 seconds, and a single route in a fraction of a second. These predictions are in `submission_task1.csv`. The last cell of the notebook loads the saved model and prints a real route's inputs next to its predictions, so anyone can see it working.
+**The final result (section 9, and part 4 of the notebook).** The final model was retrained on all the data and saved as one file. It predicts all 5,014 test orders in about 11 seconds, and a single route in a fraction of a second. These predictions are in `submissions/submission_task1.csv`. The last cell of the notebook loads the saved model and prints a real route's inputs next to its predictions, so anyone can see it working.

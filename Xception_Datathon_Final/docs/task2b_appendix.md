@@ -1,6 +1,6 @@
 # Task 2B: supporting material for the policy
 
-Referenced from `task2b_policy.md`; the trip sheet is `task2b_trip_sheet.md`. The same material is computed in the final notebook, section 10. Every figure is in a saved file: `models/task2b_bounds.json` (written by `python -m src.task2b_analysis`), `models/task2b_solution_info.json`, `models/task2b_trips.csv` and `models/task2b_timeline.csv` (written by `train.py`).
+Referenced from `task2b_policy.md`; the trip sheet is `task2b_trip_sheet.md`. The allocation is checked again in the final notebook, part 3. Every figure is in a saved file: `models/task2b_bounds.json` (written by `python -m src.task2b_analysis`), `models/task2b_solution_info.json`, `models/task2b_trips.csv` and `models/task2b_timeline.csv` (written when the allocation was solved with `src/task2b.py`).
 
 ## A. Bounds on the chilled orders
 
