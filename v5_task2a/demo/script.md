@@ -1,6 +1,6 @@
 # Task 2A demo segment: script and pictures
 
-Length: about 1 minute 45 seconds at a normal speaking pace (229 words, about 135 words per minute). One idea per picture. The order follows how we worked: problem, what we found in the data, the model that follows from it, how we tested it, the result, the limit.
+Length: about 1 minute 45 seconds at a normal speaking pace (230 words, about 135 words per minute). One idea per picture. The order follows how we worked: problem, what we found in the data, the model that follows from it, how we tested it, the result, the limit.
 
 | # | Time | Picture | What to say | Point at |
 |---|---|---|---|---|
