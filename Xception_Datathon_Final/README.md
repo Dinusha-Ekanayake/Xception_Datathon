@@ -10,7 +10,7 @@ This folder is our Datathon submission. It predicts the service time and the lat
 | Model files | `models/task1_parallel_model.joblib` (Task 1), `models/task2a_model.joblib` (Task 2A). Task 2B has no trained model |
 | Prediction files | `submissions/submission_task1.csv`, `submissions/submission_task2a.csv` |
 | Peak day allocation and policy | `submissions/submission_task2b.csv`, `docs/task2b_policy.md` (one page, also as PDF), `docs/task2b_trip_sheet.md`, `docs/task2b_appendix.md` |
-| Architecture diagrams | `docs/architecture.md` with the diagrams of the three tasks and the deployment approach; the diagram files are in `docs/architecture_diagrams/`; Task 1 deployment and retraining in `docs/deployment.md` |
+| Architecture diagrams | `docs/architecture.md`, which shows the five diagrams and the proposed deployment of all three tasks. The image files are `docs/architecture_diagrams/task1_architecture.png`, `docs/architecture_diagrams/task2a_highlevel_architecture.png`, `docs/architecture_diagrams/task2a_technical_flow_diagram.png`, `docs/architecture_diagrams/task2b_highlevel_architecture.png` and `docs/architecture_diagrams/task2b_technical_flow_diagram.png`. The Task 1 deployment in detail is in `docs/deployment.md` |
 | Data preprocessing document | `docs/data_preprocessing.md` |
 | AI tool disclosure | `docs/Xception_Datathon_AIdisclosure.pdf` |
 | Demo video | Unlisted YouTube link, submitted with the form |
@@ -46,6 +46,8 @@ This folder is our Datathon submission. It predicts the service time and the lat
 | `notebooks/Xception_Experiments.ipynb` | Experiments of our first approach to Task 1 (a three-library blend of two pipelines), which is the alternative the Task 1 comparison refers to, with hypothesis tests and robustness checks |
 | `notebooks/Xception_Task2A_ModelSelection.ipynb` | Task 2A: eleven forecasting approaches compared on the same weeks, tests, residual analysis, cost |
 | `notebooks/Xception_Task2B_Alternatives.ipynb` | Task 2B: alternative allocations and what each choice costs |
+
+Each notebook is also saved as an HTML file with the same name beside it (`Xception_FinalNotebook.html`, and one HTML file per notebook in `notebooks/`). The HTML files open in a browser and show every cell with its outputs, so the notebooks can be read without running anything.
 
 ## How to run
 

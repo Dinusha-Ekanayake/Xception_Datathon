@@ -1,6 +1,6 @@
 # Architecture
 
-Three parts, one per task. Each has a diagram of the model, the preprocessing that feeds it, and how it would be used.
+Three parts, one per task. Each has a diagram of the model, the preprocessing that feeds it, and how it would be used. Document and image names are given from this `docs/` folder; code and notebook paths are given from the top of the submission folder.
 
 ## 1. Task 1: service time and lateness (Hybrid Monte Carlo and LightGBM ensemble)
 
@@ -9,12 +9,16 @@ Three parts, one per task. Each has a diagram of the model, the preprocessing th
 Two models look at the same planned delivery in different ways and their answers are blended. A route simulator replays every route 500 times and carries delays from stop to stop; a LightGBM model learns the same two targets directly from 47 features that are known before the truck leaves.
 
 - Model, preprocessing, labels, split and blend: `task1_model_architecture.md`
-- Deployment: `task1_deployment_approach.md`
+- Deployment: `deployment.md`
 - Walkthrough of the notebook part in plain words: `task1_notebook_walkthrough.md`
 
 ## 2. Task 2A: weekly demand (bottom-up order regression)
 
-![Task 2A model](architecture_diagrams/task2a_highlevel_architecture.png)
+Plain view and technical view of the same model:
+
+![Task 2A, plain view](architecture_diagrams/task2a_highlevel_architecture.png)
+
+![Task 2A, technical view](architecture_diagrams/task2a_technical_flow_diagram.png)
 
 | Stage | What happens | Code |
 |---|---|---|
@@ -58,10 +62,15 @@ All three run as batch jobs on a normal CPU from the packages in `requirements.t
 
 ## 5. Diagram files
 
-The diagrams of the three tasks are also provided as separate image files in `architecture_diagrams/`:
+The diagrams shown above are these image files, with their paths from the `docs/` folder:
 
-- `task1_architecture.png`: Task 1, high-level activity diagram
-- `task2a_highlevel_architecture.png` and `task2a_technical_flow_diagram.png`: Task 2A, plain and technical view
-- `task2b_highlevel_architecture.png` and `task2b_technical_flow_diagram.png`: Task 2B, plain and technical view
+| Diagram | File |
+|---|---|
+| Task 1, high-level activity diagram | `architecture_diagrams/task1_architecture.png` |
+| Task 2A, plain view | `architecture_diagrams/task2a_highlevel_architecture.png` |
+| Task 2A, technical view | `architecture_diagrams/task2a_technical_flow_diagram.png` |
+| Task 2B, plain view | `architecture_diagrams/task2b_highlevel_architecture.png` |
+| Task 2B, technical view | `architecture_diagrams/task2b_technical_flow_diagram.png` |
+| Task 1, comparison of the models (shown in `task1_model_architecture.md`) | `Task1_model_comparison_table.png` |
 
-The production deployment and monthly retraining of the Task 1 model are described in `deployment.md`.
+The deployment of the Task 1 model, in brief and in detail, is in `deployment.md`.
