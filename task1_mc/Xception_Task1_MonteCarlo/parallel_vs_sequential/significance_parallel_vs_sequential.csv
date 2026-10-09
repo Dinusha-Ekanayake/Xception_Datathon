@@ -1,0 +1,5 @@
+Measure,Sequential advantage,95% CI (by day),p-value,Significant at 5%?
+Avg service error (min),-0.04101744001977077,"[-0.0780, -0.0126]",0.0026,yes
+Service within ±5 min (pts),0.07732456988208003,"[-0.4488, 0.6124]",0.8216,no
+Late/on-time correct (pts),-0.19331142470520007,"[-0.5546, 0.1909]",0.3288,no
+Late log-loss,0.004634615925113493,"[0.0011, 0.0084]",0.0134,yes

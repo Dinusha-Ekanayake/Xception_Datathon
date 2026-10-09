@@ -1,0 +1,52 @@
+[1] Out-of-fold predictions on the development period
+   OOF block 1/5: 2024-01-01..2024-05-27  rows=17458  40s
+   OOF block 2/5: 2024-05-28..2024-10-19  rows=17468  36s
+   OOF block 3/5: 2024-10-21..2025-03-14  rows=17335  29s
+   OOF block 4/5: 2025-03-15..2025-08-09  rows=17198  30s
+   OOF block 5/5: 2025-08-11..2026-01-02  rows=17262  31s
+   chosen weights (share given to the simulator): late 0.30, service 0.55
+ w_sim  late_logloss  svc_MAE
+  0.00        0.1510   4.0905
+  0.05        0.1501   4.0849
+  0.10        0.1495   4.0798
+  0.15        0.1489   4.0752
+  0.20        0.1486   4.0713
+  0.25        0.1484   4.0679
+  0.30        0.1483   4.0650
+  0.35        0.1483   4.0626
+  0.40        0.1484   4.0607
+  0.45        0.1486   4.0592
+  0.50        0.1489   4.0583
+  0.55        0.1493   4.0580
+  0.60        0.1497   4.0581
+  0.65        0.1501   4.0589
+  0.70        0.1505   4.0601
+  0.75        0.1510   4.0618
+  0.80        0.1515   4.0640
+  0.85        0.1520   4.0668
+  0.90        0.1527   4.0701
+  0.95        0.1535   4.0739
+  1.00        0.1543   4.0783
+
+[2] Hold-out 2026-01-03..2026-02-14
+   parallel dev fit 48s
+                       Model  Avg service error (min)  Service RMSE (min)  Service within ±5 min (%)  Late/on-time correct (%)  Late caught (of 678)  False alarms  Predicted late count  Late log-loss  Late AUC
+   Branch A alone: simulator                   3.7844              6.1895                    77.1119                   94.3940                   479            91              647.5700         0.1391    0.9695
+    Branch B alone: LightGBM                   3.7856              6.1751                    76.6093                   94.4133                   493           104              655.0366         0.1347    0.9744
+ PARALLEL (A and B averaged)                   3.7619              6.1453                    76.8800                   94.6259                   487            87              645.0416         0.1324    0.9752
+SEQUENTIAL (ours, A feeds B)                   3.8029              6.3791                    76.9573                   94.4326                   481            91              649.3884         0.1278    0.9771
+
+Paired tests (positive = sequential better):
+                    Measure  Sequential advantage    95% CI (by day)  p-value Significant at 5%?
+    Avg service error (min)               -0.0410 [-0.0780, -0.0126]   0.0026                yes
+Service within ±5 min (pts)                0.0773  [-0.4488, 0.6124]   0.8216                 no
+ Late/on-time correct (pts)               -0.1933  [-0.5546, 0.1909]   0.3288                 no
+              Late log-loss                0.0046   [0.0011, 0.0084]   0.0134                yes
+
+[4] Final parallel model on all training data
+   final fit 50s (+ dev out-of-fold weight search, done once), saved 7.4 MB
+   parallel test predictions: mean service 18.24, mean P(late) 0.2153
+   load + predict 5,014 test orders (median of 3): parallel 2.93s, sequential 2.75s
+            Model  Trained LightGBM models  Model file size (MB)  Final training (min)  Load + predict test set (s)
+         PARALLEL                        6                  7.36                  0.83                         2.93
+SEQUENTIAL (ours)                        6                  2.93                  3.78                         2.75

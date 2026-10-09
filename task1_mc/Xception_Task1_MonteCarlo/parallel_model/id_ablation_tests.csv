@@ -1,0 +1,4 @@
+measure,advantage of keeping IDs,95% CI (by day),p-value,significant?
+avg service error (min),0.10617599210742881,"[0.0585, 0.1546]",0.0,yes
+late/on-time correct (pts),0.019331142470520007,"[-0.2532, 0.2908]",0.9434,no
+late log-loss,-0.0001420304454564492,"[-0.0020, 0.0017]",0.868,no

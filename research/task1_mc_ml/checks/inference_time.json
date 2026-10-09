@@ -1,0 +1,15 @@
+{
+  "train_seconds_main_plus_fallback": 44.4,
+  "model_file_MB": 9.55,
+  "load_seconds": 0.215,
+  "full_test_5014_stops_seconds": 1.22,
+  "one_day_seconds": 0.104,
+  "one_day_stops": 135,
+  "single_route_model_ms_median": 29.8,
+  "single_route_model_ms_p95": 33.6,
+  "single_route_end_to_end_ms_median": 77.4,
+  "single_route_end_to_end_ms_p95": 101.8,
+  "routes_timed": 100,
+  "n_sim": 1000,
+  "cpu_note": "Windows laptop, 16 threads, LightGBM 4 threads; single run"
+}

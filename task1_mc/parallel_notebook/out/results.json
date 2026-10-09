@@ -1,0 +1,127 @@
+{
+  "weights": {
+    "late_sim": 0.5,
+    "service_sim": 0.55
+  },
+  "isotonic": false,
+  "holdout": {
+    "avg service error (min)": {
+      "Statistical baseline": 5.2347767253044655,
+      "Single LightGBM": 3.748041811498291,
+      "Sequential (simulator \u2192 LightGBM)": 3.8028989521526615,
+      "2-pipeline blend (heaviest)": 3.664412281815385,
+      "PARALLEL (ours)": 3.717953421302991
+    },
+    "service within \u00b15 min (%)": {
+      "Statistical baseline": 68.93485404987435,
+      "Single LightGBM": 77.01527160255172,
+      "Sequential (simulator \u2192 LightGBM)": 76.95727817514015,
+      "2-pipeline blend (heaviest)": 77.67253044654939,
+      "PARALLEL (ours)": 76.91861589019912
+    },
+    "late/on-time correct (%)": {
+      "Statistical baseline": 85.81094142663831,
+      "Single LightGBM": 94.4906243959018,
+      "Sequential (simulator \u2192 LightGBM)": 94.43263096849024,
+      "2-pipeline blend (heaviest)": 94.62594239319544,
+      "PARALLEL (ours)": 94.4906243959018
+    },
+    "late caught (of 678)": {
+      "Statistical baseline": 312.0,
+      "Single LightGBM": 495.0,
+      "Sequential (simulator \u2192 LightGBM)": 481.0,
+      "2-pipeline blend (heaviest)": 489.0,
+      "PARALLEL (ours)": 488.0
+    },
+    "false alarms": {
+      "Statistical baseline": 368.0,
+      "Single LightGBM": 102.0,
+      "Sequential (simulator \u2192 LightGBM)": 91.0,
+      "2-pipeline blend (heaviest)": 89.0,
+      "PARALLEL (ours)": 95.0
+    },
+    "predicted late count (actual 678)": {
+      "Statistical baseline": 1032.9546003739167,
+      "Single LightGBM": 668.5344190998219,
+      "Sequential (simulator \u2192 LightGBM)": 649.3883924535187,
+      "2-pipeline blend (heaviest)": 666.5046969748454,
+      "PARALLEL (ours)": 661.0351777314617
+    },
+    "late log-loss": {
+      "Statistical baseline": 0.3024918899625946,
+      "Single LightGBM": 0.13341417716168316,
+      "Sequential (simulator \u2192 LightGBM)": 0.12777730386630332,
+      "2-pipeline blend (heaviest)": 0.12525476588017495,
+      "PARALLEL (ours)": 0.13147933475770165
+    }
+  },
+  "fit": {
+    "service MAE (min)": {
+      "train (seen data)": 3.5463375316308907,
+      "cross-validation (unseen blocks)": 3.9934848287987017,
+      "holdout (unseen future)": 3.717953421302991
+    },
+    "service RMSE (min)": {
+      "train (seen data)": 5.5541973526520625,
+      "cross-validation (unseen blocks)": 6.547489759009628,
+      "holdout (unseen future)": 5.982265333623154
+    },
+    "late log-loss": {
+      "train (seen data)": 0.1249876236209338,
+      "cross-validation (unseen blocks)": 0.1475094348214058,
+      "holdout (unseen future)": 0.13147933475770165
+    },
+    "late AUC": {
+      "train (seen data)": 0.9850533532966392,
+      "cross-validation (unseen blocks)": 0.978452292802944,
+      "holdout (unseen future)": 0.9754939116225501
+    }
+  },
+  "tests": [
+    {
+      "measure": "avg service error (min)",
+      "blend advantage": 0.053541139487605645,
+      "95% CI": "[0.021, 0.086]",
+      "p-value": 0.0016,
+      "practical margin": "\u00b11",
+      "within margin (TOST 5%)": "yes",
+      "verdict": "significant, but inside the \u00b11 margin (negligible)"
+    },
+    {
+      "measure": "service within \u00b15 min (pts)",
+      "blend advantage": 0.7539145563502803,
+      "95% CI": "[0.289, 1.218]",
+      "p-value": 0.002,
+      "practical margin": "\u00b11",
+      "within margin (TOST 5%)": "no",
+      "verdict": "significant"
+    },
+    {
+      "measure": "late/on-time correct (pts)",
+      "blend advantage": 0.13531799729364005,
+      "95% CI": "[-0.193, 0.448]",
+      "p-value": 0.4426,
+      "practical margin": "\u00b11",
+      "within margin (TOST 5%)": "yes",
+      "verdict": "not significant"
+    },
+    {
+      "measure": "late caught (pts of late)",
+      "blend advantage": 0.14749262536873156,
+      "95% CI": "[-1.907, 2.116]",
+      "p-value": 0.9292,
+      "practical margin": "\u00b11",
+      "within margin (TOST 5%)": "no",
+      "verdict": "not significant"
+    },
+    {
+      "measure": "late log-loss",
+      "blend advantage": 0.006224568877526741,
+      "95% CI": "[0.003, 0.010]",
+      "p-value": 0.0002,
+      "practical margin": "\u2014",
+      "within margin (TOST 5%)": "\u2014",
+      "verdict": "significant"
+    }
+  ]
+}

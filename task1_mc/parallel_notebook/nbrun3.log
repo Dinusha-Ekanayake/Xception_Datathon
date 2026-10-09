@@ -1,0 +1,5 @@
+[NbConvertApp] Converting notebook Task1_Parallel_Model.ipynb to notebook
+C:\Users\KALINDU RANATHUNGA\AppData\Roaming\Python\Python39\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[NbConvertApp] Writing 1367389 bytes to Task1_Parallel_Model.ipynb
+EXIT 0

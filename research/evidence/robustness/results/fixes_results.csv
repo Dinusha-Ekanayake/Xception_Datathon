@@ -1,0 +1,65 @@
+test,scenario,model,n,logloss,AUC,svc_MAE,svc_bias,mean_p,crashed,d_logloss_vs_seen,notes
+7_normal_fold,"train < 2026-01-01, test 2026-01-01..02-14",M2,5461.0,0.1283401662691777,0.9772384674882569,3.8033032411646217,-0.15614814136605012,0.13205387291704818,no,,
+7_normal_fold,"train < 2026-01-01, test 2026-01-01..02-14",M2fix,5461.0,0.128361743372233,0.9772314940240318,3.804313495696759,-0.16214539461637062,0.13202616736861383,no,,
+7_normal_fold,"train < 2026-01-01, test 2026-01-01..02-14",M4,5461.0,0.12907084718360576,0.9769686815910422,3.742505547044356,-0.2950982284054159,0.13264445234395913,no,,
+7_normal_fold,"train < 2026-01-01, test 2026-01-01..02-14",M4fix,5461.0,0.1286720288021239,0.9771087319975663,3.7427823505769564,-0.2954679803798479,0.13272731596641502,no,,
+7_normal_fold,"train < 2026-01-01, test 2026-01-01..02-14",Alite,5461.0,0.13038937572740325,0.9770567215768862,3.76052816156968,-0.7480262000279141,0.12822707646651085,no,,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),Alite,3595.6666666666665,0.1909652725452208,0.9763917933396415,3.8159898036734305,-0.7531712178518853,0.35221836934383616,no,0.018028963670800608,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),M0b,3595.6666666666665,0.5115424824785934,0.7848322421662828,5.66903831491456,-2.686764996651547,0.3010966210391914,no,3.985297118036524e-05,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),M2,3595.6666666666665,0.2713585832887593,0.9677324203335744,3.856155235024691,-0.5270996921075372,0.2546745286487308,no,0.10019858817405515,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),M2fix,3595.6666666666665,0.1849254441727863,0.9760605469102233,3.837292265335782,-0.2016832769094414,0.3155535437231877,no,0.013718938306075873,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),M3,3595.6666666666665,0.18872111356303556,0.9750702959718951,3.8269482941710353,-0.870958397316485,0.3172761239877131,no,-0.0002501177010672169,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),M4,3595.6666666666665,0.1882047059921044,0.9759461776849635,3.799864416938691,0.08330702142562316,0.31475639194049726,no,0.015787771353710844,
+1_cold_start_outlet (mean of 3 reps),seen stops downstream of an unseen stop (contamination),M4fix,3595.6666666666665,0.1870984669092646,0.9763364411697459,3.834340681386919,0.30940696611828017,0.34655136608633247,no,0.014824799233550503,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,Alite,5666.333333333333,0.15256979089213812,0.9768740407874653,4.650804487455233,-0.9985586704732025,0.19096116991763804,no,0.000870840010004,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,M0b,5666.333333333333,0.39836353626342264,0.8027141375335015,6.810070196606914,-3.371255798638659,0.18431740216010364,no,7.743643142173647e-05,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,M2,5666.333333333333,0.1491210136279469,0.9776290891502626,4.560135696447185,-0.294595136195429,0.19404960524269232,no,-3.354872774818015e-05,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,M2fix,5666.333333333333,0.14915106386676777,0.9776174547479713,4.561638876930293,-0.3010411572418146,0.1940218372371565,no,-4.573961574707204e-06,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,M3,5666.333333333333,0.1607540609015601,0.9740725341010861,4.669320776418153,-1.202774432160832,0.19029551519322327,no,0.0013017787978882127,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,M4,5666.333333333333,0.15151594227234066,0.9768884500945924,4.544299030200047,-0.43748455447311274,0.1936394875206533,no,0.000883068164701332,
+1_cold_start_outlet (mean of 3 reps),seen stops on routes with no unseen outlet,M4fix,5666.333333333333,0.1514264564596032,0.9769265967081194,4.546834543240155,-0.4438198144691777,0.19360962532389256,no,0.0007488266403960683,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,Alite,3263.0,0.17046927409894652,0.9737971387836944,6.732511057053809,0.2154713377712487,0.23173815418460153,no,0.003772135883324007,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,M0b,3263.0,0.5423034691198456,0.5298707808225259,8.38275278706221,-4.774210763452953,0.18416149711797627,no,0.12238854920559522,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,M2,3263.0,0.2092827933014335,0.9656272061460555,13.594905964111726,-13.577922406403088,0.20508063669376828,no,0.04505589087821802,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,M2fix,3263.0,0.1696615444318582,0.9740258516547072,5.916540613647346,-1.09275289726532,0.22787604718214918,no,0.005400302573147248,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,M3,3263.0,0.22821510449518215,0.9674557284314195,8.580633044963863,5.542384785985594,0.17529733021665136,no,0.05431495944730533,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,M4,3263.0,0.19339607201104037,0.9722905579149627,11.941365716405068,-11.826324285789703,0.19219582417140244,no,0.028855324963393842,
+1_cold_start_outlet (mean of 3 reps),unseen-outlet stops,M4fix,3263.0,0.1768046523231738,0.9740810930575217,6.069618111309548,-0.6023395407953228,0.20614758654997245,no,0.012010980386360273,
+2_unseen_district,unseen district Kurunegala,M0b,1037.0,0.4001058445979588,0.534521158129176,6.090646094503375,0.9392478302796529,0.19537994647807894,no,0.03807425847996598,
+2_unseen_district,unseen district Kurunegala,M3,1037.0,0.17080731069305802,0.9720562080402493,9.877137635175174,8.993107098158493,0.09155397753658436,no,0.03514958694478748,
+2_unseen_district,unseen district Kurunegala,Alite (district registered as category; default build crashes),1037.0,0.27455003167057546,0.9617615484449857,6.3300150629575676,3.712736006651199,0.18144079366373353,no,0.1355841863798879,
+2_unseen_district,unseen district Kurunegala,M2fix,1037.0,0.13744442009262262,0.9736504782810722,5.076538090646094,2.367542912246866,0.14199758919961428,no,0.002331707698423058,
+2_unseen_district,unseen district Kurunegala,M4fix,1037.0,0.1401354968937782,0.973410136033712,5.051382249845154,2.1729532481759652,0.117649351603326,no,0.007282876402181088,
+2_unseen_district,unseen district Kurunegala,M3fix,1037.0,0.17080731069305802,0.9720562080402493,9.877137635175174,8.993107098158493,0.09155397753658436,no,0.03514958694478748,
+2_unseen_district,unseen district Kurunegala,M2,,,,,,,yes,,yes: KeyError: KeyError(np.int64(7))
+2_unseen_district,unseen district Kurunegala,M4,,,,,,,yes,,yes: KeyError: KeyError(np.int64(7))
+2_unseen_district,unseen district Kurunegala,Alite,,,,,,,yes,,yes: IndexError: IndexError('index -9223372036854775808 is out of bounds for axis 0 with size 12')
+2_unseen_district,other districts,M0b,15269.0,0.3806342598063976,0.8340207325700576,6.167856441155282,-2.932608553277883,0.19725366543642234,no,6.1673285242092035e-06,
+2_unseen_district,other districts,M3,15269.0,0.15074103956110974,0.9781729074234745,4.212601295311279,-0.9939338227058067,0.1999818882435412,no,0.00014988829335654819,
+2_unseen_district,other districts,Alite (district registered as category; default build crashes),15269.0,0.14216871886868473,0.9807239217832242,4.181683100325698,-0.8570886984272609,0.1992768919549387,no,0.001018864466996533,
+2_unseen_district,other districts,M2fix,15269.0,0.13959294453666224,0.9811288453247131,4.1616684786168054,-0.18110197131442793,0.2050208527081014,no,0.0003465164482836791,
+2_unseen_district,other districts,M4fix,15269.0,0.1409244024643461,0.9808678138090927,4.105026419153447,-0.33281675491638096,0.2034727634083825,no,0.00041456124247299386,
+2_unseen_district,other districts,M3fix,15269.0,0.15074103956110974,0.9781729074234745,4.212601295311279,-0.9939338227058067,0.1999818882435412,no,0.00014988829335654819,
+2_unseen_district,other districts,M2,,,,,,,yes,,yes: KeyError: KeyError(np.int64(7))
+2_unseen_district,other districts,M4,,,,,,,yes,,yes: KeyError: KeyError(np.int64(7))
+2_unseen_district,other districts,Alite,,,,,,,yes,,yes: IndexError: IndexError('index -9223372036854775808 is out of bounds for axis 0 with size 12')
+"3_missing_feed (fix iii policy choice, M4)",a: fallback model (train+predict disruption=100),M4,16306.0,0.2158827250859573,0.9501790148704058,4.100094357061012,,,no,,chosen: (a) when the whole feed is down; (c) district mean for isolated missing rows (features_b_fix)
+"3_missing_feed (fix iii policy choice, M4)","b: full model, feed missing -> 100 at prediction",M4,16306.0,0.2662112567051503,0.9464541621764696,4.103886748112708,,,no,,chosen: (a) when the whole feed is down; (c) district mean for isolated missing rows (features_b_fix)
+"3_missing_feed (fix iii policy choice, M4)","c: full model, district historical mean",M4,16306.0,0.2388495499871338,0.9479006779537218,4.102594424293685,,,no,,chosen: (a) when the whole feed is down; (c) district mean for isolated missing rows (features_b_fix)
+"3_missing_feed (fix iii policy choice, M4)","d: full model, stale feed (previous day)",M4,16306.0,0.3083059106617717,0.9330850763635904,4.135555684318608,,,no,,chosen: (a) when the whole feed is down; (c) district mean for isolated missing rows (features_b_fix)
+6_edge_cases (fix iii guards),baseline (20 routes unmodified),M4 (B),,,,,,,no,,"route P(late) by stop=[0.0, 0.0, 0.002, 0.075, 0.585]; P_sim=[0.0, 0.0, 0.001, 0.103, 0.642]; err=nan"
+6_edge_cases (fix iii guards),baseline (20 routes unmodified),M4fix (B fixed),,,,,,,no,,"route P(late) by stop=[0.0, 0.0, 0.002, 0.07, 0.58]; P_sim=[0.0, 0.0, 0.001, 0.102, 0.645]; err=nan"
+6_edge_cases (fix iii guards),baseline (20 routes unmodified),M4fix+feat (B fixed sim + fixed features),,,,,,,no,,"route P(late) by stop=[0.0, 0.0, 0.002, 0.07, 0.58]; P_sim=[0.0, 0.0, 0.001, 0.102, 0.645]; err=nan"
+6_edge_cases (fix iii guards),baseline (20 routes unmodified),Alite,,,,,,,no,,"route P(late) by stop=[0.002, 0.002, 0.002, 0.054, 0.497]; P_sim=[0.0, 0.0, 0.0, 0.07, 0.494]; err=nan"
+6_edge_cases (fix iii guards),outlet_id missing from outlets.csv,M4 (B),,,,,,,no,,"route P(late) by stop=[0.0, 0.017, 0.001, 0.011, 0.143]; P_sim=[0.0, 0.0, 0.0, 0.0, 0.0]; err=nan"
+6_edge_cases (fix iii guards),outlet_id missing from outlets.csv,M4fix (B fixed),,,,,,,no,,"route P(late) by stop=[0.0, 0.017, 0.001, 0.011, 0.143]; P_sim=[0.0, 0.0, 0.0, 0.0, 0.0]; err=nan"
+6_edge_cases (fix iii guards),outlet_id missing from outlets.csv,M4fix+feat (B fixed sim + fixed features),,,,,,,no,,"route P(late) by stop=[0.0, 0.0, 0.001, 0.034, 0.427]; P_sim=[0.0, 0.0, 0.0, 0.044, 0.453]; err=nan"
+6_edge_cases (fix iii guards),outlet_id missing from outlets.csv,Alite,,,,,,,yes,,route P(late) by stop=nan; P_sim=nan; err=AssertionError: a lookup merge changed the number of legs
+6_edge_cases (fix iii guards),district missing from all general tables,M4 (B),,,,,,,yes,,route P(late) by stop=nan; P_sim=nan; err=IndexError: arrays used as indices must be of integer (or boolean) type
+6_edge_cases (fix iii guards),district missing from all general tables,M4fix (B fixed),,,,,,,no,,"route P(late) by stop=[0.001, 0.001, 0.002, 0.015, 0.08]; P_sim=[0.0, 0.0, 0.0, 0.0, 0.0]; err=nan"
+6_edge_cases (fix iii guards),district missing from all general tables,M4fix+feat (B fixed sim + fixed features),,,,,,,no,,"route P(late) by stop=[0.0, 0.0, 0.005, 0.185, 0.785]; P_sim=[0.0, 0.0, 0.008, 0.265, 0.839]; err=nan"
+6_edge_cases (fix iii guards),district missing from all general tables,Alite,,,,,,,yes,,route P(late) by stop=nan; P_sim=nan; err=AssertionError: a lookup merge changed the number of legs
+6_edge_cases (fix iii guards),road_conditions row missing for route district-date,M4 (B),,,,,,,no,,"route P(late) by stop=[0.001, 0.002, 0.002, 0.016, 0.079]; P_sim=[0.0, 0.0, 0.0, 0.0, 0.0]; err=nan"
+6_edge_cases (fix iii guards),road_conditions row missing for route district-date,M4fix (B fixed),,,,,,,no,,"route P(late) by stop=[0.001, 0.002, 0.002, 0.016, 0.078]; P_sim=[0.0, 0.0, 0.0, 0.0, 0.0]; err=nan"
+6_edge_cases (fix iii guards),road_conditions row missing for route district-date,M4fix+feat (B fixed sim + fixed features),,,,,,,no,,"route P(late) by stop=[0.0, 0.0, 0.003, 0.131, 0.744]; P_sim=[0.0, 0.0, 0.004, 0.193, 0.791]; err=nan"
+6_edge_cases (fix iii guards),road_conditions row missing for route district-date,Alite,,,,,,,no,,"route P(late) by stop=[0.002, 0.004, 0.002, 0.002, 0.005]; P_sim=[0.0, 0.0, 0.0, 0.0, 0.0]; err=nan"

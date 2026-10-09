@@ -1,0 +1,5 @@
+Measure,Blend advantage,95% CI (day bootstrap),p-value (day bootstrap),Significant at 5%?,Classic test,p-value (classic),Wilcoxon p,Equivalence margin,90% CI,Practically equivalent (TOST 5%)?
+Avg service error (min),0.138,"[0.073, 0.209]",0.0,yes,paired t-test,1.18e-06,3.38e-08,±1.0 min,"[0.083, 0.197]",yes
+Service within ±5 min (pts),0.715,"[0.077, 1.325]",0.0308,yes,"exact McNemar (blend-only right 222, ours-only right 185)",0.0742,,±1.0 pts,"[0.175, 1.238]",no
+Late/on-time correct (pts),0.193,"[-0.116, 0.500]",0.2348,no,"exact McNemar (blend-only right 36, ours-only right 26)",0.253,,±1.0 pts,"[-0.059, 0.446]",yes
+Late deliveries caught (pts),1.18,"[-0.447, 2.742]",0.179,no,"exact McNemar (blend-only right 21, ours-only right 13)",0.229,,±1.0 pts,"[-0.152, 2.508]",no

@@ -1,0 +1,137 @@
+{
+  "holdout": [
+    {
+      "model": "B0 base rate + service allowance",
+      "n": 5173,
+      "svc_MAE": 7.052387396095109,
+      "svc_RMSE": 11.649348758750264,
+      "late_logloss": 0.4046837179969319,
+      "late_brier": 0.11858961500945113,
+      "late_AUC": 0.5
+    },
+    {
+      "model": "B1 outlet late rate + outlet median service",
+      "n": 5173,
+      "svc_MAE": 5.2347767253044655,
+      "svc_RMSE": 8.973959255141096,
+      "late_logloss": 0.3024918899625946,
+      "late_brier": 0.09343853949345125,
+      "late_AUC": 0.8639962134262585
+    },
+    {
+      "model": "B2 plain LightGBM (no simulator)",
+      "n": 5173,
+      "svc_MAE": 3.871001495975763,
+      "svc_RMSE": 6.5674753066258695,
+      "late_logloss": 0.13473768403613184,
+      "late_brier": 0.04190252309566208,
+      "late_AUC": 0.9743513769806504
+    },
+    {
+      "model": "M1 Monte Carlo simulator only",
+      "n": 5173,
+      "svc_MAE": 3.852359459429213,
+      "svc_RMSE": 6.41455876535008,
+      "late_logloss": 0.1390618584308491,
+      "late_brier": 0.04102909124299246,
+      "late_AUC": 0.9695294017279115
+    },
+    {
+      "model": "M2 simulator + ML corrector (svc L2)",
+      "n": 5173,
+      "svc_MAE": 3.764924971273808,
+      "svc_RMSE": 6.096525785589768,
+      "late_logloss": 0.12777730386630332,
+      "late_brier": 0.04018388457384189,
+      "late_AUC": 0.9770643225347075
+    },
+    {
+      "model": "M2 simulator + ML corrector (svc L1)",
+      "n": 5173,
+      "svc_MAE": 3.8725702207973454,
+      "svc_RMSE": 6.799191575202252,
+      "late_logloss": 0.12777730386630332,
+      "late_brier": 0.04018388457384189,
+      "late_AUC": 0.9770643225347075
+    },
+    {
+      "model": "FINAL simulator + ML corrector (svc L1/L2 blend)",
+      "n": 5173,
+      "svc_MAE": 3.8028989521526606,
+      "svc_RMSE": 6.37909918868468,
+      "late_logloss": 0.12777730386630332,
+      "late_brier": 0.04018388457384189,
+      "late_AUC": 0.9770643225347075
+    }
+  ],
+  "overfit": [
+    {
+      "model": "corrector in-sample (dev, train fit)",
+      "n": 86721,
+      "svc_MAE": 3.8772560425630433,
+      "svc_RMSE": 6.258382586698001,
+      "late_logloss": 0.1285967672289856,
+      "late_brier": 0.04025143932576722,
+      "late_AUC": 0.9840463244440087
+    },
+    {
+      "model": "corrector 5-fold time-blocked CV (dev)",
+      "n": 86721,
+      "svc_MAE": 4.171077712727495,
+      "svc_RMSE": 6.945215647397555,
+      "late_logloss": 0.14554945965680793,
+      "late_brier": 0.04548171656209981,
+      "late_AUC": 0.9789856971140498
+    },
+    {
+      "model": "hold-out (forward, unseen)",
+      "n": 5173,
+      "svc_MAE": 3.8028989521526606,
+      "svc_RMSE": 6.37909918868468,
+      "late_logloss": 0.12777730386630332,
+      "late_brier": 0.04018388457384189,
+      "late_AUC": 0.9770643225347075
+    }
+  ],
+  "components": [
+    {
+      "component": "departure delay",
+      "trees": 50,
+      "oof_within_route_resid_sd": 0.6605464816093445,
+      "route_effect_sd": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    {
+      "component": "travel time",
+      "trees": 113,
+      "oof_within_route_resid_sd": 0.17788754403591156,
+      "route_effect_sd": {
+        "0": 0.06928447139307364,
+        "1": 0.0,
+        "2": 0.031040270504936334
+      }
+    },
+    {
+      "component": "service time",
+      "trees": 341,
+      "oof_within_route_resid_sd": 0.2568560838699341,
+      "route_effect_sd": {
+        "0": 0.037735598849886934,
+        "1": 0.05877272061075124,
+        "2": 0.09373083671700294
+      }
+    }
+  ],
+  "inference": {
+    "load_s": 0.07578802108764648,
+    "predict_s": 2.516073226928711,
+    "n_orders": 5014,
+    "ms_per_order": 0.501809578565758,
+    "single_route_ms": 81.18796348571777
+  },
+  "final_fit_s": 227.27655839920044,
+  "total_s": 568.2366979122162
+}

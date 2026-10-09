@@ -1,0 +1,80 @@
+# Task 1 MC simulator + ML correction v2.0.0 | 91894 labelled legs 2024-01-01..2026-02-14
+
+## Check 3 + 2: held-out test period 2026-01-01..2026-02-14 (trained only on earlier data)
+                              model    n  svc_MAE  svc_RMSE  svc_bias  late_logloss  late_brier  late_AUC  mean_pred  late_rate
+   B0 planner allowance / base rate 5461   7.0866   11.6651    1.5634        0.4076      0.1198    0.5000     0.1997     0.1331
+B1 outlet median / outlet late rate 5461   5.2810    8.9783    1.1495        0.3062      0.0941    0.8619     0.2002     0.1331
+      B2 LightGBM without simulator 5461   3.7946    6.1160    0.4878        0.1368      0.0424    0.9739     0.1324     0.1331
+     B3 Monte-Carlo simulator alone 5461   3.8043    6.0469    0.1621        0.1285      0.0404    0.9772     0.1323     0.1331
+    FINAL simulator + ML correction 5461   3.7428    5.8807    0.2955        0.1287      0.0402    0.9771     0.1327     0.1331
+
+paired tests, final minus baseline (negative = final better):
+                                 vs target      diff     ci_lo     ci_hi          p   p_tost  routes
+   B0 planner allowance / base rate   late   -0.2789   -0.2926   -0.2653 1.832e-239        1    1509
+   B0 planner allowance / base rate    svc    -3.344    -3.567    -3.128 2.117e-153        1    1509
+B1 outlet median / outlet late rate   late   -0.1775   -0.1899    -0.166 1.927e-145        1    1509
+B1 outlet median / outlet late rate    svc    -1.538      -1.7    -1.379  2.185e-68        1    1509
+      B2 LightGBM without simulator   late -0.008173  -0.01129 -0.005345  1.688e-07   0.9995    1509
+      B2 LightGBM without simulator    svc  -0.05186  -0.09424  -0.01145    0.01614  0.01277    1509
+     B3 Monte-Carlo simulator alone   late 0.0001272 -0.002286  0.002428      0.918  0.01009    1509
+     B3 Monte-Carlo simulator alone    svc  -0.06153  -0.09277  -0.03119  0.0001164 0.007914    1509
+
+calibration on the test period:
+                       n  observed  predicted
+bin                                          
+(-0.0005, 0.00108]  2731    0.0000     0.0005
+(0.00108, 0.00526]   546    0.0018     0.0027
+(0.00526, 0.0319]    545    0.0037     0.0142
+(0.0319, 0.175]      547    0.1060     0.0875
+(0.175, 0.604]       546    0.3498     0.3545
+(0.604, 0.999]       546    0.8700     0.8659
+
+## Check 1a: overfitting (train in-sample vs unseen test)
+                                     MAE                         logloss                  
+data                       test (unseen) train (in-sample) test (unseen) train (in-sample)
+model                                                                                     
+FINAL                             3.7428            3.7337        0.1287            0.1189
+LightGBM without simulator        3.7946            3.7819        0.1368            0.1178
+simulator layer                   3.8043            4.0399        0.1285            0.1360
+tree: late_direct                    NaN               NaN        0.1368            0.1178
+tree: late_hybrid                    NaN               NaN        0.1297            0.1107
+tree: svc_l1                      3.7627            3.7901           NaN               NaN
+tree: svc_l2                      3.7569            3.7079           NaN               NaN
+
+## Check 1b: stability over 7 rolling origins (each trained only on earlier data, test = next 4 weeks)
+    origin    n  final_svc_MAE  final_late_logloss  final_late_AUC  sim_svc_MAE  sim_late_logloss
+2024-10-01 3366         4.7474              0.1678          0.9766       4.8337            0.1715
+2025-01-01 3343         3.6127              0.1477          0.9700       3.6216            0.1444
+2025-04-07 2923         5.2482              0.1474          0.9839       5.3016            0.1441
+2025-06-02 3321         4.2459              0.1604          0.9805       4.3276            0.1579
+2025-08-04 3366         3.9316              0.1308          0.9771       3.9435            0.1298
+2025-10-06 3309         4.7204              0.1551          0.9822       4.8004            0.1537
+2025-12-01 3220         4.1567              0.1290          0.9787       4.1921            0.1291
+final log-loss mean 0.1483 sd 0.0145; MAE mean 4.380 sd 0.557; final MAE < simulator MAE in 7/7 origins
+
+## Check 1c: 20% of outlets (24) never seen in training; test 2025-10-01..2026-02-14 on those outlets
+                     model    n  svc_MAE  svc_RMSE  svc_bias  late_logloss  late_brier  late_AUC  mean_pred  late_rate
+                     FINAL 3283   5.9013    9.5758    2.0889        0.1329      0.0411    0.9830     0.1227     0.1541
+           simulator layer 3283   5.6026    9.0122    2.1710        0.1294      0.0400    0.9819     0.1328     0.1541
+LightGBM without simulator 3283   8.1097   15.8783    2.7779        0.1626      0.0481    0.9758     0.1115     0.1541
+
+## Check 4: inference time
+{
+  "train_seconds_main_plus_fallback": 44.4,
+  "model_file_MB": 9.55,
+  "load_seconds": 0.215,
+  "full_test_5014_stops_seconds": 1.22,
+  "one_day_seconds": 0.104,
+  "one_day_stops": 135,
+  "single_route_model_ms_median": 29.8,
+  "single_route_model_ms_p95": 33.6,
+  "single_route_end_to_end_ms_median": 77.4,
+  "single_route_end_to_end_ms_p95": 101.8,
+  "routes_timed": 100,
+  "n_sim": 1000,
+  "cpu_note": "Windows laptop, 16 threads, LightGBM 4 threads; single run"
+}
+
+final model: {'rows': 91894, 'first_date': '2024-01-01', 'last_date': '2026-02-14', 'outlets': 120, 'districts': 12, 'shrinkage_k': 1.176, 'late_penalty': 0.251, 'fallback': True, 'fit_seconds': 44.4}
+submission: 5014 rows, template order kept; mean P(late)=0.2201, mean service=18.78 min; flags new_outlet=0, new_district=0, fallback rows=0
+reload check (.pkl copy): identical predictions = True

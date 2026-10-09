@@ -1,0 +1,29 @@
+Final Task 1 model v1.0.0 | data: data
+training legs: 91894 (2024-01-01 .. 2026-02-14), late rate 0.1958
+  F_same_season_2025: n=4986 logloss=0.1500 AUC=0.9790 MAE=3.607
+  F_last6w_2026: n=5461 logloss=0.1285 AUC=0.9772 MAE=3.804
+  O_2024-10-01: n=3366 logloss=0.1715 AUC=0.9751 MAE=4.834
+  O_2025-01-01: n=3343 logloss=0.1444 AUC=0.9715 MAE=3.622
+  O_2025-04-07: n=2923 logloss=0.1441 AUC=0.9842 MAE=5.302
+  O_2025-06-02: n=3321 logloss=0.1579 AUC=0.9808 MAE=4.328
+  O_2025-08-04: n=3366 logloss=0.1298 AUC=0.9774 MAE=3.943
+  O_2025-10-06: n=3309 logloss=0.1537 AUC=0.9823 MAE=4.800
+  O_2025-12-01: n=3220 logloss=0.1291 AUC=0.9784 MAE=4.192
+paired tests vs package pipelines (diff = loss(final) - loss(other)):
+  F_same_season_2025 vs pipeline B [late]: diff=-0.0018 [-0.0044,+0.0010] p=0.199 p_tost=0.187 -> not significant
+  F_same_season_2025 vs pipeline B [svc]: diff=+0.0367 [+0.0019,+0.0708] p=0.0371 p_tost=0.00017 -> equivalent within margin
+  F_same_season_2025 vs final blend (submitted) [late]: diff=-0.0012 [-0.0040,+0.0015] p=0.375 p_tost=0.106 -> not significant
+  F_same_season_2025 vs final blend (submitted) [svc]: diff=+0.0520 [+0.0156,+0.0876] p=0.00383 p_tost=0.00383 -> equivalent within margin
+  F_last6w_2026 vs pipeline B [late]: diff=-0.0005 [-0.0030,+0.0020] p=0.685 p_tost=0.0303 -> equivalent within margin
+  F_last6w_2026 vs pipeline B [svc]: diff=+0.0574 [+0.0271,+0.0897] p=0.000452 p_tost=0.00463 -> equivalent within margin
+  F_last6w_2026 vs final blend (submitted) [late]: diff=+0.0003 [-0.0022,+0.0028] p=0.831 p_tost=0.0211 -> equivalent within margin
+  F_last6w_2026 vs final blend (submitted) [svc]: diff=+0.0876 [+0.0537,+0.1234] p=1.84e-06 p_tost=0.248 -> other better
+final fit: {'rows': 91894, 'first_date': '2024-01-01', 'last_date': '2026-02-14', 'outlets': 120, 'districts': 12, 'shrinkage_k': 1.176, 'late_penalty': 0.251, 'fit_seconds': 1.02} (1.0 s incl. fallback)
+saved task1_final_simulator.joblib: 3.64 MB
+submission: 5014 rows written in template order; predict time 0.6 s (n_sim=1000); mean P(late)=0.2226, mean service=19.03
+flags on test: new outlets=0, new districts=0, imputed disruption=0, fallback rows=0
+reload check: predictions after joblib.load identical = True
+vs submitted blend: corr(P)=0.9960, corr(service)=0.9937, mean |dP|=0.0138, mean |dsvc|=0.804 min
+stress: road feed removed for 2026-02-16: fallback rows=135 (stops on that date=135), NaN predictions=0
+stress: outlet OUT001 renamed to an unseen id: rows=60, mean service 11.15 -> 10.28 min (brand x dock mean), no crash
+stress: district Kandy renamed to an unseen name: rows flagged=768, NaN predictions=0, no crash

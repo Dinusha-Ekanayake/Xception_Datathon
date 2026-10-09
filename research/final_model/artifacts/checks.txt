@@ -1,0 +1,35 @@
+Final Task 1 model: pipeline B (fixed) v2.0.0
+training legs: 91894 (2024-01-01 .. 2026-02-14), late rate 0.1958
+  F_same_season_2025: n=4986 logloss=0.1510 AUC=0.9790 MAE=3.565 (simulator layer: 0.1500 / 3.607) [8 s]
+  F_last6w_2026: n=5461 logloss=0.1287 AUC=0.9771 MAE=3.743 (simulator layer: 0.1285 / 3.804) [12 s]
+  O_2024-10-01: n=3366 logloss=0.1678 AUC=0.9766 MAE=4.747 (simulator layer: 0.1715 / 4.834) [6 s]
+  O_2025-01-01: n=3343 logloss=0.1477 AUC=0.9700 MAE=3.613 (simulator layer: 0.1444 / 3.622) [7 s]
+  O_2025-04-07: n=2923 logloss=0.1474 AUC=0.9839 MAE=5.248 (simulator layer: 0.1441 / 5.302) [8 s]
+  O_2025-06-02: n=3321 logloss=0.1604 AUC=0.9805 MAE=4.246 (simulator layer: 0.1579 / 4.328) [9 s]
+  O_2025-08-04: n=3366 logloss=0.1308 AUC=0.9771 MAE=3.932 (simulator layer: 0.1298 / 3.943) [10 s]
+  O_2025-10-06: n=3309 logloss=0.1551 AUC=0.9822 MAE=4.720 (simulator layer: 0.1537 / 4.800) [10 s]
+  O_2025-12-01: n=3220 logloss=0.1290 AUC=0.9787 MAE=4.157 (simulator layer: 0.1291 / 4.192) [11 s]
+paired tests (diff = loss(final) - loss(other); negative = final better):
+  pooled_7_origins vs its simulator layer alone [late]: diff=+0.0010 [-0.0004,+0.0024] p=0.148 p_tost=0.00327 -> equivalent within margin
+  pooled_7_origins vs its simulator layer alone [svc]: diff=-0.0510 [-0.0765,-0.0274] p=6.27e-05 p_tost=6.08e-05 -> equivalent within margin
+  F_same_season_2025 vs its simulator layer alone [late]: diff=+0.0010 [-0.0017,+0.0035] p=0.463 p_tost=0.0624 -> not significant
+  F_same_season_2025 vs its simulator layer alone [svc]: diff=-0.0419 [-0.0747,-0.0092] p=0.0124 p_tost=0.000269 -> equivalent within margin
+  F_last6w_2026 vs its simulator layer alone [late]: diff=+0.0001 [-0.0023,+0.0024] p=0.918 p_tost=0.0101 -> equivalent within margin
+  F_last6w_2026 vs its simulator layer alone [svc]: diff=-0.0615 [-0.0928,-0.0312] p=0.000116 p_tost=0.00791 -> equivalent within margin
+  F_same_season_2025 vs package pipeline B (unfixed) [late]: diff=-0.0008 [-0.0019,+0.0002] p=0.142 p_tost=3.2e-05 -> equivalent within margin
+  F_same_season_2025 vs package pipeline B (unfixed) [svc]: diff=-0.0052 [-0.0224,+0.0119] p=0.556 p_tost=3.22e-26 -> equivalent within margin
+  F_same_season_2025 vs final blend (submitted) [late]: diff=-0.0003 [-0.0017,+0.0011] p=0.701 p_tost=7.07e-05 -> equivalent within margin
+  F_same_season_2025 vs final blend (submitted) [svc]: diff=+0.0101 [-0.0089,+0.0289] p=0.296 p_tost=2.36e-20 -> equivalent within margin
+  F_last6w_2026 vs package pipeline B (unfixed) [late]: diff=-0.0004 [-0.0013,+0.0004] p=0.334 p_tost=3.8e-10 -> equivalent within margin
+  F_last6w_2026 vs package pipeline B (unfixed) [svc]: diff=-0.0041 [-0.0185,+0.0105] p=0.593 p_tost=1.68e-34 -> equivalent within margin
+  F_last6w_2026 vs final blend (submitted) [late]: diff=+0.0004 [-0.0008,+0.0017] p=0.505 p_tost=1.55e-05 -> equivalent within margin
+  F_last6w_2026 vs final blend (submitted) [svc]: diff=+0.0260 [+0.0077,+0.0443] p=0.00452 p_tost=6.59e-16 -> equivalent within margin
+final fit: {'rows': 91894, 'first_date': '2024-01-01', 'last_date': '2026-02-14', 'outlets': 120, 'districts': 12, 'shrinkage_k': 1.176, 'late_penalty': 0.251, 'fallback': True, 'fit_seconds': 23.7}
+saved task1_final_pipeline_b.joblib: 9.55 MB
+submission: 5014 rows in template order; predict time 0.7 s (n_sim=1000); mean P(late)=0.2201, mean service=18.78
+flags on test: new outlets=0, new districts=0, imputed disruption=0, fallback rows=0
+reload check: predictions after joblib.load identical = True
+vs submitted blend: corr(P)=0.9990, corr(service)=0.9992, mean |dP|=0.0069, mean |dsvc|=0.284 min
+stress: road feed removed for 2026-02-16: fallback rows=135 (stops on that date=135), NaN=0
+stress: outlet OUT001 renamed to an unseen id: rows=60, mean service 10.86 -> 10.85 min, NaN=0, no crash
+stress: district Kandy renamed to an unseen name: rows flagged=768, NaN=0, no crash
