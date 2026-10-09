@@ -1,0 +1,45 @@
+# Architecture
+
+Three parts, one per task. Each has a diagram of the model, the preprocessing that feeds it, and how it would be used.
+
+## 1. Task 1: service time and lateness (Hybrid Monte Carlo and LightGBM ensemble)
+
+![Task 1 architecture](architecture_diagram.png)
+
+Two models look at the same planned delivery in different ways and their answers are blended. A route simulator replays every route 500 times and carries delays from stop to stop; a LightGBM model learns the same two targets directly from 47 features that are known before the truck leaves.
+
+- Model, preprocessing, labels, split and blend: `task1_model_architecture.md`
+- Deployment: `task1_deployment_approach.md`
+- Walkthrough of the notebook part in plain words: `task1_notebook_walkthrough.md`
+
+## 2. Task 2A: weekly demand (bottom-up order regression)
+
+![Task 2A model](task2a_model_flow.png)
+
+| Stage | What happens | Code |
+|---|---|---|
+| History | Every order once, in the ISO week of its order date: both order files plus the never-run orders of the test period, recovered from gaps in the order numbers | `task2a_demand.build_history`, `task2a_candidates.clean_history` |
+| Calendar features | Trend, weekday, payday and the two days after it, monsoon, time of year, one ramp per festival; all from `calendar.csv`, which is known for the whole horizon | `task2a_demand.calendar_features` |
+| Order schedule | Fresh ambient on every operating day; Fresh chilled on each outlet's fixed weekdays; Style on each outlet's weekday; Tech as an order rate per outlet and weekday | `task2a_demand.DemandModel.fit`, `.schedule` |
+| Order size | One linear regression on the log of order volume per segment (Fresh ambient, Fresh chilled, Style, Tech); recent chilled orders weighted more (half-life half a year) | `task2a_demand.DemandModel.fit` |
+| Forecast | Expected orders x expected size, summed per depot, brand and ISO week; chilled volume is the Fresh chilled part | `task2a_demand.predict_rows` |
+| Model selection | Eleven approaches compared on the same weeks, with tests of the differences | `notebooks/Xception_Task2A_ModelSelection.ipynb` |
+
+**Deployment.** A weekly batch job: add the new orders to the history, refit the model (a few seconds), forecast the next 10 weeks from the calendar. The saved file holds coefficients and schedule tables only. Monitor the weekly error against the 3% measured in the backtest; refit when an outlet changes its ordering days.
+
+## 3. Task 2B: busy day plan (exact optimisation, no trained model)
+
+Plain view and technical view of the same method:
+
+![Task 2B, plain view](task2b_flow_highlevel.png)
+
+![Task 2B, technical view](task2b_flow_technical.png)
+
+| Stage | What happens | Code |
+|---|---|---|
+| Feasibility | Which vehicle may carry which order: refrigeration, van-only access, home depot, capacity, trip time | `src/task2b.py` |
+| Optimiser | CP-SAT model with the seven rules as hard constraints; goals solved in order: orders postponed yesterday and van-only chilled orders, most orders, urgency, most volume, fewest trips, fewest vehicles | `src/task2b.py` |
+| Timeline check | The plan on a clock from 03:30 with the drive back counted; a stop that would be late and can be fixed is blocked and the plan solved again | `src/task2b.py` |
+| Rule checks | The seven rules re-derived from the raw files; the organisers' checker also passes | `src/task2b_checker.py` |
+
+**Deployment.** Run on a peak or short-fleet day after orders close: the dispatcher receives the trip sheet and the list of postponed orders with reasons (`task2b_trip_sheet.md`, `task2b_policy.md`).
