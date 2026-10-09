@@ -1,10 +1,23 @@
-# Task 2A demo segment: script and pictures
+# Demo scripts and pictures
 
-For the video editor there is a separate guide, `Editor_Guide_Task2A_Task2B.pdf`, with one page per picture for the one-minute Task 2A segment and a one-minute Task 2B segment.
+For the video editor: `Editor_Guide_One_Minute.pdf` has one page per picture of the one-minute story below, with what each picture means and how to show it.
 
-Two versions: a one-minute version with four pictures, and a longer one (1 minute 45 seconds) with six. One idea per picture.
+## The one-minute story (both models, six pictures)
 
-## One-minute version (four pictures)
+108 words. Spoken calmly it takes about 55 seconds. The picture changes while the voice continues.
+
+| # | Time | Picture | What to say |
+|---|---|---|---|
+| 1 | 0:00 to 0:09 | `02_what_moves_demand.png` | "First, the forecast. Shops order on fixed days, and the size of an order follows the calendar: festivals, payday and the weekday." |
+| 2 | 0:09 to 0:21 | `03_model_flow.png` | "So our model lists every order expected in the next ten weeks, predicts its size with a linear regression, and adds them up." |
+| 3 | 0:21 to 0:30 | `05_results.png` | "Of eleven approaches we tested, it had the lowest error: three percent." |
+| 4 | 0:30 to 0:39 | `2B_01_setup.png` | "Second, the busy day. Eighty-five orders, twenty-eight vehicles, and only four refrigerated trucks." |
+| 5 | 0:39 to 0:51 | `2B_02_goals_limit.png` | "We solve the goals in order: no shop waits two days, then the most orders. No plan can deliver more than seventy-nine. Ours delivers seventy-seven." |
+| 6 | 0:51 to 1:00 | `2B_05_check_explain.png` | "It passes both rule checkers, and every postponed order has a stated reason." |
+
+The sections below are longer versions for Task 2A alone, for use if more time is given.
+
+## Task 2A alone in one minute (four pictures)
 
 About 56 seconds at a normal speaking pace (127 words, about 135 words per minute). Four pictures is the most that stays readable in one minute: each is on screen for about 15 seconds.
 
