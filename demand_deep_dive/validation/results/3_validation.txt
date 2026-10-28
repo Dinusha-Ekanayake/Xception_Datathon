@@ -1,0 +1,53 @@
+== 1. STYLE PEAK WEEKS
+1a. the two weeks high in both 2024 and 2025: week 10 (+34.1% in its weaker year), week 32 (+21.4%)
+    permutation (week labels shuffled within each year, 20000 times): P(some week >= +34.1% in both years) = 0.0382; P(two weeks reach the observed pair) = 0.0005
+1b. 2026 week 10 = +37.4%; share of all other Style weeks at least that high: 0.0000 (0 of 150)
+1c.
+ year                                         days  dates  orders  size vs model %
+ 2024 in ISO week 10, not in the 7 days to 8 March Sat 09       1        33.098943
+ 2024 in the 7 days to 8 March, not in ISO week 10 Sat 02       1       -15.116628
+ 2025 in ISO week 10, not in the 7 days to 8 March              0              NaN
+ 2025 in the 7 days to 8 March, not in ISO week 10              0              NaN
+ 2026 in ISO week 10, not in the 7 days to 8 March              0              NaN
+ 2026 in the 7 days to 8 March, not in ISO week 10              0              NaN
+1d. 2024 ISO week 10 (04 Mar to 10 Mar): official holidays: Maha Sivarathri Day (08 Mar); calendar festivals: none
+1d. 2024 ISO week 32 (05 Aug to 11 Aug): official holidays: none; calendar festivals: none
+1d. 2025 ISO week 10 (03 Mar to 09 Mar): official holidays: none; calendar festivals: none
+1d. 2025 ISO week 32 (04 Aug to 10 Aug): official holidays: Nikini Full Moon Poya Day (08 Aug); calendar festivals: esala
+1d. 2026 ISO week 10 (02 Mar to 08 Mar): official holidays: Medin Full Moon Poya Day (02 Mar); calendar festivals: none
+1e. peak weeks, Kandy +36.9% vs Peliyagoda +43.1% (difference p = 0.25)
+1f. 2024 week 32: size vs model without Esala credit +54.1%; Esala ramp in the week: 0.1
+1f. 2025 week 32: size vs model without Esala credit +21.4%; Esala ramp in the week: 1.0
+
+== 2. PAYDAY
+2a. February paydays: {2024: 'Sat 24, Thu 29', 2025: 'Tue 25, Fri 28', 2026: 'Wed 25, Sat 28'}
+2b. days between consecutive paydays (25th to month end): {3.0: 2, 4.0: 2, 5.0: 11, 6.0: 11, 7.0: 3}
+2c. every date where the nearest rule and the since-last rule disagree (whole calendar to 28 Jun 2026):
+     Thu 27 Feb 2025: days since last payday 2, nearest-payday offset -1, depots open
+     Fri 27 Feb 2026: days since last payday 2, nearest-payday offset -1, depots open
+2d. disagreements inside the forecast weeks (30 Mar to 7 Jun 2026): 0
+2e. Task 1 payday code uses the last payday on or before the date: True
+2f. Task 2A payday code uses the nearest payday: True
+2g. paydays moved from a Sunday to the Saturday before: 6 | paydays on a closed day not moved: 25 Dec 2024, 25 Dec 2025
+
+== 3. REGIONAL SWINGS
+3a. Kandy: lag-1 autocorrelation 0.37 (pure noise: 0 +/- 0.07); daily SD 2.81% vs 2.10% expected from order noise alone
+3a. Peliyagoda: lag-1 autocorrelation 0.42 (pure noise: 0 +/- 0.07); daily SD 2.58% vs 1.67% expected from order noise alone
+3b. Kandy: lag-1 autocorrelation if residuals were shuffled across days: mean -0.005, max of 300 +0.098
+3b. Peliyagoda: lag-1 autocorrelation if residuals were shuffled across days: mean -0.002, max of 300 +0.108
+3c. district residual against district rainfall:
+              corr same day  corr 3-day rain  corr rain day before  heaviest-rain tenth vs other days %      p  mm per year
+district                                                                                                                   
+Colombo               0.058            0.102                 0.104                                0.115  0.810     2853.415
+Gampaha              -0.064           -0.028                 0.019                               -0.694  0.190     3157.001
+Kalutara             -0.013            0.039                 0.048                               -0.858  0.173     2838.680
+Galle                 0.056            0.076                 0.038                                0.581  0.384     3056.758
+Matara               -0.028           -0.047                -0.050                               -0.891  0.256     2346.843
+Kurunegala           -0.011           -0.001                -0.001                               -0.144  0.841     2143.187
+Puttalam              0.040            0.033                 0.044                                0.124  0.891     1908.811
+Kandy                -0.007            0.013                 0.011                                0.387  0.397     1950.337
+Matale                0.086            0.065                 0.052                                1.741  0.011     2453.873
+Nuwara Eliya          0.004            0.008                 0.014                               -0.372  0.589     2690.749
+Badulla              -0.072           -0.055                -0.031                               -1.282  0.101     2465.527
+Kegalle               0.021            0.010                 0.037                               -1.319  0.093     2755.092
+    smallest p after Holm over 12 districts: 0.127

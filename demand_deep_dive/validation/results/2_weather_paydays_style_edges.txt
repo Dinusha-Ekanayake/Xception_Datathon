@@ -1,0 +1,23 @@
+== real weather against the depot swings
+Peliyagoda vs Colombo weather (693 days): {'precipitation_sum': np.float64(0.001), 'rain3': np.float64(0.072), 'temperature_2m_max': np.float64(-0.101)} {'rain lag 1': np.float64(0.093), 'rain lag 2': np.float64(0.054)} | heaviest-rain tenth of days: -0.40% (p 0.18)
+   rain days per year 271, total 6390 mm over the period
+Kandy vs Kandy weather (693 days): {'precipitation_sum': np.float64(0.032), 'rain3': np.float64(0.044), 'temperature_2m_max': np.float64(-0.034)} {'rain lag 1': np.float64(0.036), 'rain lag 2': np.float64(0.03)} | heaviest-rain tenth of days: +0.48% (p 0.12)
+   rain days per year 219, total 4368 mm over the period
+
+== the two paydays: same effect?
+Fresh ambient  payday of the 25th: +14.5% | month-end payday: +14.3% | difference p = 0.72
+Fresh chilled  payday of the 25th: +14.6% | month-end payday: +14.2% | difference p = 0.34
+Tech           payday of the 25th: +22.0% | month-end payday: +18.2% | difference p = 0.33
+
+== Style: the Saturday before each peak week, and the Monday after
+Saturday before (day -2)     4 orders: -14.0% (p 0.134)
+week before, Mon to Sat    104 orders: +0.1% (p 0.955)
+Monday after (day 7)        16 orders: -6.1% (p 0.370)
+week after, Mon to Sat     100 orders: -3.4% (p 0.104)
+week         week before  peak week  week after
+peak                                           
+02 Mar 2026         40.2       54.0        35.2
+03 Mar 2025         38.1       53.0        35.3
+04 Aug 2025         38.4       58.2        38.2
+04 Mar 2024         37.4       52.8        36.2
+05 Aug 2024         37.2       53.8        38.5

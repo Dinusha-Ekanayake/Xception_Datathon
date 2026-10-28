@@ -1,0 +1,12 @@
+test period contains: missing holidays ['Duruthu Full Moon Poya Day', 'Eid al-Fitr', 'Il Full Moon Poya Day', 'Independence Day', 'Maha Sivarathri Day', 'Medin Full Moon Poya Day', 'Nawam Full Moon Poya Day', 'Unduvap Full Moon Poya Day', 'Vap Full Moon Poya Day']
+
+weekly WAPE (%) on 29 Sep 2025 to 28 Mar 2026, 26 weeks x 6 series, order counts as they happened:
+                                                                      Fresh  Style   Tech    all  order log RMSE
+A. our approach (calendar festivals, payday since last, Style weeks)  1.612  5.155  9.226  2.301           0.159
+B. A + the 42 holidays missing from the calendar + Ramazan month      1.588  5.140  9.517  2.288           0.159
+C. A without the Style peak weeks                                     1.612  7.540  9.226  2.601           0.159
+D. A with the nearest-payday rule (as submitted)                      1.679  5.255  8.952  2.361           0.159
+Style week 10, 2026                    actual    315.7 m3 | A. +0.2% | B. -1.2% | C. -26.0% | D. +0.4%
+27 Feb 2026 (payday flaw)              actual    298.4 m3 | A. +0.2% | B. +0.1% | C. +0.2% | D. -12.1%
+missing holidays and 3 days before     actual   7646.9 m3 | A. -0.2% | B. -0.1% | C. -0.2% | D. -0.6%
+Ramazan 2026                           actual   6475.9 m3 | A. +0.5% | B. +0.2% | C. +0.5% | D. +0.1%
